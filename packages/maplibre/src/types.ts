@@ -80,10 +80,16 @@ export interface MarkerFeatureCollection {
   readonly features: readonly MarkerFeature[]
 }
 
-/** The GeoJSON of the two marker sources. */
-export interface MapMarkerSources {
-  readonly markers: MarkerFeatureCollection
-  readonly selected: MarkerFeatureCollection
+/** A layer's filter as the native view takes it: style-spec JSON. */
+export interface MapLayerFilterData {
+  readonly layerId: string
+  readonly filterJSON: string
+}
+
+/** One source's new data as the native view takes it. */
+export interface MapSourceUpdate {
+  readonly sourceId: string
+  readonly geoJSON: string
 }
 
 /** Turns a colour into one MapLibre's style reads (a CSS colour string). */

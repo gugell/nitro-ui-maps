@@ -12,6 +12,7 @@
 #include <NitroModules/JNIConverter+Array.hpp>
 #include <NitroModules/JSIConverter+JArrayClass.hpp>
 #include <NitroMapLibre/private/JMapMarkerImage.hpp>
+#include <NitroMapLibre/private/JMapLayerFilter.hpp>
 #include <NitroMapLibre/private/JMapCamera.hpp>
 #include <NitroModules/JNIConverter+Optional.hpp>
 #include <NitroModules/JSIConverter+JOptional.hpp>
@@ -44,6 +45,7 @@ namespace margelo::nitro::maplibre {
       clazz.registerHybridProperty("styleJSON", &JHybridNativeMapViewSpec::getStyleJSON, &JHybridNativeMapViewSpec::setStyleJSON);
       clazz.registerHybridProperty("sources", &JHybridNativeMapViewSpec::getSources, &JHybridNativeMapViewSpec::setSources);
       clazz.registerHybridProperty("images", &JHybridNativeMapViewSpec::getImages, &JHybridNativeMapViewSpec::setImages);
+      clazz.registerHybridProperty("layerFilters", &JHybridNativeMapViewSpec::getLayerFilters, &JHybridNativeMapViewSpec::setLayerFilters);
       clazz.registerHybridProperty("pressableLayerIds", &JHybridNativeMapViewSpec::getPressableLayerIds, &JHybridNativeMapViewSpec::setPressableLayerIds);
       clazz.registerHybridProperty("camera", &JHybridNativeMapViewSpec::getCamera, &JHybridNativeMapViewSpec::setCamera);
       clazz.registerHybridProperty("insets", &JHybridNativeMapViewSpec::getInsets, &JHybridNativeMapViewSpec::setInsets);
@@ -123,6 +125,15 @@ namespace margelo::nitro::maplibre {
   void JHybridNativeMapViewSpec::setImages(const jni::local_ref<jni::JArrayClass<JMapMarkerImage>>& images) {
     static const auto __method = CxxPart::getClass()->getNonvirtualMethod<void(jni::alias_ref<jni::JArrayClass<JMapMarkerImage>> /* images */)>("setImages");
     __method(_javaPart, CxxPart::getClass(), images);
+  }
+  jni::local_ref<jni::JArrayClass<JMapLayerFilter>> JHybridNativeMapViewSpec::getLayerFilters() {
+    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<jni::local_ref<jni::JArrayClass<JMapLayerFilter>>()>("getLayerFilters");
+    auto __result = __method(_javaPart, CxxPart::getClass());
+    return __result;
+  }
+  void JHybridNativeMapViewSpec::setLayerFilters(const jni::local_ref<jni::JArrayClass<JMapLayerFilter>>& layerFilters) {
+    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<void(jni::alias_ref<jni::JArrayClass<JMapLayerFilter>> /* layerFilters */)>("setLayerFilters");
+    __method(_javaPart, CxxPart::getClass(), layerFilters);
   }
   jni::local_ref<jni::JArrayClass<jni::JString>> JHybridNativeMapViewSpec::getPressableLayerIds() {
     static const auto __method = CxxPart::getClass()->getNonvirtualMethod<jni::local_ref<jni::JArrayClass<jni::JString>>()>("getPressableLayerIds");

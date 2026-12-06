@@ -3,6 +3,7 @@ import type { View } from 'nitro-ui-renderer/hybrids'
 import type { MapCamera } from './MapCamera'
 import type { MapCoordinate } from './MapCoordinate'
 import type { MapInsets } from './MapInsets'
+import type { MapLayerFilter } from './MapLayerFilter'
 import type { MapLocateResult } from './MapLocateResult'
 import type { MapMarkerImage } from './MapMarkerImage'
 import type { MapSourceData } from './MapSourceData'
@@ -20,10 +21,19 @@ export declare class NativeMapView extends View {
 
   /** A complete MapLibre style document, as JSON. */
   styleJSON: string
-  /** Replaces the data of the style's `geojson` sources by id. Sources not listed keep theirs. */
+  /**
+   * New data for the style's `geojson` sources, by id: list only the sources that changed. Each
+   * source keeps its newest data across style reloads; data already applied is skipped, and parsing
+   * runs off the main thread.
+   */
   sources: MapSourceData[]
-  /** Marker images to draw and add to the style (re-added whenever the style reloads). */
+  /**
+   * The marker images the style should hold. Only new or changed images are drawn (off the main
+   * thread) and added; images no longer listed are removed. All are redrawn when the style reloads.
+   */
   images: MapMarkerImage[]
+  /** Replaces the filter of each listed layer (unchanged ones skipped; reapplied when the style reloads). */
+  layerFilters: MapLayerFilter[]
   /** Layers a tap is tested against: a feature with a `markerId` property fires onMarkerPress, a cluster zooms in. */
   pressableLayerIds: string[]
 

@@ -51,7 +51,7 @@ All optional. Unset options take the core's defaults, the same on every engine.
 | `camera` | Controlled: `{ latitude, longitude, zoom, heading? }`. `zoom` is the vector-map zoom (a 512-point world at zoom 0). Feed `onCameraChange` back; a camera within a point of where the map is doesn't move it. Memoize it. |
 | `onCameraChange(camera, userInitiated)` | The camera settled, after a gesture or a move. |
 | `markers` | `{ id, coordinate, icon?, properties? }`. Markers off the globe are dropped. |
-| `selectedMarkerId` | Drawn above the rest, never clustered. |
+| `selectedMarkerId` | Drawn above the rest, also when it sits in a cluster (the cluster still counts it). Picking a marker changes no marker data, only a filter and a one-marker source. |
 | `markerIcons` | `{ name, shape: 'circle' \| 'roundedSquare', size, fillColor, borderColor?, borderWidth?, glyph?, glyphColor? }`. A marker's `icon` names one. `glyph` is per platform: `{ sfSymbol?: 'wineglass', androidDrawable?: 'ic_bar' }` (a drawable in the app's resources). |
 | `pointStyle` | Markers without an icon: `{ color, radius, borderColor, borderWidth }`. |
 | `clustering` | `true` for the defaults, or `{ radius, maxZoom, steps: [{ minCount, diameter, color }], borderColor, borderWidth, textColor, textSize }`. A cluster tap zooms to where it splits. |

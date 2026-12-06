@@ -55,6 +55,7 @@
 #include <NitroMapLibre/private/MapSourceData-Swift.hpp>
 #include <NitroMapLibre/private/MapMarkerShape-Swift.hpp>
 #include <NitroMapLibre/private/MapMarkerImage-Swift.hpp>
+#include <NitroMapLibre/private/MapLayerFilter-Swift.hpp>
 #include <NitroMapLibre/private/MapCamera-Swift.hpp>
 #include <NitroMapLibre/private/MapInsets-Swift.hpp>
 #include <NitroMapLibre/private/MapCoordinate-Swift.hpp>

@@ -52,6 +52,12 @@ abstract class HybridNativeMapViewSpec: com.margelo.nitro.renderer.HybridViewSpe
   @get:Keep
   @set:DoNotStrip
   @set:Keep
+  abstract var layerFilters: Array<MapLayerFilter>
+
+  @get:DoNotStrip
+  @get:Keep
+  @set:DoNotStrip
+  @set:Keep
   abstract var pressableLayerIds: Array<String>
 
   @get:DoNotStrip

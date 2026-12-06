@@ -20,6 +20,7 @@ target_sources(NitroMapLibre PRIVATE
   "${CMAKE_CURRENT_LIST_DIR}/../android/c++/JMapCamera.cpp"
   "${CMAKE_CURRENT_LIST_DIR}/../android/c++/JMapCoordinate.cpp"
   "${CMAKE_CURRENT_LIST_DIR}/../android/c++/JMapInsets.cpp"
+  "${CMAKE_CURRENT_LIST_DIR}/../android/c++/JMapLayerFilter.cpp"
   "${CMAKE_CURRENT_LIST_DIR}/../android/c++/JMapLocateResult.cpp"
   "${CMAKE_CURRENT_LIST_DIR}/../android/c++/JMapMarkerImage.cpp"
   "${CMAKE_CURRENT_LIST_DIR}/../android/c++/JMapMarkerShape.cpp"

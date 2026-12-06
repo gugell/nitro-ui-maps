@@ -18,6 +18,7 @@
 #include <NitroModules/JNIConverter+Array.hpp>
 #include <NitroModules/JSIConverter+JArrayClass.hpp>
 #include <NitroMapLibre/private/JMapMarkerImage.hpp>
+#include <NitroMapLibre/private/JMapLayerFilter.hpp>
 #include <NitroMapLibre/private/JMapCamera.hpp>
 #include <NitroModules/JNIConverter+Optional.hpp>
 #include <NitroModules/JSIConverter+JOptional.hpp>
@@ -89,6 +90,8 @@ namespace margelo::nitro::maplibre {
     void setSources(const jni::local_ref<jni::JArrayClass<JMapSourceData>>& sources);
     jni::local_ref<jni::JArrayClass<JMapMarkerImage>> getImages();
     void setImages(const jni::local_ref<jni::JArrayClass<JMapMarkerImage>>& images);
+    jni::local_ref<jni::JArrayClass<JMapLayerFilter>> getLayerFilters();
+    void setLayerFilters(const jni::local_ref<jni::JArrayClass<JMapLayerFilter>>& layerFilters);
     jni::local_ref<jni::JArrayClass<jni::JString>> getPressableLayerIds();
     void setPressableLayerIds(const jni::local_ref<jni::JArrayClass<jni::JString>>& pressableLayerIds);
     jni::local_ref<JOptional<JMapCamera>> getCamera();

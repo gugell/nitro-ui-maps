@@ -45,6 +45,8 @@ namespace NitroMapLibre { class MapSourceData; }
 namespace NitroMapLibre { class MapMarkerShape; }
 // Forward declaration of `MapMarkerImage` to properly resolve imports.
 namespace NitroMapLibre { class MapMarkerImage; }
+// Forward declaration of `MapLayerFilter` to properly resolve imports.
+namespace NitroMapLibre { class MapLayerFilter; }
 // Forward declaration of `MapCamera` to properly resolve imports.
 namespace NitroMapLibre { class MapCamera; }
 // Forward declaration of `MapInsets` to properly resolve imports.

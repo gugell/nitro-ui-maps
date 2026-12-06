@@ -37,7 +37,7 @@ export interface MapViewOptions extends MapViewEvents {
   /** Controlled camera. The map reports where it settles through `onCameraChange`. */
   readonly camera?: MapCamera
   readonly markers?: readonly MapMarker[]
-  /** Drawn above the others and never clustered. */
+  /** Drawn above the others; a cluster around it still counts it. */
   readonly selectedMarkerId?: string | null
   readonly markerIcons?: readonly MapMarkerIcon[]
   /** How markers without an icon are drawn. */

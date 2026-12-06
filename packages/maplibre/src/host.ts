@@ -4,6 +4,7 @@ import { NativeMapView } from './specs/NativeMapView.nitro'
 import type { MapCamera } from './specs/MapCamera'
 import type { MapCoordinate } from './specs/MapCoordinate'
 import type { MapInsets } from './specs/MapInsets'
+import type { MapLayerFilter } from './specs/MapLayerFilter'
 import type { MapMarkerImage } from './specs/MapMarkerImage'
 import type { MapSourceData } from './specs/MapSourceData'
 
@@ -12,6 +13,7 @@ export interface MapLibreHostProps extends Omit<SharedViewProps, 'children'> {
   styleJSON: string
   sources: MapSourceData[]
   images: MapMarkerImage[]
+  layerFilters: MapLayerFilter[]
   pressableLayerIds: string[]
   camera: MapCamera | undefined
   insets: MapInsets
@@ -44,6 +46,7 @@ export const MapLibreHost = registerView('NitroMapLibreView', () => new NativeMa
   styleJSON: (view, json) => { view.styleJSON = json },
   sources: (view, sources) => { view.sources = sources },
   images: (view, images) => { view.images = images },
+  layerFilters: (view, filters) => { view.layerFilters = filters },
   pressableLayerIds: (view, ids) => { view.pressableLayerIds = ids },
   camera: (view, camera) => { view.camera = camera },
   insets: (view, insets) => { view.insets = insets },

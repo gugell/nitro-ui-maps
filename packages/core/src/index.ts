@@ -4,6 +4,7 @@ export { MapProvider, MapView, useMapEngine } from './MapProvider'
 export { createMapView, type BoundMapView } from './createMapView'
 export { defineMapEngine, unsupportedOptions, NO_CAPABILITIES } from './engine'
 export { useMapViewOptions } from './useMapViewOptions'
+export { structuralKey, useLatestCallback, useStructuralValue } from './stable'
 export {
   isOnGlobe,
   resolveClustering,
