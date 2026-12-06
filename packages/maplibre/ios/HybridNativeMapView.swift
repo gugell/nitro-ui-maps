@@ -19,6 +19,9 @@ final class HybridNativeMapView: HybridNativeMapViewSpec {
   private lazy var tapHandler = MapTapHandler(owner: self)
   private let authorizer = LocationAuthorizer()
   private let styleFile = MapStyleFile()
+  private let imageSync = MarkerImageSync()
+  private let sourceSync = ShapeSourceSync()
+  private let filterSync = LayerFilterSync()
   private var loadedStyle: MLNStyle?
   private var placedCamera = false
   private var pendingLocate: PendingLocate?
@@ -44,19 +47,26 @@ final class HybridNativeMapView: HybridNativeMapViewSpec {
   }
 
   var sources: [MapSourceData] = [] {
-    didSet { if let style = loadedStyle { style.apply(sources: sources) } }
+    didSet { sourceSync.update(sources, style: loadedStyle) }
   }
 
   var images: [MapMarkerImage] = [] {
-    didSet { if let style = loadedStyle { style.add(images: images) } }
+    didSet { if let style = loadedStyle { imageSync.sync(images, into: style) } }
+  }
+
+  var layerFilters: [MapLayerFilter] = [] {
+    didSet { if let style = loadedStyle { filterSync.sync(layerFilters, into: style) } }
   }
 
   var pressableLayerIds: [String] = []
 
   func styleDidLoad(_ style: MLNStyle) {
     loadedStyle = style
-    style.add(images: images)
-    style.apply(sources: sources)
+    imageSync.reset()
+    filterSync.reset()
+    imageSync.sync(images, into: style)
+    sourceSync.styleDidLoad(style)
+    filterSync.sync(layerFilters, into: style)
   }
 
   // MARK: Camera

@@ -64,16 +64,26 @@ class HybridNativeMapView private constructor(
       loadStyle()
     }
 
+  private val imageSync by lazy { MarkerImageSync(mapView.context, density) }
+  private val sourceSync = GeoJsonSourceSync()
+  private val filterSync = LayerFilterSync()
+
   override var sources: Array<MapSourceData> = emptyArray()
     set(value) {
       field = value
-      loadedStyle?.apply(value)
+      sourceSync.update(value, loadedStyle)
     }
 
   override var images: Array<MapMarkerImage> = emptyArray()
     set(value) {
       field = value
-      loadedStyle?.add(value, mapView.context, density)
+      loadedStyle?.let { imageSync.sync(value, it) }
+    }
+
+  override var layerFilters: Array<MapLayerFilter> = emptyArray()
+    set(value) {
+      field = value
+      loadedStyle?.let { filterSync.sync(value, it) }
     }
 
   override var pressableLayerIds: Array<String> = emptyArray()
@@ -84,8 +94,11 @@ class HybridNativeMapView private constructor(
     loadedStyle = null
     map.setStyle(Style.Builder().fromJson(styleJSON)) { style ->
       loadedStyle = style
-      style.add(images, mapView.context, density)
-      style.apply(sources)
+      imageSync.reset()
+      filterSync.reset()
+      imageSync.sync(images, style)
+      sourceSync.styleDidLoad(style)
+      filterSync.sync(layerFilters, style)
       applyUserLocation()
     }
   }

@@ -1,0 +1,10 @@
+{
+  "$schema": "https://unpkg.com/@changesets/config@4.1.0/schema.json",
+  "baseBranch": "main",
+  "access": "public",
+  "fixed": [["@gugell/nitro-ui-maps", "@gugell/nitro-ui-maps-maplibre"]],
+  "updateInternalDependencies": "patch",
+  "changelog": ["@changesets/changelog-github", { "repo": "gugell/nitro-ui-maps" }],
+  "commit": false,
+  "format": false
+}

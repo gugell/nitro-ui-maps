@@ -88,8 +88,13 @@ pnpm typecheck   # tsc, including packages/maplibre/typecheck (the public API co
 pnpm specs       # regenerate the maplibre engine's Nitrogen bindings (committed)
 ```
 
-Releases: bump both versions, tag `vX.Y.Z`; the Publish workflow checks the tag against every
-package and publishes them to GitHub Packages.
+Releases run on [Changesets](https://changesets.dev), and both packages always share one version:
+
+1. A PR that changes a package adds a changeset: `pnpm changeset` (pick the bump, write what a user
+   notices). The Check workflow fails a PR that changes a package without one.
+2. On main, the Release workflow opens a "chore: release packages" PR with the bumped versions and
+   changelogs.
+3. Merging it publishes both packages to GitHub Packages, tags them and creates the GitHub Release.
 
 ## License
 

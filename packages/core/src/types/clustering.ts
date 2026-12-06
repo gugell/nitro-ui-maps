@@ -8,8 +8,8 @@ export interface MapClusterStep {
 }
 
 /**
- * How close markers merge into counted bubbles. The selected marker never joins a cluster; a tap on
- * one zooms to where it splits.
+ * How close markers merge into counted bubbles. The selected marker is drawn above them (a cluster
+ * around it still counts it); a tap on a cluster zooms to where it splits.
  */
 export interface MapClusterStyle {
   /** How near, in points, markers merge. */

@@ -17,6 +17,7 @@ public protocol HybridNativeMapViewSpec_protocol: HybridNativeMapViewSpec_base, 
   var styleJSON: String { get set }
   var sources: [MapSourceData] { get set }
   var images: [MapMarkerImage] { get set }
+  var layerFilters: [MapLayerFilter] { get set }
   var pressableLayerIds: [String] { get set }
   var camera: MapCamera? { get set }
   var insets: MapInsets { get set }

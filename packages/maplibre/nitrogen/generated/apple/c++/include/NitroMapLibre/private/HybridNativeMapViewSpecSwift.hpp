@@ -62,6 +62,8 @@ namespace margelo::nitro::maplibre {
     void setSources(const swift::Array<::NitroMapLibre::MapSourceData>& sources);
     swift::Array<::NitroMapLibre::MapMarkerImage> getImages();
     void setImages(const swift::Array<::NitroMapLibre::MapMarkerImage>& images);
+    swift::Array<::NitroMapLibre::MapLayerFilter> getLayerFilters();
+    void setLayerFilters(const swift::Array<::NitroMapLibre::MapLayerFilter>& layerFilters);
     swift::Array<swift::String> getPressableLayerIds();
     void setPressableLayerIds(const swift::Array<swift::String>& pressableLayerIds);
     swift::Optional<::NitroMapLibre::MapCamera> getCamera();

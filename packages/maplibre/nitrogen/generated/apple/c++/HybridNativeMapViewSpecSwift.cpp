@@ -42,6 +42,14 @@ namespace margelo::nitro::maplibre {
     return _swiftPart.setImages(images);
   }
 
+  swift::Array<::NitroMapLibre::MapLayerFilter> HybridNativeMapViewSpecSwift::getLayerFilters() {
+    return _swiftPart.getLayerFilters();
+  }
+
+  void HybridNativeMapViewSpecSwift::setLayerFilters(const swift::Array<::NitroMapLibre::MapLayerFilter>& layerFilters) {
+    return _swiftPart.setLayerFilters(layerFilters);
+  }
+
   swift::Array<swift::String> HybridNativeMapViewSpecSwift::getPressableLayerIds() {
     return _swiftPart.getPressableLayerIds();
   }
@@ -173,6 +181,7 @@ namespace margelo::nitro::maplibre {
       clazz.registerHybridProperty("styleJSON", &HybridNativeMapViewSpecSwift::getStyleJSON, &HybridNativeMapViewSpecSwift::setStyleJSON);
       clazz.registerHybridProperty("sources", &HybridNativeMapViewSpecSwift::getSources, &HybridNativeMapViewSpecSwift::setSources);
       clazz.registerHybridProperty("images", &HybridNativeMapViewSpecSwift::getImages, &HybridNativeMapViewSpecSwift::setImages);
+      clazz.registerHybridProperty("layerFilters", &HybridNativeMapViewSpecSwift::getLayerFilters, &HybridNativeMapViewSpecSwift::setLayerFilters);
       clazz.registerHybridProperty("pressableLayerIds", &HybridNativeMapViewSpecSwift::getPressableLayerIds, &HybridNativeMapViewSpecSwift::setPressableLayerIds);
       clazz.registerHybridProperty("camera", &HybridNativeMapViewSpecSwift::getCamera, &HybridNativeMapViewSpecSwift::setCamera);
       clazz.registerHybridProperty("insets", &HybridNativeMapViewSpecSwift::getInsets, &HybridNativeMapViewSpecSwift::setInsets);

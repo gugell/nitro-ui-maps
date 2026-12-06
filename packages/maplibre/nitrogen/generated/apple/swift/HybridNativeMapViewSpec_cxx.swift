@@ -161,6 +161,15 @@ public final class HybridNativeMapViewSpec_cxx: HybridViewSpec_cxx {
     __implementation.images = images
   }
 
+  public final func getLayerFilters() -> [MapLayerFilter] {
+    let value = __implementation.layerFilters
+    return value
+  }
+
+  public final func setLayerFilters(layerFilters: [MapLayerFilter]) -> Void {
+    __implementation.layerFilters = layerFilters
+  }
+
   public final func getPressableLayerIds() -> [String] {
     let value = __implementation.pressableLayerIds
     return value

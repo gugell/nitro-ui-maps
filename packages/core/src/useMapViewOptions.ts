@@ -1,16 +1,29 @@
 import { useMemo } from 'react'
 import { NO_INSETS } from './defaults'
 import { resolveClustering, resolveGestures, resolveMarkerIcons, resolvePointStyle, resolveUserLocation, validMarkers } from './resolve'
+import { useLatestCallback, useStructuralValue } from './stable'
 import type { MapViewOptions, ResolvedMapViewOptions } from './types/view'
 
 /**
- * `resolveMapViewOptions`, memoized piece by piece: an engine's view gets the same object back for
- * an option that didn't change, so it only redoes the native work an actual change needs. Pass
- * stable inputs (memoized arrays and objects) for that to hold.
+ * `resolveMapViewOptions` for a component, keeping identities stable so an engine's view redoes
+ * native work only for what changed:
+ * - small options (camera, styles, clustering, gestures, user location, insets, icons) are compared
+ *   by content, so writing them inline costs nothing;
+ * - callbacks are one function each for the view's life, calling the latest one passed;
+ * - markers are compared by identity (a list can be large): memoize the array.
  */
 export function useMapViewOptions(options: MapViewOptions): ResolvedMapViewOptions {
-  const { camera, markers, selectedMarkerId, markerIcons, pointStyle, clustering, gestures, userLocation, insets, attribution, onCameraChange, onMarkerPress, onMapPress } = options
-  const resolvedMarkers = useMemo(() => validMarkers(markers), [markers])
+  const camera = useStructuralValue(options.camera)
+  const markerIcons = useStructuralValue(options.markerIcons)
+  const pointStyle = useStructuralValue(options.pointStyle)
+  const clustering = useStructuralValue(options.clustering)
+  const gestures = useStructuralValue(options.gestures)
+  const userLocation = useStructuralValue(options.userLocation)
+  const insets = useStructuralValue(options.insets)
+  const onCameraChange = useLatestCallback(options.onCameraChange)
+  const onMarkerPress = useLatestCallback(options.onMarkerPress)
+  const onMapPress = useLatestCallback(options.onMapPress)
+  const markers = useMemo(() => validMarkers(options.markers), [options.markers])
   const resolvedIcons = useMemo(() => resolveMarkerIcons(markerIcons), [markerIcons])
   const resolvedPointStyle = useMemo(() => resolvePointStyle(pointStyle), [pointStyle])
   const resolvedClustering = useMemo(() => resolveClustering(clustering), [clustering])
@@ -18,15 +31,15 @@ export function useMapViewOptions(options: MapViewOptions): ResolvedMapViewOptio
   const resolvedUserLocation = useMemo(() => resolveUserLocation(userLocation), [userLocation])
   return {
     camera: camera ?? null,
-    markers: resolvedMarkers,
-    selectedMarkerId: selectedMarkerId ?? null,
+    markers,
+    selectedMarkerId: options.selectedMarkerId ?? null,
     markerIcons: resolvedIcons,
     pointStyle: resolvedPointStyle,
     clustering: resolvedClustering,
     gestures: resolvedGestures,
     userLocation: resolvedUserLocation,
     insets: insets ?? NO_INSETS,
-    attribution: attribution !== false,
+    attribution: options.attribution !== false,
     onCameraChange,
     onMarkerPress,
     onMapPress,
