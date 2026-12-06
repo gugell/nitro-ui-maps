@@ -22,7 +22,7 @@ export interface MapLibreLayerOverrides {
   readonly clusterCount?: MapLibreLayerOverride
 }
 
-/** How the maplibre engine is configured: once per `maplibre(options)`, for every view it draws. */
+/** How the MapLibre engine is configured: once per `createMapLibreEngine(options)`, for every view it draws. */
 export interface MapLibreEngineOptions {
   /** The style a view draws when it passes no `mapStyle`. Defaults to OSM_RASTER_STYLE. */
   readonly defaultStyle?: MapStyleInput

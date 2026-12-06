@@ -7,7 +7,12 @@ export const OSM_RASTER_STYLE: MapStyle = {
   version: 8,
   glyphs: 'https://demotiles.maplibre.org/font/{fontstack}/{range}.pbf',
   sources: {
-    osm: { type: 'raster', tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'], tileSize: 256, attribution: '© OpenStreetMap contributors' },
+    osm: {
+      type: 'raster',
+      tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],
+      tileSize: 256,
+      attribution: '© OpenStreetMap contributors',
+    },
   },
   layers: [{ id: 'osm-tiles', type: 'raster', source: 'osm' }],
 }
@@ -15,7 +20,9 @@ export const OSM_RASTER_STYLE: MapStyle = {
 const isStyle = (value: unknown): value is MapStyle => {
   if (typeof value !== 'object' || value === null) return false
   const style = value as Partial<MapStyle>
-  return style.version === 8 && typeof style.sources === 'object' && style.sources !== null && Array.isArray(style.layers)
+  return (
+    style.version === 8 && typeof style.sources === 'object' && style.sources !== null && Array.isArray(style.layers)
+  )
 }
 
 /** A style URL's document; rejects when it can't be read or isn't a version 8 style. */

@@ -4,10 +4,10 @@ One map API for [NitroUI](https://github.com/margelo) apps, with the engine as a
 once. Screens describe the map (camera, markers, clusters, gestures, the user's location); an engine
 package draws it natively.
 
-| Package | What it is |
-| --- | --- |
-| [`@gugell/nitro-ui-maps`](packages/core) | The core: `MapView`, `MapProvider`, `createMapView`, `defineMapEngine` and the option types. Pure TypeScript. |
-| [`@gugell/nitro-ui-maps-maplibre`](packages/maplibre) | The MapLibre Native engine (iOS and Android), any MapLibre style. |
+| Package                                               | What it is                                                                                                    |
+| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| [`@gugell/nitro-ui-maps`](packages/core)              | The core: `MapView`, `MapProvider`, `createMapView`, `defineMapEngine` and the option types. Pure TypeScript. |
+| [`@gugell/nitro-ui-maps-maplibre`](packages/maplibre) | The MapLibre Native engine (iOS and Android), any MapLibre style.                                             |
 
 More engines (Apple Maps, Google Maps) are packages implementing the same contract.
 

@@ -6,7 +6,11 @@ import type { MapCapabilityOptions } from './types/view'
 const warned = new Set<string>()
 
 /** Warns once per engine and message about options the engine ignores. */
-export function useEngineWarnings(engineId: string, capabilities: MapEngineCapabilities, options: MapCapabilityOptions): void {
+export function useEngineWarnings(
+  engineId: string,
+  capabilities: MapEngineCapabilities,
+  options: MapCapabilityOptions,
+): void {
   const { clustering, gestures, userLocation, markerIcons } = options
   useEffect(() => {
     for (const message of unsupportedOptions({ clustering, gestures, userLocation, markerIcons }, capabilities)) {

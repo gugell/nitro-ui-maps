@@ -2,7 +2,13 @@
 // symbol layer paint. The engine's layer overrides are merged last, for what the options can't say.
 // Pure; colours go through `color` (cssColor in the app) so this runs without the renderer.
 import type { MapClusterStyle, MapPointStyle, ResolvedMapViewOptions } from '@gugell/nitro-ui-maps'
-import type { ClusterLayerPaints, MapLibreEngineOptions, MapLibreLayerOverride, MarkerLayerPaints, StyleColor } from './types'
+import type {
+  ClusterLayerPaints,
+  MapLibreEngineOptions,
+  MapLibreLayerOverride,
+  MarkerLayerPaints,
+  StyleColor,
+} from './types'
 
 /** The font stack cluster counts use unless the engine names another (the default OSM style serves it). */
 export const DEFAULT_TEXT_FONT: readonly string[] = ['Noto Sans Regular']
@@ -20,16 +26,25 @@ export function pointLayerPaint(style: MapPointStyle, color: StyleColor): MapLib
 }
 
 /** A `step` expression over the cluster's point count: the first step's value, then each later step from its minCount. */
-const byCount = (cluster: MapClusterStyle, value: (step: MapClusterStyle['steps'][number]) => string | number): unknown[] => {
+const byCount = (
+  cluster: MapClusterStyle,
+  value: (step: MapClusterStyle['steps'][number]) => string | number,
+): unknown[] => {
   const [first, ...rest] = cluster.steps
   if (!first) throw new Error('A cluster style needs at least one step')
-  return rest.length === 0 ? [value(first)] : ['step', ['get', 'point_count'], value(first), ...rest.flatMap((step) => [step.minCount, value(step)])]
+  return rest.length === 0
+    ? [value(first)]
+    : ['step', ['get', 'point_count'], value(first), ...rest.flatMap((step) => [step.minCount, value(step)])]
 }
 
 const unwrap = (expression: unknown[]): unknown => (expression.length === 1 ? expression[0] : expression)
 
 /** The cluster source's settings and the paint of its bubbles and counts. */
-export function clusterLayerPaints(cluster: MapClusterStyle, color: StyleColor, textFont: readonly string[]): ClusterLayerPaints {
+export function clusterLayerPaints(
+  cluster: MapClusterStyle,
+  color: StyleColor,
+  textFont: readonly string[],
+): ClusterLayerPaints {
   return {
     radius: cluster.radius,
     maxZoom: cluster.maxZoom,
@@ -66,5 +81,12 @@ export function markerLayerPaints(
   const point = merged(pointLayerPaint(options.pointStyle, color), overrides?.point)
   if (!options.clustering) return { point, cluster: null }
   const cluster = clusterLayerPaints(options.clustering, color, engine.textFont ?? DEFAULT_TEXT_FONT)
-  return { point, cluster: { ...cluster, circle: merged(cluster.circle, overrides?.cluster), count: merged(cluster.count, overrides?.clusterCount) } }
+  return {
+    point,
+    cluster: {
+      ...cluster,
+      circle: merged(cluster.circle, overrides?.cluster),
+      count: merged(cluster.count, overrides?.clusterCount),
+    },
+  }
 }

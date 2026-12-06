@@ -19,7 +19,12 @@ export function regionForZoom(camera: MapCamera, size: MapViewSize): MapRegion {
   const longitudeDelta = Math.min(360, (size.width / worldWidth) * 360)
   const half = (size.height / worldWidth) * Math.PI
   const y = mercatorY(camera.latitude)
-  return { latitude: camera.latitude, longitude: camera.longitude, latitudeDelta: latitudeOf(y + half) - latitudeOf(y - half), longitudeDelta }
+  return {
+    latitude: camera.latitude,
+    longitude: camera.longitude,
+    latitudeDelta: latitudeOf(y + half) - latitudeOf(y - half),
+    longitudeDelta,
+  }
 }
 
 /** The camera that fits a region in a view of this size: its centre, at the zoom where both spans fit. */

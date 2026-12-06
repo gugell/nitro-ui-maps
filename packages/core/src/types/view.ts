@@ -68,7 +68,10 @@ export interface ResolvedMapViewOptions extends MapViewEvents {
 }
 
 /** The resolved options an engine's capabilities speak to. */
-export type MapCapabilityOptions = Pick<ResolvedMapViewOptions, 'clustering' | 'gestures' | 'userLocation' | 'markerIcons'>
+export type MapCapabilityOptions = Pick<
+  ResolvedMapViewOptions,
+  'clustering' | 'gestures' | 'userLocation' | 'markerIcons'
+>
 
 /** What a map view's ref can do. */
 export interface MapViewHandle {

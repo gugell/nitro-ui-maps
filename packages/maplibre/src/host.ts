@@ -43,21 +43,55 @@ declare module 'nitro-ui-renderer' {
 
 export const MapLibreHost = registerView('NitroMapLibreView', () => new NativeMapView(), {
   ...viewPropsSetters,
-  styleJSON: (view, json) => { view.styleJSON = json },
-  sources: (view, sources) => { view.sources = sources },
-  images: (view, images) => { view.images = images },
-  layerFilters: (view, filters) => { view.layerFilters = filters },
-  pressableLayerIds: (view, ids) => { view.pressableLayerIds = ids },
-  camera: (view, camera) => { view.camera = camera },
-  insets: (view, insets) => { view.insets = insets },
-  scrollEnabled: (view, on) => { view.scrollEnabled = on },
-  zoomEnabled: (view, on) => { view.zoomEnabled = on },
-  rotateEnabled: (view, on) => { view.rotateEnabled = on },
-  pitchEnabled: (view, on) => { view.pitchEnabled = on },
-  showsUserLocation: (view, on) => { view.showsUserLocation = on },
-  userLocationColor: (view, color) => { view.userLocationColor = color },
-  attributionVisible: (view, on) => { view.attributionVisible = on },
-  onCameraChange: (view, callback) => { view.onCameraChange = callback },
-  onMarkerPress: (view, callback) => { view.onMarkerPress = callback },
-  onMapPress: (view, callback) => { view.onMapPress = callback },
+  styleJSON: (view, json) => {
+    view.styleJSON = json
+  },
+  sources: (view, sources) => {
+    view.sources = sources
+  },
+  images: (view, images) => {
+    view.images = images
+  },
+  layerFilters: (view, filters) => {
+    view.layerFilters = filters
+  },
+  pressableLayerIds: (view, ids) => {
+    view.pressableLayerIds = ids
+  },
+  camera: (view, camera) => {
+    view.camera = camera
+  },
+  insets: (view, insets) => {
+    view.insets = insets
+  },
+  scrollEnabled: (view, on) => {
+    view.scrollEnabled = on
+  },
+  zoomEnabled: (view, on) => {
+    view.zoomEnabled = on
+  },
+  rotateEnabled: (view, on) => {
+    view.rotateEnabled = on
+  },
+  pitchEnabled: (view, on) => {
+    view.pitchEnabled = on
+  },
+  showsUserLocation: (view, on) => {
+    view.showsUserLocation = on
+  },
+  userLocationColor: (view, color) => {
+    view.userLocationColor = color
+  },
+  attributionVisible: (view, on) => {
+    view.attributionVisible = on
+  },
+  onCameraChange: (view, callback) => {
+    view.onCameraChange = callback
+  },
+  onMarkerPress: (view, callback) => {
+    view.onMarkerPress = callback
+  },
+  onMapPress: (view, callback) => {
+    view.onMapPress = callback
+  },
 })

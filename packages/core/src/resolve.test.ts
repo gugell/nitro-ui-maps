@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import { DEFAULT_CLUSTER_STYLE, DEFAULT_GESTURES, DEFAULT_POINT_STYLE, NO_INSETS } from './defaults'
-import { resolveClustering, resolveMapViewOptions, resolveMarkerIcons, resolveUserLocation, validMarkers } from './resolve'
+import {
+  resolveClustering,
+  resolveMapViewOptions,
+  resolveMarkerIcons,
+  resolveUserLocation,
+  validMarkers,
+} from './resolve'
 import type { MapMarker } from './types/markers'
 
 const vienna: MapMarker = { id: 'a', coordinate: { latitude: 48.2082, longitude: 16.3738 } }
@@ -27,7 +33,11 @@ describe('resolveMapViewOptions', () => {
   })
 
   it('merges partial groups over their defaults', () => {
-    const resolved = resolveMapViewOptions({ gestures: { pitch: true, rotate: false }, pointStyle: { color: '#000' }, attribution: false })
+    const resolved = resolveMapViewOptions({
+      gestures: { pitch: true, rotate: false },
+      pointStyle: { color: '#000' },
+      attribution: false,
+    })
     expect(resolved.gestures).toEqual({ pan: true, zoom: true, rotate: false, pitch: true })
     expect(resolved.pointStyle).toEqual({ ...DEFAULT_POINT_STYLE, color: '#000' })
     expect(resolved.attribution).toBe(false)
@@ -50,7 +60,10 @@ describe('resolveClustering', () => {
   })
 
   it('sorts given steps smallest first and keeps the default steps when none are given', () => {
-    const steps = [{ minCount: 50, diameter: 60, color: 'red' }, { minCount: 1, diameter: 40, color: 'blue' }]
+    const steps = [
+      { minCount: 50, diameter: 60, color: 'red' },
+      { minCount: 1, diameter: 40, color: 'blue' },
+    ]
     expect(resolveClustering({ steps })?.steps.map((s) => s.minCount)).toEqual([1, 50])
     expect(resolveClustering({ radius: 30, steps: [] })).toEqual({ ...DEFAULT_CLUSTER_STYLE, radius: 30 })
   })
@@ -70,6 +83,17 @@ describe('resolveMarkerIcons', () => {
       { name: 'bar', shape: 'circle', size: 24, fillColor: 'red', glyph: { sfSymbol: 'wineglass' } },
       { name: 'bar', shape: 'roundedSquare', size: 30, fillColor: 'blue' },
     ])
-    expect(icons).toEqual([{ name: 'bar', shape: 'circle', size: 24, fillColor: 'red', borderColor: '#FFFFFF', borderWidth: 2, glyph: { sfSymbol: 'wineglass' }, glyphColor: '#FFFFFF' }])
+    expect(icons).toEqual([
+      {
+        name: 'bar',
+        shape: 'circle',
+        size: 24,
+        fillColor: 'red',
+        borderColor: '#FFFFFF',
+        borderWidth: 2,
+        glyph: { sfSymbol: 'wineglass' },
+        glyphColor: '#FFFFFF',
+      },
+    ])
   })
 })

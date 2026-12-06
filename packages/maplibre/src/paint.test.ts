@@ -29,11 +29,20 @@ describe('clusterLayerPaints', () => {
       'circle-stroke-color': '#FFFFFF',
       'circle-stroke-width': 3,
     })
-    expect(paints.count.layout).toEqual({ 'text-field': ['to-string', ['get', 'point_count_abbreviated']], 'text-size': 13, 'text-font': ['Noto Sans Regular'], 'text-allow-overlap': true })
+    expect(paints.count.layout).toEqual({
+      'text-field': ['to-string', ['get', 'point_count_abbreviated']],
+      'text-size': 13,
+      'text-font': ['Noto Sans Regular'],
+      'text-allow-overlap': true,
+    })
   })
 
   it('uses plain values for a single step', () => {
-    const paints = clusterLayerPaints({ ...yayandoClusters, steps: [{ minCount: 1, diameter: 40, color: 'red' }] }, asIs, [])
+    const paints = clusterLayerPaints(
+      { ...yayandoClusters, steps: [{ minCount: 1, diameter: 40, color: 'red' }] },
+      asIs,
+      [],
+    )
     expect(paints.circle.paint).toMatchObject({ 'circle-color': 'red', 'circle-radius': 20 })
   })
 })
@@ -42,7 +51,12 @@ describe('markerLayerPaints', () => {
   it('merges the engine overrides over the built paint', () => {
     const paints = markerLayerPaints(
       { pointStyle: DEFAULT_POINT_STYLE, clustering: yayandoClusters },
-      { layers: { clusterCount: { paint: { 'text-halo-width': 1 } }, point: { paint: { 'circle-color': ['get', 'tint'] } } } },
+      {
+        layers: {
+          clusterCount: { paint: { 'text-halo-width': 1 } },
+          point: { paint: { 'circle-color': ['get', 'tint'] } },
+        },
+      },
       asIs,
     )
     expect(paints.cluster?.count.paint).toEqual({ 'text-color': '#FFFFFF', 'text-halo-width': 1 })
