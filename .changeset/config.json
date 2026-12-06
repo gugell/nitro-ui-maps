@@ -4,7 +4,16 @@
   "access": "public",
   "fixed": [["@gugell/nitro-ui-maps", "@gugell/nitro-ui-maps-maplibre"]],
   "updateInternalDependencies": "patch",
-  "changelog": ["@changesets/changelog-github", { "repo": "gugell/nitro-ui-maps" }],
+  "changelog": [
+    "@changesets/changelog-github",
+    {
+      "repo": "gugell/nitro-ui-maps"
+    }
+  ],
   "commit": false,
-  "format": false
+  "format": false,
+  "privatePackages": {
+    "version": false,
+    "tag": false
+  }
 }
