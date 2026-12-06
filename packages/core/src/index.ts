@@ -1,10 +1,12 @@
 // @gugell/nitro-ui-maps: one map API for NitroUI apps, drawn by whichever engine the app installs
 // (@gugell/nitro-ui-maps-maplibre, …). Screens use MapView and these types; the app picks the engine.
-export { MapProvider, MapView, useMapEngine } from './MapProvider'
+export { MapView, type MapViewPropsWithEngine, type MapViewPropsWithProvidedEngine } from './MapView'
+export { MapProvider, useProvidedMapEngine } from './MapProvider'
 export { createMapView, type BoundMapView } from './createMapView'
-export { defineMapEngine, unsupportedOptions, NO_CAPABILITIES } from './engine'
+export { createMapEngine, getMapEngine, unsupportedOptions, NO_CAPABILITIES } from './engine'
+export { useMapEngine } from './useMapEngine'
 export { useMapViewOptions } from './useMapViewOptions'
-export { structuralKey, useLatestCallback, useStructuralValue } from './stable'
+export { sameItems, structuralKey, useLatestCallback, useStableItems, useStructuralValue } from './stable'
 export {
   isOnGlobe,
   resolveClustering,
@@ -16,7 +18,13 @@ export {
   resolveUserLocation,
   validMarkers,
 } from './resolve'
-export { DEFAULT_CLUSTER_STYLE, DEFAULT_GESTURES, DEFAULT_POINT_STYLE, DEFAULT_USER_LOCATION, NO_INSETS } from './defaults'
+export {
+  DEFAULT_CLUSTER_STYLE,
+  DEFAULT_GESTURES,
+  DEFAULT_POINT_STYLE,
+  DEFAULT_USER_LOCATION,
+  NO_INSETS,
+} from './defaults'
 export { WORLD_SIZE, regionForZoom, zoomForRegion } from './region'
 export type * from './types/geo'
 export type * from './types/markers'

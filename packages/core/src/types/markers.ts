@@ -53,6 +53,12 @@ export interface MapMarker {
   readonly id: string
   readonly coordinate: MapCoordinate
   readonly icon?: string
+  /**
+   * The icon it wears while it is the view's `selectedMarkerId` (a larger or highlighted look);
+   * `icon` when absent. Keep the selection out of the markers themselves: a marker list that
+   * changes on every pick re-sends every marker, while `selectedMarkerId` and this cost nothing.
+   */
+  readonly selectedIcon?: string
   readonly properties?: MapMarkerProperties
 }
 
