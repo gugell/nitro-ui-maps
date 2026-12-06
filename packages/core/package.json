@@ -1,6 +1,6 @@
 {
   "name": "@gugell/nitro-ui-maps",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "One map API for NitroUI apps on iOS and Android, drawn by the engine you install (MapLibre Native first): camera, markers with icons and clustering, gestures, the user's location.",
   "keywords": [
     "android",
