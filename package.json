@@ -1,70 +1,15 @@
 {
-  "name": "@gugell/nitro-ui-maps",
-  "version": "0.1.0",
-  "description": "MapLibre Native maps for NitroUI apps on iOS and Android: native pan, pinch, rotate and double-tap, GeoJSON markers with clustering, and the user's location.",
-  "keywords": [
-    "nitro-ui",
-    "nitroui",
-    "nitro",
-    "nitro-modules",
-    "maplibre",
-    "map",
-    "maps",
-    "mapview",
-    "ios",
-    "android"
-  ],
-  "license": "MIT",
-  "homepage": "https://github.com/gugell/nitro-ui-maps#readme",
-  "bugs": {
-    "url": "https://github.com/gugell/nitro-ui-maps/issues"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/gugell/nitro-ui-maps.git"
-  },
+  "name": "nitro-ui-maps-workspace",
+  "private": true,
   "type": "module",
-  "exports": {
-    ".": "./src/index.ts",
-    "./package.json": "./package.json"
-  },
-  "imports": {
-    "#nitro/*": "./nitrogen/generated/shared/javascript/*.cjs"
-  },
+  "packageManager": "pnpm@12.21.0",
   "scripts": {
-    "test": "bun test src",
-    "typecheck": "tsc --noEmit -p tsconfig.json",
-    "specs": "bun run --bun nitrogen"
-  },
-  "peerDependencies": {
-    "nitro-core": "1.0.0-alpha.nightly.137.gd4793c40b8b8",
-    "nitro-ui-renderer": ">=0.3.0 <0.4.0",
-    "react": ">=19.3.0"
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "specs": "pnpm --filter @gugell/nitro-ui-maps-maplibre specs"
   },
   "devDependencies": {
-    "@types/bun": "^1.3.0",
-    "@types/react": "19.3.0",
-    "nitro-core": "1.0.0-alpha.nightly.137.gd4793c40b8b8",
-    "nitro-ui-renderer": "0.3.0",
-    "nitrogen": "1.0.0-alpha.nightly.137.gd4793c40b8b8",
-    "react": "19.3.0",
-    "typescript": "7.0.2"
-  },
-  "publishConfig": {
-    "registry": "https://npm.pkg.github.com",
-    "access": "public"
-  },
-  "files": [
-    "src",
-    "!src/**/*.test.ts",
-    "Package.swift",
-    "ios",
-    "android/build.gradle",
-    "android/src",
-    "nitrogen/generated",
-    "nitro.json",
-    "README.md",
-    "CHANGELOG.md",
-    "LICENSE"
-  ]
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
 }
