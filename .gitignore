@@ -3,3 +3,5 @@ node_modules/
 .swiftpm/
 **/android/build/
 dist/
+docs/.vitepress/cache
+docs/.vitepress/dist

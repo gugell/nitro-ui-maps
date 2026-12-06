@@ -35,19 +35,21 @@ The map never asks for the location by itself; `locateUser()` asks the first tim
 
 ## Use
 
+Documentation: [MapLibre Native](https://gugell.github.io/nitro-ui-maps/engines/maplibre)
+
 ```tsx
-import { createMapView } from '@gugell/nitro-ui-maps'
-import { OSM_RASTER_STYLE, maplibre } from '@gugell/nitro-ui-maps-maplibre'
+import { MapView } from '@gugell/nitro-ui-maps'
+import { OSM_RASTER_STYLE, createMapLibreEngine } from '@gugell/nitro-ui-maps-maplibre'
 
-const CityMap = createMapView(
-  maplibre({
-    fallbackStyle: OSM_RASTER_STYLE,
-    onStyleError: (error) => console.warn(error.message),
-    layers: { clusterCount: { paint: { 'text-halo-color': 'rgba(0,0,0,0.15)', 'text-halo-width': 1 } } },
-  }),
-)
+// Module scope: each call makes a new view component.
+const engine = createMapLibreEngine({
+  fallbackStyle: OSM_RASTER_STYLE,
+  onStyleError: (error) => console.warn(error.message),
+  layers: { clusterCount: { paint: { 'text-halo-color': 'rgba(0,0,0,0.15)', 'text-halo-width': 1 } } },
+})
 
-<CityMap
+<MapView
+  engine={engine}
   layout={{ flex: 1 }}
   mapStyle={styleUrl}
   camera={camera}
@@ -59,19 +61,17 @@ const CityMap = createMapView(
 />
 ```
 
-### Engine options (`maplibre(options)`)
+### Engine options (`createMapLibreEngine(options)`)
 
-| Option                       | What it does                                                                                                                                                                                                        |
-| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `defaultStyle`               | The style a view draws without `mapStyle`. Default `OSM_RASTER_STYLE`.                                                                                                                                              |
-| `fallbackStyle`              | Drawn when a style URL can't be read. Default `OSM_RASTER_STYLE`.                                                                                                                                                   |
-| `fetchStyle`, `onStyleError` | How style URLs are read (default `fetch`), and the failure report.                                                                                                                                                  |
-| `textFont`                   | The font stack of cluster counts; the style must serve it. Default `['Noto Sans Regular']`.                                                                                                                         |
-| `layers`                     | MapLibre `paint` / `layout` merged over the built `point`, `cluster` and `clusterCount` layers: data-driven colours (`['get', 'category']` from marker `properties`), halos, anything the shared options don't say. |
+| Option                       | What it does                                                                                    |
+| ---------------------------- | ----------------------------------------------------------------------------------------------- |
+| `defaultStyle`               | The style a view draws without `mapStyle`. Default `OSM_RASTER_STYLE`.                          |
+| `fallbackStyle`              | Drawn when a style URL can't be read. Default `OSM_RASTER_STYLE`.                               |
+| `fetchStyle`, `onStyleError` | How style URLs are read (default `fetch`), and the failure report.                              |
+| `textFont`                   | The font stack of cluster counts; the style must serve it. Default `['Noto Sans Regular']`.     |
+| `layers`                     | MapLibre `paint` / `layout` merged over the built `point`, `cluster` and `clusterCount` layers. |
 
-Call `maplibre()` once at module scope: each call makes a new view component.
-
-### View props (`createMapView(engine)`)
+### View props
 
 | Prop       | What it does                                                                                |
 | ---------- | ------------------------------------------------------------------------------------------- |
@@ -89,7 +89,7 @@ secret key there.
 
 ### Lower-level helpers
 
-`markerSources`, `markerLayers`, `withMarkerLayers`, `markerLayerPaints`, `clusterLayerPaints`,
+`markersGeoJSON`, `markerLayers`, `withMarkerLayers`, `markerLayerPaints`, `clusterLayerPaints`,
 `pointLayerPaint`, `cssColor`, `loadStyle` and `useMapStyle`: what the view builds, for tests or a
 custom view.
 

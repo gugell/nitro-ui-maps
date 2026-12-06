@@ -1,5 +1,10 @@
 packages:
   - packages/*
+  - docs
+
+# esbuild (VitePress) runs from its platform package; its install script isn't needed.
+allowBuilds:
+  esbuild: false
 
 # One version of each shared dependency for every package (`catalog:` in package.json).
 catalog:

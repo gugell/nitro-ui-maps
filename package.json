@@ -11,7 +11,9 @@
     "release": "changeset publish",
     "lint": "oxlint --max-warnings 0",
     "format": "oxfmt",
-    "format:check": "oxfmt --check"
+    "format:check": "oxfmt --check",
+    "docs:dev": "pnpm --filter nitro-ui-maps-docs docs:dev",
+    "docs:build": "pnpm --filter nitro-ui-maps-docs docs:build"
   },
   "devDependencies": {
     "@changesets/changelog-github": "2.0.1",

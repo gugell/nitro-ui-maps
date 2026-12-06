@@ -24,6 +24,7 @@ jobs:
       - run: pnpm format:check
       - run: pnpm typecheck
       - run: pnpm test
+      - run: pnpm docs:build
       # The committed bindings must match the specs.
       - run: pnpm specs && git diff --exit-code -- packages/maplibre/nitrogen
   changeset:

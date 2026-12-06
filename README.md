@@ -4,80 +4,46 @@ One map API for [NitroUI](https://github.com/margelo) apps, with the engine as a
 once. Screens describe the map (camera, markers, clusters, gestures, the user's location); an engine
 package draws it natively.
 
-| Package                                               | What it is                                                                                                    |
-| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| [`@gugell/nitro-ui-maps`](packages/core)              | The core: `MapView`, `MapProvider`, `createMapView`, `defineMapEngine` and the option types. Pure TypeScript. |
-| [`@gugell/nitro-ui-maps-maplibre`](packages/maplibre) | The MapLibre Native engine (iOS and Android), any MapLibre style.                                             |
+**Documentation: [gugell.github.io/nitro-ui-maps](https://gugell.github.io/nitro-ui-maps/)**
+
+| Package                                               | What it is                                                                                     |
+| ----------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| [`@gugell/nitro-ui-maps`](packages/core)              | The core: `MapView`, `MapProvider`, the engine contract and the option types. Pure TypeScript. |
+| [`@gugell/nitro-ui-maps-maplibre`](packages/maplibre) | The MapLibre Native engine (iOS and Android), any MapLibre style.                              |
 
 More engines (Apple Maps, Google Maps) are packages implementing the same contract.
 
-## How it fits together
-
-```
-screen ── MapView (options) ──▶ core: resolve defaults, check capabilities
-                                  │
-                                  ▼
-                          engine.View (resolved options + engine props)
-                                  │
-                                  ▼
-                        native map (MapLibre Native, …)
-```
-
-- **Options, not paint.** Screens pass engine-neutral options (`clustering: true`, `pointStyle`,
-  `gestures`). The core fills every default in one place (`resolveMapViewOptions`), so engines
-  never apply their own and the map looks the same on each.
-- **Engines are values.** An engine package exports a factory (`maplibre(options)`) that returns
-  an engine made by `defineMapEngine`: an id, its capabilities and its view. Configure it once,
-  keep it at module scope.
-- **Two ways to pick one.** `<MapProvider engine={…}>` at the root, so screens use the plain
-  `MapView`; or `createMapView(engine)`, a view that also takes that engine's own props, typed
-  (a MapLibre `mapStyle`).
-- **Capabilities.** Each engine says what it draws (clustering, rotation, pitch, the user's
-  location, glyph kinds). The view warns once about an option the engine would ignore, and an app
-  can read `engine.capabilities` to adapt.
-- **Escape hatches stay with the engine.** What the shared options can't say (MapLibre paint
-  expressions, fonts) is an option of that engine's factory, never an untyped bag on the view.
-
 ## Quick start
 
+```bash
+pnpm add @gugell/nitro-ui-maps @gugell/nitro-ui-maps-maplibre
+```
+
 ```tsx
-import { MapProvider, MapView } from '@gugell/nitro-ui-maps'
-import { maplibre } from '@gugell/nitro-ui-maps-maplibre'
+import { MapView } from '@gugell/nitro-ui-maps'
+import { createMapLibreEngine } from '@gugell/nitro-ui-maps-maplibre'
 
-const engine = maplibre()
+const engine = createMapLibreEngine() // module scope
 
-export function App() {
+export function CityMap() {
   return (
-    <MapProvider engine={engine}>
-      <MapView layout={{ flex: 1 }} camera={{ latitude: 48.2082, longitude: 16.3738, zoom: 12 }} clustering />
-    </MapProvider>
+    <MapView
+      engine={engine}
+      layout={{ flex: 1 }}
+      camera={{ latitude: 48.2082, longitude: 16.3738, zoom: 12 }}
+      clustering
+    />
   )
 }
 ```
 
-Install, permissions and every option: [core](packages/core/README.md),
-[maplibre](packages/maplibre/README.md).
-
-## Writing an engine
-
-An engine is a package with a native view and a factory:
-
-```ts
-import { defineMapEngine, type MapEngine } from '@gugell/nitro-ui-maps'
-
-export function appleMaps(options: AppleMapsOptions = {}): MapEngine<AppleMapsViewProps> {
-  return defineMapEngine({
-    id: 'apple-maps',
-    capabilities: { rotation: true, pitch: true, userLocation: true, clustering: true, glyphs: ['sfSymbol'] },
-    View: createAppleMapsView(options), // receives MapEngineViewProps<AppleMapsViewProps>
-  })
-}
-```
-
-The view receives resolved options (no defaults left to apply), layout props, the ref (implement
-`MapViewHandle.locateUser`) and its own props. Keep the camera's zoom on the core's scale (a
-512-point world at zoom 0) and convert inside the engine. Register a unique host view name and
-native module name, so engines can be installed side by side.
+- Engines are values: create one with its package's factory, then pass it to a view, provide it to
+  a tree with `MapProvider`, or bind a component with `createMapView`.
+  [Engines](https://gugell.github.io/nitro-ui-maps/guide/engines)
+- Screens pass engine-neutral options. The core fills every default, so maps look alike on every
+  engine. [Concepts](https://gugell.github.io/nitro-ui-maps/guide/concepts)
+- Selection, clustering and re-renders stay cheap. [Performance](https://gugell.github.io/nitro-ui-maps/guide/performance)
+- Upgrading from 0.2: [Migrating to 0.3](https://gugell.github.io/nitro-ui-maps/guide/migrating)
 
 ## Develop
 
@@ -86,6 +52,9 @@ pnpm install
 pnpm test        # vitest, both packages
 pnpm typecheck   # tsc, including packages/maplibre/typecheck (the public API composes)
 pnpm specs       # regenerate the maplibre engine's Nitrogen bindings (committed)
+pnpm lint        # oxlint
+pnpm format      # oxfmt (CI runs format:check)
+pnpm docs:dev    # the docs site, live
 ```
 
 Releases run on [Changesets](https://changesets.dev), and both packages always share one version:
