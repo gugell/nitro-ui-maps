@@ -1,41 +1,77 @@
-# Changesets release flow. On main, pending changesets open (or update) a "Version packages" PR that
-# bumps both packages in lockstep and writes their changelogs. Merging that PR publishes them to
-# GitHub Packages, tags the release and creates its GitHub Release.
+# Changesets release flow, publishing to npm with trusted publishing (OIDC: no npm token anywhere).
+# On main, pending changesets open (or update) a "chore: release packages" PR that bumps both
+# packages in lockstep and writes their changelogs. Merging it publishes them to npm with
+# provenance, tags the release and creates its GitHub Release. Each job gets only the permissions
+# its step needs: only the publish job can mint the npm OIDC token.
 name: Release
 on:
   push:
     branches: [main]
-permissions:
-  contents: write
-  pull-requests: write
-  packages: write
+permissions: {}
 concurrency:
   group: release
   cancel-in-progress: false
 jobs:
-  release:
+  mode:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      mode: ${{ steps.mode.outputs.mode }}
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
           cache: pnpm
-          registry-url: https://npm.pkg.github.com
-          scope: '@gugell'
+      - run: pnpm install --frozen-lockfile
+      - id: mode
+        uses: changesets/action/select-mode@v2
+
+  version:
+    needs: mode
+    if: needs.mode.outputs.mode == 'version'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: changesets/action/version@v2
+        with:
+          script: pnpm run version
+          pr-title: 'chore: release packages'
+          commit-message: 'chore: release packages'
+
+  publish:
+    needs: mode
+    if: needs.mode.outputs.mode == 'publish'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write # tags and the GitHub Release
+      id-token: write # npm trusted publishing
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+          registry-url: https://registry.npmjs.org
       - run: pnpm install --frozen-lockfile
       - run: pnpm typecheck
       - run: pnpm test
-      - uses: changesets/action@v2
+      - uses: changesets/action/publish@v2
         with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          version-script: pnpm run version
-          publish-script: pnpm run release
-          pr-title: 'chore: release packages'
-          commit-message: 'chore: release packages'
+          script: pnpm run release
           create-github-releases: true
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NPM_TOKEN: ${{ secrets.GITHUB_TOKEN }}

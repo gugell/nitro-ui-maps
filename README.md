@@ -94,7 +94,10 @@ Releases run on [Changesets](https://changesets.dev), and both packages always s
    notices). The Check workflow fails a PR that changes a package without one.
 2. On main, the Release workflow opens a "chore: release packages" PR with the bumped versions and
    changelogs.
-3. Merging it publishes both packages to GitHub Packages, tags them and creates the GitHub Release.
+3. Merging it publishes both packages to npm, tags them and creates the GitHub Release. Publishing
+   uses npm trusted publishing: the Release workflow's publish job proves who it is to npm with a
+   GitHub OIDC token, so there is no npm token to leak, and every version carries a provenance
+   attestation. Versions up to 0.2.1 are also on GitHub Packages; npm is the registry from now on.
 
 ## License
 

@@ -15,7 +15,7 @@ raster tiles.
 
 ## Install
 
-Set up the `@gugell` scope as in the [core README](../core/README.md), then:
+From npm:
 
 ```bash
 pnpm add @gugell/nitro-ui-maps @gugell/nitro-ui-maps-maplibre
