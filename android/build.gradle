@@ -1,0 +1,5 @@
+// Applied by NitroUI's Android runtime project: MapLibre Native for Android (OpenGL ES variant,
+// as @maplibre/maplibre-react-native ships it), from Maven Central.
+dependencies {
+  implementation "org.maplibre.gl:android-sdk-opengl:13.2.0"
+}
