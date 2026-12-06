@@ -1,8 +1,11 @@
-import type { ComponentType } from 'react'
+import type { ReactNode } from 'react'
 import type { MapGlyphKind } from './markers'
 import type { MapLayoutProps, MapViewRefProp, ResolvedMapViewOptions } from './view'
 
-/** What an engine can draw, so an app can adapt and the view can warn about options it ignores. */
+/**
+ * What an engine can draw. An app reads it before it relies on an option (as a camera app reads
+ * `device.hasFlash`); the view also warns once about an option its engine ignores.
+ */
 export interface MapEngineCapabilities {
   readonly clustering: boolean
   readonly rotation: boolean
@@ -12,27 +15,54 @@ export interface MapEngineCapabilities {
   readonly glyphs: readonly MapGlyphKind[]
 }
 
+/** A capability that is on or off: what `MapEngineFilter.needs` names. */
+export type MapEngineFeature = Exclude<keyof MapEngineCapabilities, 'glyphs'>
+
 /** No engine-specific props. */
 export type NoEngineProps = Record<never, never>
 
 /** What an engine's view receives: resolved options, layout, the ref, and the engine's own props. */
-export type MapEngineViewProps<EngineProps extends object = NoEngineProps> = ResolvedMapViewOptions & MapLayoutProps & MapViewRefProp & EngineProps
+export type MapEngineViewProps<EngineProps extends object = NoEngineProps> = ResolvedMapViewOptions &
+  MapLayoutProps &
+  MapViewRefProp &
+  EngineProps
 
 /**
- * A map engine: a native map behind the shared options. `EngineProps` are the props only this
- * engine understands (a MapLibre style, a Google map id); a view made with `createMapView(engine)`
- * takes them next to the shared ones, typed.
+ * A map engine: a native map behind the shared options, as a value. An app creates one with its
+ * engine package's factory (`createMapLibreEngine(options)`), keeps it at module scope, and hands it
+ * to a view (`<MapView engine={engine} />`). `EngineProps` are the props only this engine
+ * understands (a MapLibre style, a Google map id); a view with this engine takes them, typed.
  */
 export interface MapEngine<EngineProps extends object = NoEngineProps> {
-  /** A short, unique, kebab-case name (`maplibre`, `apple-maps`). */
+  /** A short, unique, kebab-case id (`maplibre`, `apple-maps`). */
   readonly id: string
+  /** A name for people (`MapLibre Native`). */
+  readonly name: string
   readonly capabilities: MapEngineCapabilities
-  readonly View: ComponentType<MapEngineViewProps<EngineProps>>
+  /**
+   * Draws the map. A method, so an engine with its own props is still a `MapEngine` wherever one is
+   * held (a list to pick from, a provider): its view only ever gets the props of the view rendering it.
+   */
+  View(props: MapEngineViewProps<EngineProps>): ReactNode
 }
 
-/** What `defineMapEngine` takes: capabilities not given are off. */
+/** An engine's own props. */
+export type EnginePropsOf<Engine> = Engine extends MapEngine<infer EngineProps> ? EngineProps : never
+
+/** What `createMapEngine` takes: a name defaults to the id, capabilities not given are off. */
 export interface MapEngineDefinition<EngineProps extends object = NoEngineProps> {
   readonly id: string
+  readonly name?: string
   readonly capabilities?: Partial<MapEngineCapabilities>
-  readonly View: ComponentType<MapEngineViewProps<EngineProps>>
+  readonly View: (props: MapEngineViewProps<EngineProps>) => ReactNode
+}
+
+/**
+ * What a map needs from its engine, for picking one of several (`useMapEngine`). A ranking, not a
+ * gate: the engine that has the most of it wins, ties go to the earlier engine, and an engine is
+ * returned even when none has everything; check its `capabilities` for what's missing.
+ */
+export interface MapEngineFilter {
+  readonly needs?: readonly MapEngineFeature[]
+  readonly glyphs?: readonly MapGlyphKind[]
 }

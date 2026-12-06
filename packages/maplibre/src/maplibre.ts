@@ -1,4 +1,4 @@
-import { defineMapEngine } from '@gugell/nitro-ui-maps'
+import { createMapEngine } from '@gugell/nitro-ui-maps'
 import type { MapEngine, MapEngineCapabilities } from '@gugell/nitro-ui-maps'
 import { createMapLibreView } from './MapLibreView'
 import type { MapLibreEngineOptions, MapLibreViewProps } from './types'
@@ -12,14 +12,21 @@ export const MAPLIBRE_CAPABILITIES: MapEngineCapabilities = {
   glyphs: ['sfSymbol', 'androidDrawable'],
 }
 
+/** The MapLibre Native engine: its views take `mapStyle` next to the shared props. */
+export type MapLibreEngine = MapEngine<MapLibreViewProps>
+
 /**
- * The MapLibre Native engine, configured. Call once at module scope and keep the engine: each call
- * makes a new view component, so a new engine in a render remounts the native map.
+ * Creates the MapLibre Native engine with this configuration. Create it once at module scope and
+ * keep it: each call makes a new view component, so an engine created in a render remounts the map.
  *
- *   const engine = maplibre({ fallbackStyle, layers: { clusterCount: { paint: { 'text-halo-width': 1 } } } })
- *   <MapProvider engine={engine}>…</MapProvider>        // screens use MapView
- *   const CityMap = createMapView(engine)               // or a view that takes mapStyle, typed
+ *   export const mapEngine = createMapLibreEngine({ fallbackStyle })
+ *   <MapView engine={mapEngine} mapStyle={styleUrl} markers={markers} clustering />
  */
-export function maplibre(options: MapLibreEngineOptions = {}): MapEngine<MapLibreViewProps> {
-  return defineMapEngine<MapLibreViewProps>({ id: 'maplibre', capabilities: MAPLIBRE_CAPABILITIES, View: createMapLibreView(options) })
+export function createMapLibreEngine(options: MapLibreEngineOptions = {}): MapLibreEngine {
+  return createMapEngine<MapLibreViewProps>({
+    id: 'maplibre',
+    name: 'MapLibre Native',
+    capabilities: MAPLIBRE_CAPABILITIES,
+    View: createMapLibreView(options),
+  })
 }

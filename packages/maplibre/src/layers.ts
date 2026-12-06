@@ -4,7 +4,15 @@
 // and hidden from the lower layers by their filter, so picking a marker changes a filter and that
 // small source, never the source of every marker. Pure: the view sends what these build to native.
 import type { MapMarker } from '@gugell/nitro-ui-maps'
-import type { MapFeatureProperties, MapLayer, MapLayerFilterData, MapStyle, MarkerFeature, MarkerFeatureCollection, MarkerLayerPaints } from './types'
+import type {
+  MapFeatureProperties,
+  MapLayer,
+  MapLayerFilterData,
+  MapStyle,
+  MarkerFeature,
+  MarkerFeatureCollection,
+  MarkerLayerPaints,
+} from './types'
 
 /** The (clustered) source of every marker. */
 export const MARKERS_SOURCE = 'nitro-maps-markers'
@@ -68,8 +76,14 @@ const featureJSON = (marker: MapMarker, selected: boolean): string => {
   const cached = cache.get(marker)
   if (cached !== undefined) return cached
   const properties: MapFeatureProperties = { ...marker.properties, markerId: marker.id, selected }
-  if (marker.icon) properties.icon = marker.icon
-  const feature: MarkerFeature = { type: 'Feature', id: marker.id, geometry: { type: 'Point', coordinates: [marker.coordinate.longitude, marker.coordinate.latitude] }, properties }
+  const icon = selected ? (marker.selectedIcon ?? marker.icon) : marker.icon
+  if (icon) properties.icon = icon
+  const feature: MarkerFeature = {
+    type: 'Feature',
+    id: marker.id,
+    geometry: { type: 'Point', coordinates: [marker.coordinate.longitude, marker.coordinate.latitude] },
+    properties,
+  }
   const json = JSON.stringify(feature)
   cache.set(marker, json)
   return json
@@ -89,16 +103,44 @@ export function markerLayers(paints: MarkerLayerPaints): MapLayer[] {
   const layers: MapLayer[] = []
   if (cluster) {
     layers.push(
-      { id: MARKER_LAYERS.clusters, type: 'circle', source: MARKERS_SOURCE, filter: CLUSTERED, paint: cluster.circle.paint ?? {}, layout: cluster.circle.layout ?? {} },
-      { id: MARKER_LAYERS.clusterCount, type: 'symbol', source: MARKERS_SOURCE, filter: CLUSTERED, paint: cluster.count.paint ?? {}, layout: cluster.count.layout ?? {} },
+      {
+        id: MARKER_LAYERS.clusters,
+        type: 'circle',
+        source: MARKERS_SOURCE,
+        filter: CLUSTERED,
+        paint: cluster.circle.paint ?? {},
+        layout: cluster.circle.layout ?? {},
+      },
+      {
+        id: MARKER_LAYERS.clusterCount,
+        type: 'symbol',
+        source: MARKERS_SOURCE,
+        filter: CLUSTERED,
+        paint: cluster.count.paint ?? {},
+        layout: cluster.count.layout ?? {},
+      },
     )
   }
   const pointPaint = point.paint ?? {}
   const pointLayout = point.layout ?? {}
   layers.push(
-    { id: MARKER_LAYERS.points, type: 'circle', source: MARKERS_SOURCE, filter: filters.points, paint: pointPaint, layout: pointLayout },
+    {
+      id: MARKER_LAYERS.points,
+      type: 'circle',
+      source: MARKERS_SOURCE,
+      filter: filters.points,
+      paint: pointPaint,
+      layout: pointLayout,
+    },
     { id: MARKER_LAYERS.icons, type: 'symbol', source: MARKERS_SOURCE, filter: filters.icons, layout: ICON_LAYOUT },
-    { id: MARKER_LAYERS.selectedPoint, type: 'circle', source: SELECTED_SOURCE, filter: NO_ICON, paint: pointPaint, layout: pointLayout },
+    {
+      id: MARKER_LAYERS.selectedPoint,
+      type: 'circle',
+      source: SELECTED_SOURCE,
+      filter: NO_ICON,
+      paint: pointPaint,
+      layout: pointLayout,
+    },
     { id: MARKER_LAYERS.selectedIcon, type: 'symbol', source: SELECTED_SOURCE, filter: HAS_ICON, layout: ICON_LAYOUT },
   )
   return layers
@@ -109,7 +151,9 @@ const EMPTY: MarkerFeatureCollection = { type: 'FeatureCollection', features: []
 /** The style with the marker sources (empty: the native map fills them) and layers on top of its own. */
 export function withMarkerLayers(style: MapStyle, paints: MarkerLayerPaints): MapStyle {
   const cluster = paints.cluster
-  const markers = cluster ? { type: 'geojson', data: EMPTY, cluster: true, clusterRadius: cluster.radius, clusterMaxZoom: cluster.maxZoom } : { type: 'geojson', data: EMPTY }
+  const markers = cluster
+    ? { type: 'geojson', data: EMPTY, cluster: true, clusterRadius: cluster.radius, clusterMaxZoom: cluster.maxZoom }
+    : { type: 'geojson', data: EMPTY }
   return {
     ...style,
     sources: { ...style.sources, [MARKERS_SOURCE]: markers, [SELECTED_SOURCE]: { type: 'geojson', data: EMPTY } },
