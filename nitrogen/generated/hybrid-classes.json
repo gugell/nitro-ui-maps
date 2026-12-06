@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "classes": {
+    "NativeMapView": {
+      "android": {
+        "implementation": {
+          "className": "HybridNativeMapView"
+        },
+        "language": "kotlin"
+      },
+      "apple": {
+        "implementation": {
+          "className": "HybridNativeMapView"
+        },
+        "language": "swift"
+      }
+    }
+  }
+}

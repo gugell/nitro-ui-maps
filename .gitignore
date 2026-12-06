@@ -1,6 +1,4 @@
 node_modules/
-# Nitrogen's bindings: `nitro-ui prepare` in an app (or `bunx nitrogen` before publishing) writes them.
-nitrogen/
 .build/
 .swiftpm/
 android/build/

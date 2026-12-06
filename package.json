@@ -33,7 +33,8 @@
   },
   "scripts": {
     "test": "bun test src",
-    "typecheck": "tsc --noEmit -p tsconfig.json"
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "specs": "bun run --bun nitrogen"
   },
   "peerDependencies": {
     "nitro-core": "1.0.0-alpha.nightly.137.gd4793c40b8b8",
@@ -45,6 +46,7 @@
     "@types/react": "19.3.0",
     "nitro-core": "1.0.0-alpha.nightly.137.gd4793c40b8b8",
     "nitro-ui-renderer": "0.3.0",
+    "nitrogen": "1.0.0-alpha.nightly.137.gd4793c40b8b8",
     "react": "19.3.0",
     "typescript": "7.0.2"
   },

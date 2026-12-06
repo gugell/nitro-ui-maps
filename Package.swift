@@ -9,7 +9,7 @@ let nitroDependencies: [Target.Dependency] = [
   .product(name: "NitroModules", package: "nitro-core"),
   .product(name: "NitroUIRenderer", package: "nitro-ui-renderer"),
 ]
-// MapLibre Native, the version Yayando's app runs through @maplibre/maplibre-react-native 11.3.4.
+// MapLibre Native, the version @maplibre/maplibre-react-native 11.3.4 runs.
 let mapLibre: Target.Dependency = .product(name: "MapLibre", package: "maplibre-gl-native-distribution")
 let cxxSettings: [CXXSetting] = [
   .define("DEBUG", .when(configuration: .debug)),
