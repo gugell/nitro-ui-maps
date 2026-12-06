@@ -2,24 +2,45 @@
   "name": "@gugell/nitro-ui-maps",
   "version": "0.2.1",
   "description": "One map API for NitroUI apps on iOS and Android, drawn by the engine you install (MapLibre Native first): camera, markers with icons and clustering, gestures, the user's location.",
-  "keywords": ["nitro-ui", "nitroui", "nitro", "map", "maps", "mapview", "ios", "android"],
-  "license": "MIT",
+  "keywords": [
+    "android",
+    "ios",
+    "map",
+    "maps",
+    "mapview",
+    "nitro",
+    "nitro-ui",
+    "nitroui"
+  ],
   "homepage": "https://github.com/gugell/nitro-ui-maps#readme",
-  "bugs": { "url": "https://github.com/gugell/nitro-ui-maps/issues" },
-  "repository": { "type": "git", "url": "git+https://github.com/gugell/nitro-ui-maps.git", "directory": "packages/core" },
+  "bugs": {
+    "url": "https://github.com/gugell/nitro-ui-maps/issues"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gugell/nitro-ui-maps.git",
+    "directory": "packages/core"
+  },
+  "files": [
+    "src",
+    "!src/**/*.test.ts",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
   "type": "module",
   "sideEffects": false,
   "exports": {
     ".": "./src/index.ts",
     "./package.json": "./package.json"
   },
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "test": "vitest run",
     "typecheck": "tsc --noEmit -p tsconfig.json"
-  },
-  "peerDependencies": {
-    "nitro-ui-renderer": ">=0.3.0 <0.5.0",
-    "react": ">=19.3.0"
   },
   "devDependencies": {
     "@types/react": "catalog:",
@@ -29,6 +50,8 @@
     "typescript": "catalog:",
     "vitest": "catalog:"
   },
-  "publishConfig": { "access": "public" },
-  "files": ["src", "!src/**/*.test.ts", "README.md", "CHANGELOG.md", "LICENSE"]
+  "peerDependencies": {
+    "nitro-ui-renderer": ">=0.3.0 <0.5.0",
+    "react": ">=19.3.0"
+  }
 }

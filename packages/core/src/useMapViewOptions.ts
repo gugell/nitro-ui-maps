@@ -1,6 +1,13 @@
 import { useMemo } from 'react'
 import { NO_INSETS } from './defaults'
-import { resolveClustering, resolveGestures, resolveMarkerIcons, resolvePointStyle, resolveUserLocation, validMarkers } from './resolve'
+import {
+  resolveClustering,
+  resolveGestures,
+  resolveMarkerIcons,
+  resolvePointStyle,
+  resolveUserLocation,
+  validMarkers,
+} from './resolve'
 import { useLatestCallback, useStructuralValue } from './stable'
 import type { MapViewOptions, ResolvedMapViewOptions } from './types/view'
 

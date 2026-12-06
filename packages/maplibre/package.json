@@ -2,41 +2,27 @@
   "name": "@gugell/nitro-ui-maps-maplibre",
   "version": "0.2.1",
   "description": "The MapLibre Native engine for @gugell/nitro-ui-maps: native pan, pinch, rotate and double-tap, GeoJSON markers with clustering, any MapLibre style, the user's location.",
-  "keywords": ["nitro-ui", "nitroui", "nitro", "nitro-modules", "maplibre", "map", "maps", "ios", "android"],
-  "license": "MIT",
+  "keywords": [
+    "android",
+    "ios",
+    "map",
+    "maplibre",
+    "maps",
+    "nitro",
+    "nitro-modules",
+    "nitro-ui",
+    "nitroui"
+  ],
   "homepage": "https://github.com/gugell/nitro-ui-maps#readme",
-  "bugs": { "url": "https://github.com/gugell/nitro-ui-maps/issues" },
-  "repository": { "type": "git", "url": "git+https://github.com/gugell/nitro-ui-maps.git", "directory": "packages/maplibre" },
-  "type": "module",
-  "exports": {
-    ".": "./src/index.ts",
-    "./package.json": "./package.json"
+  "bugs": {
+    "url": "https://github.com/gugell/nitro-ui-maps/issues"
   },
-  "imports": {
-    "#nitro/*": "./nitrogen/generated/shared/javascript/*.cjs"
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gugell/nitro-ui-maps.git",
+    "directory": "packages/maplibre"
   },
-  "scripts": {
-    "test": "vitest run",
-    "typecheck": "tsc --noEmit -p tsconfig.json",
-    "specs": "nitrogen"
-  },
-  "peerDependencies": {
-    "@gugell/nitro-ui-maps": "workspace:^",
-    "nitro-core": "1.0.0-alpha.nightly.137.gd4793c40b8b8",
-    "nitro-ui-renderer": ">=0.3.0 <0.5.0",
-    "react": ">=19.3.0"
-  },
-  "devDependencies": {
-    "@gugell/nitro-ui-maps": "workspace:*",
-    "@types/react": "catalog:",
-    "nitro-core": "catalog:",
-    "nitro-ui-renderer": "catalog:",
-    "nitrogen": "catalog:",
-    "react": "catalog:",
-    "typescript": "catalog:",
-    "vitest": "catalog:"
-  },
-  "publishConfig": { "access": "public" },
   "files": [
     "src",
     "!src/**/*.test.ts",
@@ -49,5 +35,37 @@
     "README.md",
     "CHANGELOG.md",
     "LICENSE"
-  ]
+  ],
+  "type": "module",
+  "imports": {
+    "#nitro/*": "./nitrogen/generated/shared/javascript/*.cjs"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "specs": "nitrogen"
+  },
+  "devDependencies": {
+    "@gugell/nitro-ui-maps": "workspace:*",
+    "@types/react": "catalog:",
+    "nitro-core": "catalog:",
+    "nitro-ui-renderer": "catalog:",
+    "nitrogen": "catalog:",
+    "react": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  },
+  "peerDependencies": {
+    "@gugell/nitro-ui-maps": "workspace:^",
+    "nitro-core": "1.0.0-alpha.nightly.137.gd4793c40b8b8",
+    "nitro-ui-renderer": ">=0.3.0 <0.5.0",
+    "react": ">=19.3.0"
+  }
 }

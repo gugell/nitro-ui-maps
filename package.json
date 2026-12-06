@@ -2,19 +2,24 @@
   "name": "nitro-ui-maps-workspace",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@12.21.0",
   "scripts": {
     "typecheck": "pnpm -r typecheck",
     "test": "pnpm -r test",
     "specs": "pnpm --filter @gugell/nitro-ui-maps-maplibre specs",
     "changeset": "changeset",
     "version": "changeset version && pnpm install --lockfile-only",
-    "release": "changeset publish"
+    "release": "changeset publish",
+    "lint": "oxlint --max-warnings 0",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check"
   },
   "devDependencies": {
     "@changesets/changelog-github": "2.0.1",
     "@changesets/cli": "3.1.0",
+    "oxfmt": "catalog:",
+    "oxlint": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"
-  }
+  },
+  "packageManager": "pnpm@12.21.0"
 }

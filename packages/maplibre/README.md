@@ -6,12 +6,12 @@ zoom, rotate, pitch). Markers are GeoJSON points drawn by style layers, so thous
 one source update, not thousands of views. No API key needed: by default it shows OpenStreetMap's
 raster tiles.
 
-| | |
-| --- | --- |
-| iOS | MapLibre Native 6.26.0 (Swift Package `maplibre-gl-native-distribution`) |
-| Android | `org.maplibre.gl:android-sdk-opengl:13.2.0` (Maven Central) |
-| NitroUI | `nitro-ui-renderer` 0.3 or 0.4, `nitro-core` (the version your app pins) |
-| Native module | `NitroMapLibre`, host view `NitroMapLibreView` |
+|               |                                                                          |
+| ------------- | ------------------------------------------------------------------------ |
+| iOS           | MapLibre Native 6.26.0 (Swift Package `maplibre-gl-native-distribution`) |
+| Android       | `org.maplibre.gl:android-sdk-opengl:13.2.0` (Maven Central)              |
+| NitroUI       | `nitro-ui-renderer` 0.3 or 0.4, `nitro-core` (the version your app pins) |
+| Native module | `NitroMapLibre`, host view `NitroMapLibreView`                           |
 
 ## Install
 
@@ -61,20 +61,20 @@ const CityMap = createMapView(
 
 ### Engine options (`maplibre(options)`)
 
-| Option | What it does |
-| --- | --- |
-| `defaultStyle` | The style a view draws without `mapStyle`. Default `OSM_RASTER_STYLE`. |
-| `fallbackStyle` | Drawn when a style URL can't be read. Default `OSM_RASTER_STYLE`. |
-| `fetchStyle`, `onStyleError` | How style URLs are read (default `fetch`), and the failure report. |
-| `textFont` | The font stack of cluster counts; the style must serve it. Default `['Noto Sans Regular']`. |
-| `layers` | MapLibre `paint` / `layout` merged over the built `point`, `cluster` and `clusterCount` layers: data-driven colours (`['get', 'category']` from marker `properties`), halos, anything the shared options don't say. |
+| Option                       | What it does                                                                                                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `defaultStyle`               | The style a view draws without `mapStyle`. Default `OSM_RASTER_STYLE`.                                                                                                                                              |
+| `fallbackStyle`              | Drawn when a style URL can't be read. Default `OSM_RASTER_STYLE`.                                                                                                                                                   |
+| `fetchStyle`, `onStyleError` | How style URLs are read (default `fetch`), and the failure report.                                                                                                                                                  |
+| `textFont`                   | The font stack of cluster counts; the style must serve it. Default `['Noto Sans Regular']`.                                                                                                                         |
+| `layers`                     | MapLibre `paint` / `layout` merged over the built `point`, `cluster` and `clusterCount` layers: data-driven colours (`['get', 'category']` from marker `properties`), halos, anything the shared options don't say. |
 
 Call `maplibre()` once at module scope: each call makes a new view component.
 
 ### View props (`createMapView(engine)`)
 
-| Prop | What it does |
-| --- | --- |
+| Prop       | What it does                                                                                |
+| ---------- | ------------------------------------------------------------------------------------------- |
 | `mapStyle` | A MapLibre style object, or a style URL (read in JS so the marker layers can be merged in). |
 
 Plus every shared option of the core's `MapView`.

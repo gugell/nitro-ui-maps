@@ -26,6 +26,8 @@ const byMinCount = (a: MapClusterStep, b: MapClusterStep) => a.minCount - b.minC
 export function resolveClustering(input: boolean | Partial<MapClusterStyle> | undefined): MapClusterStyle | null {
   if (input === undefined || input === false) return null
   if (input === true) return DEFAULT_CLUSTER_STYLE
+  // A sorted copy; not toSorted, which older Hermes builds lack.
+  // oxlint-disable-next-line unicorn/no-array-sort
   const steps = input.steps && input.steps.length > 0 ? [...input.steps].sort(byMinCount) : DEFAULT_CLUSTER_STYLE.steps
   return { ...DEFAULT_CLUSTER_STYLE, ...input, steps }
 }
@@ -65,7 +67,9 @@ export function resolveMarkerIcons(icons: readonly MapMarkerIcon[] | undefined):
 /** A marker on the globe: finite, latitude within ±90 and longitude within ±180. */
 export const isOnGlobe = (marker: MapMarker): boolean => {
   const { latitude, longitude } = marker.coordinate
-  return Number.isFinite(latitude) && Number.isFinite(longitude) && Math.abs(latitude) <= 90 && Math.abs(longitude) <= 180
+  return (
+    Number.isFinite(latitude) && Number.isFinite(longitude) && Math.abs(latitude) <= 90 && Math.abs(longitude) <= 180
+  )
 }
 
 /** The markers an engine can draw: those on the globe. */
