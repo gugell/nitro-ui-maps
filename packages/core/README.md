@@ -3,22 +3,7 @@
 The engine-neutral core of [nitro-ui-maps](../../README.md): one map API for NitroUI apps. It
 draws nothing by itself; install an engine too (`@gugell/nitro-ui-maps-maplibre`).
 
-## Install (GitHub Packages)
-
-GitHub asks for a token even for public packages: a classic personal access token with the
-`read:packages` scope, kept in an environment variable, never in the repo.
-
-```ini
-# .npmrc
-@gugell:registry=https://npm.pkg.github.com
-//npm.pkg.github.com/:_authToken=${GITHUB_PACKAGES_TOKEN}
-```
-
-```toml
-# bunfig.toml
-[install.scopes]
-"@gugell" = { url = "https://npm.pkg.github.com/", token = "$GITHUB_PACKAGES_TOKEN" }
-```
+## Install
 
 ```bash
 pnpm add @gugell/nitro-ui-maps @gugell/nitro-ui-maps-maplibre   # or bun add / npm install

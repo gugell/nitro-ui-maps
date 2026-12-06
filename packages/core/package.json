@@ -29,6 +29,6 @@
     "typescript": "catalog:",
     "vitest": "catalog:"
   },
-  "publishConfig": { "registry": "https://npm.pkg.github.com", "access": "public" },
+  "publishConfig": { "access": "public" },
   "files": ["src", "!src/**/*.test.ts", "README.md", "CHANGELOG.md", "LICENSE"]
 }
