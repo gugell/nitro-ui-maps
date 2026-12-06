@@ -1,0 +1,37 @@
+// The one place defaults live: engines receive resolved options and never apply their own, so a
+// map looks the same on every engine.
+import type { MapClusterStyle } from './types/clustering'
+import type { MapInsets } from './types/geo'
+import type { MapPointStyle } from './types/markers'
+import type { MapGestures, MapUserLocation } from './types/view'
+
+export const WHITE = '#FFFFFF'
+
+export const DEFAULT_POINT_STYLE: MapPointStyle = {
+  color: '#7C3AED',
+  radius: 8,
+  borderColor: WHITE,
+  borderWidth: 3,
+}
+
+export const DEFAULT_CLUSTER_STYLE: MapClusterStyle = {
+  radius: 50,
+  maxZoom: 14,
+  steps: [
+    { minCount: 1, diameter: 40, color: '#7C3AED' },
+    { minCount: 10, diameter: 52, color: '#6D28D9' },
+    { minCount: 50, diameter: 64, color: '#5B21B6' },
+  ],
+  borderColor: WHITE,
+  borderWidth: 3,
+  textColor: WHITE,
+  textSize: 13,
+}
+
+export const DEFAULT_GESTURES: MapGestures = { pan: true, zoom: true, rotate: true, pitch: false }
+
+export const DEFAULT_USER_LOCATION: MapUserLocation = { visible: false, color: null }
+
+export const NO_INSETS: MapInsets = { top: 0, right: 0, bottom: 0, left: 0 }
+
+export const DEFAULT_ICON_BORDER_WIDTH = 2

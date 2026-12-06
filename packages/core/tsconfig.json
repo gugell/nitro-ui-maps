@@ -1,0 +1,6 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "include": ["src"],
+  // Vitest runs the tests in Node with its own types; the package's Hermes environment has none.
+  "exclude": ["src/**/*.test.ts"]
+}
