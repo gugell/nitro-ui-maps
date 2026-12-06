@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.3.0
+
+### Minor Changes
+
+- [#7](https://github.com/gugell/nitro-ui-maps/pull/7) [`70d2a07`](https://github.com/gugell/nitro-ui-maps/commit/70d2a0750e457622e330f49523bcbd120a533058) Thanks [@gugell](https://github.com/gugell)! - Engines are objects you create and pass to a view, the way a camera library passes a device.
+  
+  - `createMapLibreEngine(options)` replaces `maplibre(options)`; `createMapEngine(definition)` replaces `defineMapEngine`.
+  - `<MapView engine={engine} />` draws with that engine and types its own props (MapLibre's `mapStyle`, `layers`, …). `<MapProvider engine>` and `createMapView(engine)` still work.
+  - `getMapEngine(engines, { needs, glyphs })` and `useMapEngine(engines, filter)` pick the engine that best fits what a screen needs. They rank the engines and never drop one, so a list always yields an engine.
+  - `MapMarker.selectedIcon`: the icon a selected marker draws. Markers no longer have to change when the selection does, so a pick redraws only the selected marker.
+  - No casts between engine types: an engine with its own props fits wherever a `MapEngine` goes.
+
+### Patch Changes
+
+- [#5](https://github.com/gugell/nitro-ui-maps/pull/5) [`c54a0c4`](https://github.com/gugell/nitro-ui-maps/commit/c54a0c4d91581371ac2f9bb1d012ccd55649e96b) Thanks [@gugell](https://github.com/gugell)! - Published on npm (with provenance) instead of GitHub Packages: install with no registry setup or token.
+
 ## 0.2.1
 
 ### Patch Changes
