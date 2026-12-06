@@ -6,9 +6,14 @@
   "scripts": {
     "typecheck": "pnpm -r typecheck",
     "test": "pnpm -r test",
-    "specs": "pnpm --filter @gugell/nitro-ui-maps-maplibre specs"
+    "specs": "pnpm --filter @gugell/nitro-ui-maps-maplibre specs",
+    "changeset": "changeset",
+    "version": "changeset version && pnpm install --lockfile-only",
+    "release": "changeset publish"
   },
   "devDependencies": {
+    "@changesets/changelog-github": "2.0.1",
+    "@changesets/cli": "3.1.0",
     "typescript": "catalog:",
     "vitest": "catalog:"
   }
