@@ -4,6 +4,8 @@
 <dict>
 	<key>CFBundleDisplayName</key>
 	<string>example</string>
+	<key>GMSApiKey</key>
+	<string>$(GMS_API_KEY)</string>
 	<key>NSAppTransportSecurity</key>
 	<dict>
 		<key>NSAllowsLocalNetworking</key>
@@ -13,6 +15,8 @@
 	<array>
 		<string>_nitroui._tcp</string>
 	</array>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Shows where you are on the map.</string>
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>Find NitroUI dev servers on your network.</string>
 	<key>UIApplicationSceneManifest</key>

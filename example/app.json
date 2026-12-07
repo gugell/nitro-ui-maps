@@ -4,6 +4,7 @@
     "Modules/*",
     "node_modules/nitro-ui-glass",
     "node_modules/@gugell/nitro-ui-maps-maplibre",
-    "node_modules/@gugell/nitro-ui-maps-apple-maps"
+    "node_modules/@gugell/nitro-ui-maps-apple-maps",
+    "node_modules/@gugell/nitro-ui-maps-google-maps"
   ]
 }

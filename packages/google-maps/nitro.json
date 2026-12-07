@@ -1,0 +1,13 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "environment": "bare",
+  "cxxNamespace": ["googlemaps"],
+  "apple": {
+    "moduleName": "NitroGoogleMaps"
+  },
+  "android": {
+    "namespace": ["googlemaps"],
+    "cxxLibName": "NitroGoogleMaps"
+  },
+  "ignorePaths": ["**/node_modules", "**/.build", "**/.swiftpm"]
+}

@@ -6,13 +6,14 @@ package draws it natively.
 
 **Documentation: [gugell.github.io/nitro-ui-maps](https://gugell.github.io/nitro-ui-maps/)**
 
-| Package                                                   | What it is                                                                                     |
-| --------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| [`@gugell/nitro-ui-maps`](packages/core)                  | The core: `MapView`, `MapProvider`, the engine contract and the option types. Pure TypeScript. |
-| [`@gugell/nitro-ui-maps-maplibre`](packages/maplibre)     | The MapLibre Native engine (iOS and Android), any MapLibre style.                              |
-| [`@gugell/nitro-ui-maps-apple-maps`](packages/apple-maps) | The Apple Maps engine (MapKit, iOS), no API key.                                               |
+| Package                                                     | What it is                                                                                     |
+| ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| [`@gugell/nitro-ui-maps`](packages/core)                    | The core: `MapView`, `MapProvider`, the engine contract and the option types. Pure TypeScript. |
+| [`@gugell/nitro-ui-maps-maplibre`](packages/maplibre)       | The MapLibre Native engine (iOS and Android), any MapLibre style.                              |
+| [`@gugell/nitro-ui-maps-apple-maps`](packages/apple-maps)   | The Apple Maps engine (MapKit, iOS), no API key.                                               |
+| [`@gugell/nitro-ui-maps-google-maps`](packages/google-maps) | The Google Maps engine (Maps SDK for Android and iOS), your API key.                           |
 
-More engines (Google Maps) are packages implementing the same contract.
+More engines are packages implementing the same contract.
 
 ## Quick start
 
