@@ -1,0 +1,32 @@
+{
+  "name": "nitro-ui-maps-example",
+  "private": true,
+  "description": "The nitro-ui-maps example: every use case on every engine this platform has.",
+  "workspaces": [
+    "Modules/*"
+  ],
+  "type": "module",
+  "scripts": {
+    "postinstall": "nitro-ui prepare",
+    "start": "nitro-ui start",
+    "ios": "nitro-ui ios",
+    "android": "nitro-ui android",
+    "typecheck": "tsc --noEmit",
+    "packages": "node scripts/pack-packages.mjs"
+  },
+  "dependencies": {
+    "@gugell/nitro-ui-maps": "file:./vendor/nitro-ui-maps.tgz",
+    "@gugell/nitro-ui-maps-apple-maps": "file:./vendor/nitro-ui-maps-apple-maps.tgz",
+    "@gugell/nitro-ui-maps-maplibre": "file:./vendor/nitro-ui-maps-maplibre.tgz",
+    "nitro-ui-cli": "0.3.0",
+    "nitro-ui-core": "0.3.0",
+    "nitro-ui-glass": "0.3.0",
+    "nitro-ui-navigation": "0.3.0",
+    "nitro-ui-renderer": "0.3.0",
+    "react": "19.3.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "typescript": "7.0.2"
+  }
+}

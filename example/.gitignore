@@ -1,0 +1,15 @@
+node_modules/
+.nitro/
+.DS_Store
+*.tsbuildinfo
+**/xcuserdata/
+android/.gradle/
+android/.kotlin/
+android/local.properties
+android/**/build/
+android/**/.cxx/
+
+# The packed library (scripts/pack-packages.mjs) and its lockfile, rebuilt on every pack.
+vendor/
+bun.lock
+build/
