@@ -3,6 +3,7 @@ import type { ColorValue, SharedViewProps } from 'nitro-ui-renderer'
 import type { MapClusterStyle } from './clustering'
 import type { MapCamera, MapCoordinate, MapInsets, MapLocateResult } from './geo'
 import type { MapMarker, MapMarkerIcon, MapPointStyle, ResolvedMapMarkerIcon } from './markers'
+import type { MapPolygon, ResolvedMapPolygon } from './polygons'
 import type { MapPolyline, ResolvedMapPolyline } from './polylines'
 
 /** Which gestures move the map. The engine's own: inertia, double-tap and two-finger tap included. */
@@ -30,6 +31,8 @@ export interface MapViewEvents {
   readonly onMapPress?: (coordinate: MapCoordinate) => void
   /** A polyline was tapped (markers take the tap first). Engines list `press` in `polylineFeatures`. */
   readonly onPolylinePress?: (polylineId: string) => void
+  /** A polygon was tapped (markers and lines take the tap first). Engines list `press` in `polygonFeatures`. */
+  readonly onPolygonPress?: (polygonId: string) => void
 }
 
 /**
@@ -44,6 +47,8 @@ export interface MapViewOptions extends MapViewEvents {
   readonly selectedMarkerId?: string | null
   /** Lines under the markers, later ones on top. Compared by identity, like markers: memoize the array. */
   readonly polylines?: readonly MapPolyline[]
+  /** Filled areas under the lines, later ones on top. Compared by identity: memoize the array. */
+  readonly polygons?: readonly MapPolygon[]
   readonly markerIcons?: readonly MapMarkerIcon[]
   /** How markers without an icon are drawn. */
   readonly pointStyle?: Partial<MapPointStyle>
@@ -64,6 +69,7 @@ export interface ResolvedMapViewOptions extends MapViewEvents {
   readonly markers: readonly MapMarker[]
   readonly selectedMarkerId: string | null
   readonly polylines: readonly ResolvedMapPolyline[]
+  readonly polygons: readonly ResolvedMapPolygon[]
   readonly markerIcons: readonly ResolvedMapMarkerIcon[]
   readonly pointStyle: MapPointStyle
   readonly clustering: MapClusterStyle | null
@@ -76,7 +82,14 @@ export interface ResolvedMapViewOptions extends MapViewEvents {
 /** The resolved options an engine's capabilities speak to. */
 export type MapCapabilityOptions = Pick<
   ResolvedMapViewOptions,
-  'clustering' | 'gestures' | 'userLocation' | 'markerIcons' | 'polylines' | 'onPolylinePress'
+  | 'clustering'
+  | 'gestures'
+  | 'userLocation'
+  | 'markerIcons'
+  | 'polylines'
+  | 'onPolylinePress'
+  | 'polygons'
+  | 'onPolygonPress'
 >
 
 /** What a map view's ref can do. */

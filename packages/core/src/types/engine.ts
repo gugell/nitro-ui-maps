@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import type { MapGlyphKind } from './markers'
+import type { MapPolygonFeature } from './polygons'
 import type { MapPolylineFeature } from './polylines'
 import type { MapLayoutProps, MapViewRefProp, ResolvedMapViewOptions } from './view'
 
@@ -18,10 +19,14 @@ export interface MapEngineCapabilities {
   readonly polylines: boolean
   /** What its polylines draw beyond a plain solid line. */
   readonly polylineFeatures: readonly MapPolylineFeature[]
+  /** Draws `polygons` (filled outer rings with a solid outline at least). */
+  readonly polygons: boolean
+  /** What its polygons draw beyond that. */
+  readonly polygonFeatures: readonly MapPolygonFeature[]
 }
 
 /** A capability that is on or off: what `MapEngineFilter.needs` names. */
-export type MapEngineFeature = Exclude<keyof MapEngineCapabilities, 'glyphs' | 'polylineFeatures'>
+export type MapEngineFeature = Exclude<keyof MapEngineCapabilities, 'glyphs' | 'polylineFeatures' | 'polygonFeatures'>
 
 /** No engine-specific props. */
 export type NoEngineProps = Record<never, never>
@@ -71,4 +76,5 @@ export interface MapEngineFilter {
   readonly needs?: readonly MapEngineFeature[]
   readonly glyphs?: readonly MapGlyphKind[]
   readonly polylineFeatures?: readonly MapPolylineFeature[]
+  readonly polygonFeatures?: readonly MapPolygonFeature[]
 }

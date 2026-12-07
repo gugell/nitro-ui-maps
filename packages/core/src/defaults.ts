@@ -3,6 +3,7 @@
 import type { MapClusterStyle } from './types/clustering'
 import type { MapInsets } from './types/geo'
 import type { MapPointStyle } from './types/markers'
+import type { MapPolygonDefaults } from './types/polygons'
 import type { MapPolylineDashes, MapPolylineDefaults, MapPolylinePresets, MapTrafficColors } from './types/polylines'
 import type { MapGestures, MapUserLocation } from './types/view'
 
@@ -68,4 +69,11 @@ export const TRAFFIC_COLORS: MapTrafficColors = {
   slow: '#FF9500',
   heavy: '#FF3B30',
   stopped: '#8E1B1B',
+}
+
+/** A polygon's look when it says nothing: the point colour at a quarter opacity, a 2-point outline. */
+export const DEFAULT_POLYGON: MapPolygonDefaults = {
+  fillColor: DEFAULT_POINT_STYLE.color,
+  fillOpacity: 0.25,
+  strokeWidth: 2,
 }

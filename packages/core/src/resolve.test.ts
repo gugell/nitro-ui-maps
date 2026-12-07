@@ -31,6 +31,8 @@ describe('resolveMapViewOptions', () => {
       onMarkerPress: undefined,
       onMapPress: undefined,
       onPolylinePress: undefined,
+      polygons: [],
+      onPolygonPress: undefined,
     })
   })
 

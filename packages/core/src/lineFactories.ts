@@ -66,21 +66,21 @@ export function polygonLine(id: string, ring: readonly MapCoordinate[], style?: 
 }
 
 /** The outline of a region: the rectangle its centre and spans describe. */
-export function regionLine(id: string, region: MapRegion, style?: MapPolylineStyle): MapPolyline {
+export const regionLine = (id: string, region: MapRegion, style?: MapPolylineStyle): MapPolyline =>
+  polygonLine(id, regionCorners(region), style)
+
+/** A region's corners, clockwise from the north-west: the rectangle its centre and spans describe. */
+export function regionCorners(region: MapRegion): MapCoordinate[] {
   const north = region.latitude + region.latitudeDelta / 2
   const south = region.latitude - region.latitudeDelta / 2
   const east = region.longitude + region.longitudeDelta / 2
   const west = region.longitude - region.longitudeDelta / 2
-  return polygonLine(
-    id,
-    [
-      { latitude: north, longitude: west },
-      { latitude: north, longitude: east },
-      { latitude: south, longitude: east },
-      { latitude: south, longitude: west },
-    ],
-    style,
-  )
+  return [
+    { latitude: north, longitude: west },
+    { latitude: north, longitude: east },
+    { latitude: south, longitude: east },
+    { latitude: south, longitude: west },
+  ]
 }
 
 /** The points `radiusMeters` from `center` on the globe, `segments` of them, closed: what `circleLine` draws. */

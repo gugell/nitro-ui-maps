@@ -9,6 +9,7 @@ import {
   NO_INSETS,
   WHITE,
 } from './defaults'
+import { resolvePolygons } from './polygons'
 import { isCoordinateOnGlobe, resolvePolylines } from './polylines'
 import type { MapClusterStep, MapClusterStyle } from './types/clustering'
 import type { MapMarker, MapMarkerIcon, MapPointStyle, ResolvedMapMarkerIcon } from './types/markers'
@@ -80,6 +81,7 @@ export function resolveMapViewOptions(options: MapViewOptions): ResolvedMapViewO
     markers: validMarkers(options.markers),
     selectedMarkerId: options.selectedMarkerId ?? null,
     polylines: resolvePolylines(options.polylines),
+    polygons: resolvePolygons(options.polygons),
     markerIcons: resolveMarkerIcons(options.markerIcons),
     pointStyle: resolvePointStyle(options.pointStyle),
     clustering: resolveClustering(options.clustering),
@@ -91,5 +93,6 @@ export function resolveMapViewOptions(options: MapViewOptions): ResolvedMapViewO
     onMarkerPress: options.onMarkerPress,
     onMapPress: options.onMapPress,
     onPolylinePress: options.onPolylinePress,
+    onPolygonPress: options.onPolygonPress,
   }
 }

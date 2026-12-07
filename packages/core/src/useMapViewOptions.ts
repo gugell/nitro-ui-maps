@@ -8,6 +8,7 @@ import {
   resolveUserLocation,
   validMarkers,
 } from './resolve'
+import { resolvePolygons } from './polygons'
 import { resolvePolylines } from './polylines'
 import { useLatestCallback, useStructuralValue } from './stable'
 import type { MapViewOptions, ResolvedMapViewOptions } from './types/view'
@@ -18,7 +19,7 @@ import type { MapViewOptions, ResolvedMapViewOptions } from './types/view'
  * - small options (camera, styles, clustering, gestures, user location, insets, icons) are compared
  *   by content, so writing them inline costs nothing;
  * - callbacks are one function each for the view's life, calling the latest one passed;
- * - markers and polylines are compared by identity (lists can be large): memoize the arrays.
+ * - markers, polylines and polygons are compared by identity (lists can be large): memoize the arrays.
  */
 export function useMapViewOptions(options: MapViewOptions): ResolvedMapViewOptions {
   const camera = useStructuralValue(options.camera)
@@ -32,6 +33,8 @@ export function useMapViewOptions(options: MapViewOptions): ResolvedMapViewOptio
   const onMarkerPress = useLatestCallback(options.onMarkerPress)
   const onMapPress = useLatestCallback(options.onMapPress)
   const onPolylinePress = useLatestCallback(options.onPolylinePress)
+  const onPolygonPress = useLatestCallback(options.onPolygonPress)
+  const polygons = useMemo(() => resolvePolygons(options.polygons), [options.polygons])
   const polylines = useMemo(() => resolvePolylines(options.polylines), [options.polylines])
   const markers = useMemo(() => validMarkers(options.markers), [options.markers])
   const resolvedIcons = useMemo(() => resolveMarkerIcons(markerIcons), [markerIcons])
@@ -44,6 +47,7 @@ export function useMapViewOptions(options: MapViewOptions): ResolvedMapViewOptio
     markers,
     selectedMarkerId: options.selectedMarkerId ?? null,
     polylines,
+    polygons,
     markerIcons: resolvedIcons,
     pointStyle: resolvedPointStyle,
     clustering: resolvedClustering,
@@ -55,5 +59,6 @@ export function useMapViewOptions(options: MapViewOptions): ResolvedMapViewOptio
     onMarkerPress,
     onMapPress,
     onPolylinePress,
+    onPolygonPress,
   }
 }

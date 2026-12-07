@@ -74,6 +74,8 @@ describe('unsupportedOptions', () => {
       ]),
       polylines: route,
       onPolylinePress: undefined,
+      polygons: [],
+      onPolygonPress: undefined,
     }
     expect(unsupportedOptions(options, { ...NO_CAPABILITIES, rotation: true, glyphs: ['sfSymbol'] })).toEqual([
       'clustering is not supported: markers show unclustered',
@@ -92,6 +94,8 @@ describe('unsupportedOptions', () => {
       markerIcons: [],
       polylines: route,
       onPolylinePress: () => {},
+      polygons: [],
+      onPolygonPress: undefined,
     }
     const lines = { ...NO_CAPABILITIES, rotation: true, polylines: true, polylineFeatures: ['border' as const] }
     expect(unsupportedOptions(options, lines)).toEqual([
@@ -108,6 +112,8 @@ describe('unsupportedOptions', () => {
       markerIcons: [],
       polylines: [],
       onPolylinePress: undefined,
+      polygons: [],
+      onPolygonPress: undefined,
     }
     expect(unsupportedOptions(options, { ...NO_CAPABILITIES, rotation: true })).toEqual([])
   })

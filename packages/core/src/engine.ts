@@ -5,6 +5,7 @@ import type {
   MapEngineFilter,
   NoEngineProps,
 } from './types/engine'
+import type { MapPolygonFeature } from './types/polygons'
 import type { MapPolylineFeature } from './types/polylines'
 import type { MapCapabilityOptions } from './types/view'
 
@@ -17,6 +18,8 @@ export const NO_CAPABILITIES: MapEngineCapabilities = {
   glyphs: [],
   polylines: false,
   polylineFeatures: [],
+  polygons: false,
+  polygonFeatures: [],
 }
 
 /** What a line looks like on an engine without a feature it uses. */
@@ -25,6 +28,13 @@ const POLYLINE_FEATURE_LOSS: Readonly<Record<MapPolylineFeature, string>> = {
   border: 'borders are not drawn',
   segmentColors: 'segment colours are not drawn: lines show in their colour',
   geodesic: 'geodesic lines are not drawn: lines go straight on the map',
+  press: 'presses are not reported',
+}
+
+/** What a polygon looks like on an engine without a feature it uses. */
+const POLYGON_FEATURE_LOSS: Readonly<Record<MapPolygonFeature, string>> = {
+  holes: 'holes are not cut: areas show filled',
+  strokePattern: 'outline patterns are not drawn: outlines show solid',
   press: 'presses are not reported',
 }
 
@@ -50,10 +60,12 @@ function matchScore(engine: MapEngine<object>, filter: MapEngineFilter): number 
   const needs = filter.needs ?? []
   const glyphs = filter.glyphs ?? []
   const lineFeatures = filter.polylineFeatures ?? []
+  const shapeFeatures = filter.polygonFeatures ?? []
   return (
     needs.filter((need) => engine.capabilities[need]).length +
     glyphs.filter((kind) => engine.capabilities.glyphs.includes(kind)).length +
-    lineFeatures.filter((feature) => engine.capabilities.polylineFeatures.includes(feature)).length
+    lineFeatures.filter((feature) => engine.capabilities.polylineFeatures.includes(feature)).length +
+    shapeFeatures.filter((feature) => engine.capabilities.polygonFeatures.includes(feature)).length
   )
 }
 
@@ -93,6 +105,13 @@ export function unsupportedOptions(options: MapCapabilityOptions, capabilities: 
     if (options.onPolylinePress && options.polylines.length > 0) used.add('press')
     for (const feature of used)
       if (!capabilities.polylineFeatures.includes(feature)) messages.push(`polyline ${POLYLINE_FEATURE_LOSS[feature]}`)
+  }
+  if (options.polygons.length > 0 && !capabilities.polygons) messages.push('polygons are not drawn')
+  if (capabilities.polygons) {
+    const used = new Set(options.polygons.flatMap((shape) => shape.features))
+    if (options.onPolygonPress && options.polygons.length > 0) used.add('press')
+    for (const feature of used)
+      if (!capabilities.polygonFeatures.includes(feature)) messages.push(`polygon ${POLYGON_FEATURE_LOSS[feature]}`)
   }
   return messages
 }

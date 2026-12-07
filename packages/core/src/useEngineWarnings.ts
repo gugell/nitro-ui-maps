@@ -11,14 +11,35 @@ export function useEngineWarnings(
   capabilities: MapEngineCapabilities,
   options: MapCapabilityOptions,
 ): void {
-  const { clustering, gestures, userLocation, markerIcons, polylines, onPolylinePress } = options
+  const { clustering, gestures, userLocation, markerIcons, polylines, onPolylinePress, polygons, onPolygonPress } =
+    options
   useEffect(() => {
-    const used = { clustering, gestures, userLocation, markerIcons, polylines, onPolylinePress }
+    const used = {
+      clustering,
+      gestures,
+      userLocation,
+      markerIcons,
+      polylines,
+      onPolylinePress,
+      polygons,
+      onPolygonPress,
+    }
     for (const message of unsupportedOptions(used, capabilities)) {
       const key = `${engineId}: ${message}`
       if (warned.has(key)) continue
       warned.add(key)
       console.warn(`[nitro-ui-maps] ${key}`)
     }
-  }, [engineId, capabilities, clustering, gestures, userLocation, markerIcons, polylines, onPolylinePress])
+  }, [
+    engineId,
+    capabilities,
+    clustering,
+    gestures,
+    userLocation,
+    markerIcons,
+    polylines,
+    onPolylinePress,
+    polygons,
+    onPolygonPress,
+  ])
 }

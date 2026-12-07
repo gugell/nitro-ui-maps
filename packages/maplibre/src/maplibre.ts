@@ -16,6 +16,8 @@ export const MAPLIBRE_CAPABILITIES: MapEngineCapabilities = {
   glyphs: ['sfSymbol', 'androidDrawable'],
   polylines: true,
   polylineFeatures: ['pattern', 'border', 'segmentColors', 'geodesic'],
+  polygons: false,
+  polygonFeatures: [],
 }
 
 /** The MapLibre Native engine: its views take `mapStyle` next to the shared props. */

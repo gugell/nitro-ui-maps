@@ -23,6 +23,7 @@ export {
   DEFAULT_GESTURES,
   DEFAULT_POINT_STYLE,
   DEFAULT_USER_LOCATION,
+  DEFAULT_POLYGON,
   DEFAULT_POLYLINE,
   NO_INSETS,
   POLYLINE_DASHES,
@@ -37,11 +38,14 @@ export {
   dottedLine,
   flightLine,
   polygonLine,
+  regionCorners,
   regionLine,
   routeLine,
   trafficLine,
   walkingLine,
 } from './lineFactories'
+export { circleShape, polygonShape, regionShape } from './shapeFactories'
+export { closedRing, resolvePolygon, resolvePolygons } from './polygons'
 export {
   greatCirclePath,
   isCoordinateOnGlobe,
@@ -54,6 +58,7 @@ export { WORLD_SIZE, regionForZoom, zoomForRegion } from './region'
 export type * from './types/geo'
 export type * from './types/markers'
 export type * from './types/polylines'
+export type * from './types/polygons'
 export type * from './types/clustering'
 export type * from './types/view'
 export type * from './types/engine'
