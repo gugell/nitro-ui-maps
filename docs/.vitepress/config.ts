@@ -28,6 +28,7 @@ export default defineConfig({
           { text: 'Example app', link: '/guide/examples' },
           { text: 'MapLibre Native', link: '/engines/maplibre' },
           { text: 'Apple Maps', link: '/engines/apple-maps' },
+          { text: 'Google Maps', link: '/engines/google-maps' },
           { text: 'Writing an engine', link: '/engines/writing-an-engine' },
         ],
       },
