@@ -1,15 +1,16 @@
 # Google Maps
 
-`@gugell/nitro-ui-maps-google-maps` draws maps with the Maps SDK for Android, Google's own map, and
-android-maps-utils for clustering. It needs your API key, supplied in the app's Android manifest.
+`@gugell/nitro-ui-maps-google-maps` draws Google's own map with the Maps SDK for Android and the Maps SDK
+for iOS, and clusters markers the same way the other engines do. It needs your API key, supplied
+in the app's Android manifest and iOS `Info.plist`.
 
-|               |                                                                                                                                |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| Android       | Maps SDK for Android (`play-services-maps` 19.2), android-maps-utils 3.19, API 26 and later                                    |
-| iOS           | None yet: the view is an empty placeholder, so pick another engine for iOS                                                     |
-| NitroUI       | `nitro-ui-renderer` and `nitro-ui-core` 0.3 or 0.4, `nitro-core` (the version your app pins)                                   |
-| Native module | `NitroGoogleMaps`, host view `NitroGoogleMapView`                                                                              |
-| Capabilities  | Android: clustering, rotation, pitch, user location, `androidDrawable` glyphs, polylines and polygons with every look and taps |
+|               |                                                                                                                                    |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Android       | Maps SDK for Android (`play-services-maps` 19.2), android-maps-utils 3.19, API 26 and later                                        |
+| iOS           | Maps SDK for iOS 11.2 (the `googlemaps/ios-maps-sdk` Swift package), iOS 16 and later                                              |
+| NitroUI       | `nitro-ui-renderer` and `nitro-ui-core` 0.3 or 0.4, `nitro-core` (the version your app pins)                                       |
+| Native module | `NitroGoogleMaps`, host view `NitroGoogleMapView`                                                                                  |
+| Capabilities  | Clustering, rotation, pitch, user location, polylines and polygons with every look and taps; `androidDrawable` / `sfSymbol` glyphs |
 
 ## The API key
 
@@ -51,6 +52,22 @@ On CI, pass the key the same way from a secret. Without the meta-data the Maps S
 first map is created; with a wrong key the map draws your markers, lines and shapes over empty
 tiles and logs an authorization error.
 
+On iOS, create a key for the **Maps SDK for iOS** (restricted to the app's bundle id) and put it in
+`Info.plist` as `GMSApiKey`. The engine reads it once, before the first map. Keep the value out of
+git with a build setting:
+
+```xml
+<!-- ios/<App>/Info.plist -->
+<key>GMSApiKey</key>
+<string>$(GMS_API_KEY)</string>
+```
+
+```bash
+GMS_API_KEY=AIza... bunx nitro-ui ios --release
+```
+
+Without it the map logs that the key is missing and draws over empty tiles.
+
 ## Create the engine
 
 ```ts
@@ -65,9 +82,9 @@ const appleMaps = createAppleMapsEngine()
 export const engine = Platform.OS === 'android' ? googleMaps : appleMaps
 ```
 
-The package installs on iOS too (its view is an empty placeholder), so one app can depend on both
-engines. `GOOGLE_MAPS_CAPABILITIES` (and `engine.capabilities`) are the running platform's:
-everything on Android, nothing on iOS, so `useMapEngine` never prefers it there.
+Google's map can run on both platforms, or on one next to another engine, as above.
+`GOOGLE_MAPS_CAPABILITIES` (and `engine.capabilities`) are the running platform's: the same on both,
+except glyphs (`androidDrawable` on Android, `sfSymbol` on iOS).
 
 ## The map's look
 
@@ -92,17 +109,21 @@ Set it once on the engine, and per view to override it:
   from `onCameraChange` lands where it was. `userInitiated` is `true` for gestures and for the zoom
   a cluster tap starts, `false` for a new `camera` prop and for `locateUser`. Insets are the map's
   padding: the camera centres in the room they leave and Google's logo moves with them.
-- **Markers** are drawn by android-maps-utils' cluster manager and updated by id. The selected one
+- **Markers** are drawn by android-maps-utils' cluster manager on Android and as Google markers on
+  iOS, updated by id. The selected one
   wears its `selectedIcon` and is drawn above every other marker, never clustered; a cluster around
   it still counts it. A tap reports `onMarkerPress`; selection stays the app's (`selectedMarkerId`).
-- **Clustering**: markers within the style's `radius` (points) merge, up to its `maxZoom`; above it
-  every marker shows. Bubbles use the style's steps, colours, border and count (1.2k, 12k). A tap on
+- **Clustering**: markers within the style's `radius` (points) merge, up to its `maxZoom` (rounded
+  down); above it every marker shows. The grouping is the one MapLibre and Apple Maps use, so the
+  same markers draw the same clusters on every engine. Bubbles use the style's steps, colours, border and count (1.2k, 12k). A tap on
   a bubble zooms, centred on its markers, to the first zoom where it splits, and never past the
   first zoom that clusters nothing.
 - **Polylines** draw every look. Google's dashes have flat ends, so the engine folds a round or
   square cap into the dash lengths (a dash a width longer, a gap a width shorter) and the line looks
   as on other engines; `dotted` is round dots. A border is a wider line under the line; segment
   colours are style spans; geodesic lines follow the great circle. Taps report `onPolylinePress`.
+  On iOS, Google's SDK has no cap or join options: lines take its own, and dashes are drawn as
+  repeated stamps of the dash.
 - **Polygons** draw holes, fill opacity, outline width and colour, and outline patterns. They take
   taps (`onPolygonPress`) only while the view has that handler, so a tap inside an area is an
   `onMapPress` otherwise.
@@ -115,17 +136,11 @@ Set it once on the engine, and per view to override it:
 
 ## Permissions
 
-`locateUser()` asks for `ACCESS_FINE_LOCATION` (or coarse) the first time. Declare both in the
+`locateUser()` asks for location the first time. On iOS, add `NSLocationWhenInUseUsageDescription`
+to `Info.plist`. On Android it asks for `ACCESS_FINE_LOCATION` (or coarse); declare both in the
 app's manifest:
 
 ```xml
 <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
 <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
 ```
-
-## iOS
-
-A NitroUI module can depend on a remote Swift package (the MapLibre engine pulls MapLibre Native
-that way), so an iOS implementation on the Google Maps SDK for iOS (`googlemaps/ios-maps-sdk`,
-10.x for iOS 16) fits this package. It isn't built yet: until it is, the iOS view is empty and the
-capabilities say so.
