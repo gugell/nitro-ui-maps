@@ -6,8 +6,8 @@ import { createGoogleMapsView } from './GoogleMapsView'
 import type { GoogleMapsEngineOptions, GoogleMapsViewProps } from './types'
 
 /**
- * What Google Maps draws on the platform the app runs on: everything on Android; nothing yet on
- * iOS, where the view is an empty placeholder (pick another engine there).
+ * What Google Maps draws on the platform the app runs on: everything the shared options name, on
+ * Android and iOS alike (glyphs are drawables on Android, SF Symbols on iOS).
  */
 export const GOOGLE_MAPS_CAPABILITIES: MapEngineCapabilities = googleMapsCapabilities(Platform.OS)
 
@@ -15,9 +15,10 @@ export const GOOGLE_MAPS_CAPABILITIES: MapEngineCapabilities = googleMapsCapabil
 export type GoogleMapsEngine = MapEngine<GoogleMapsViewProps>
 
 /**
- * Creates the Google Maps engine (the Maps SDK for Android). Create it once at module scope and
+ * Creates the Google Maps engine (the Maps SDK for Android and for iOS). Create it once at module scope and
  * keep it: each call makes a new view component, so an engine created in a render remounts the
- * map. The app supplies its API key in its Android manifest (see the README), never in JavaScript.
+ * map. The app supplies its API key in its Android manifest and its iOS Info.plist (see the README),
+ * never in JavaScript.
  *
  *   export const mapEngine = Platform.OS === 'android' ? createGoogleMapsEngine({ mapType: 'terrain' }) : appleMaps
  *   <MapView engine={mapEngine} markers={markers} polygons={zones} clustering />

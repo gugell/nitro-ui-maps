@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest'
-import { NO_CAPABILITIES } from '@gugell/nitro-ui-maps'
 import { googleMapsCapabilities } from './capabilities'
 
 describe('googleMapsCapabilities', () => {
@@ -10,7 +9,9 @@ describe('googleMapsCapabilities', () => {
     expect(android.polygonFeatures).toEqual(['holes', 'strokePattern', 'press'])
   })
 
-  it('claims nothing on iOS, where the view is a placeholder', () => {
-    expect(googleMapsCapabilities('ios')).toEqual(NO_CAPABILITIES)
+  it('draws the same on iOS, with SF Symbol glyphs instead of drawables', () => {
+    const ios = googleMapsCapabilities('ios')
+    expect({ ...ios, glyphs: [] }).toEqual({ ...googleMapsCapabilities('android'), glyphs: [] })
+    expect(ios.glyphs).toEqual(['sfSymbol'])
   })
 })

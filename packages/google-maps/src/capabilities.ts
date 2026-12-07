@@ -1,4 +1,3 @@
-import { NO_CAPABILITIES } from '@gugell/nitro-ui-maps'
 import type { MapEngineCapabilities } from '@gugell/nitro-ui-maps'
 
 /**
@@ -17,8 +16,14 @@ export const GOOGLE_MAPS_ANDROID_CAPABILITIES: MapEngineCapabilities = {
   polygonFeatures: ['holes', 'strokePattern', 'press'],
 }
 
-/** On iOS the view is an empty placeholder for now: it draws nothing. */
-export const GOOGLE_MAPS_IOS_CAPABILITIES: MapEngineCapabilities = NO_CAPABILITIES
+/**
+ * What Google Maps draws on iOS: the same as on Android, with SF Symbol glyphs. Line caps and joins
+ * are Google's own there (the iOS SDK has no options for them).
+ */
+export const GOOGLE_MAPS_IOS_CAPABILITIES: MapEngineCapabilities = {
+  ...GOOGLE_MAPS_ANDROID_CAPABILITIES,
+  glyphs: ['sfSymbol'],
+}
 
 /** The capabilities on a platform. */
 export const googleMapsCapabilities = (os: 'ios' | 'android'): MapEngineCapabilities =>

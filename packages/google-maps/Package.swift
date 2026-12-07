@@ -9,7 +9,8 @@ let nitroDependencies: [Target.Dependency] = [
   .product(name: "NitroModules", package: "nitro-core"),
   .product(name: "NitroUIRenderer", package: "nitro-ui-renderer"),
 ]
-// iOS has a placeholder view for now (see the README): no Google Maps SDK dependency yet.
+// The Maps SDK for iOS: 11.2 is the last line that runs on iOS 16, the oldest iOS NitroUI apps target.
+let googleMaps: Target.Dependency = .product(name: "GoogleMaps", package: "ios-maps-sdk")
 let cxxSettings: [CXXSetting] = [
   .define("DEBUG", .when(configuration: .debug)),
   .define("NDEBUG", .when(configuration: .release)),
@@ -29,6 +30,7 @@ let package = Package(
   dependencies: [
     .package(path: "../nitro-core"),
     .package(path: "../nitro-ui-renderer"),
+    .package(url: "https://github.com/googlemaps/ios-maps-sdk", exact: "11.2.0"),
   ],
   targets: [
     .target(
@@ -47,7 +49,7 @@ let package = Package(
     ),
     .target(
       name: name,
-      dependencies: [.target(name: "\(name)AppleCxx")] + nitroDependencies,
+      dependencies: [.target(name: "\(name)AppleCxx"), googleMaps] + nitroDependencies,
       path: ".",
       exclude: excludes(in: ".", keeping: swiftSources),
       sources: swiftSources,
