@@ -13,11 +13,13 @@ namespace margelo::nitro {
 
   ::NitroAppleMaps::AppleMapClusterStyle JSIConverter<::NitroAppleMaps::AppleMapClusterStyle>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     auto object = value.asObject(runtime);
-    return ::NitroAppleMaps::AppleMapClusterStyle::init_cxx(JSIConverter<swift::Array<::NitroAppleMaps::AppleMapClusterStep>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "steps"))), JSIConverter<double>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "borderColor"))), JSIConverter<double>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "borderWidth"))), JSIConverter<double>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "textColor"))), JSIConverter<double>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "textSize"))));
+    return ::NitroAppleMaps::AppleMapClusterStyle::init_cxx(JSIConverter<double>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "radius"))), JSIConverter<double>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "maxZoom"))), JSIConverter<swift::Array<::NitroAppleMaps::AppleMapClusterStep>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "steps"))), JSIConverter<double>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "borderColor"))), JSIConverter<double>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "borderWidth"))), JSIConverter<double>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "textColor"))), JSIConverter<double>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "textSize"))));
   }
 
   jsi::Value JSIConverter<::NitroAppleMaps::AppleMapClusterStyle>::toJSI(jsi::Runtime& runtime, const ::NitroAppleMaps::AppleMapClusterStyle& value) {
     jsi::Object object(runtime);
+    object.setProperty(runtime, PropNameIDCache::get(runtime, "radius"), JSIConverter<double>::toJSI(runtime, value.getRadius_cxx()));
+    object.setProperty(runtime, PropNameIDCache::get(runtime, "maxZoom"), JSIConverter<double>::toJSI(runtime, value.getMaxZoom_cxx()));
     object.setProperty(runtime, PropNameIDCache::get(runtime, "steps"), JSIConverter<swift::Array<::NitroAppleMaps::AppleMapClusterStep>>::toJSI(runtime, value.getSteps_cxx()));
     object.setProperty(runtime, PropNameIDCache::get(runtime, "borderColor"), JSIConverter<double>::toJSI(runtime, value.getBorderColor_cxx()));
     object.setProperty(runtime, PropNameIDCache::get(runtime, "borderWidth"), JSIConverter<double>::toJSI(runtime, value.getBorderWidth_cxx()));
@@ -30,7 +32,7 @@ namespace margelo::nitro {
     if (!value.isObject()) return false;
     auto object = value.getObject(runtime);
     if (!isPlainObject(runtime, object)) return false;
-    return JSIConverter<swift::Array<::NitroAppleMaps::AppleMapClusterStep>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "steps"))) && JSIConverter<double>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "borderColor"))) && JSIConverter<double>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "borderWidth"))) && JSIConverter<double>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "textColor"))) && JSIConverter<double>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "textSize")));
+    return JSIConverter<double>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "radius"))) && JSIConverter<double>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "maxZoom"))) && JSIConverter<swift::Array<::NitroAppleMaps::AppleMapClusterStep>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "steps"))) && JSIConverter<double>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "borderColor"))) && JSIConverter<double>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "borderWidth"))) && JSIConverter<double>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "textColor"))) && JSIConverter<double>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "textSize")));
   }
 
 } // namespace margelo::nitro

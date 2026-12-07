@@ -33,6 +33,10 @@ final class HybridNativeAppleMapView: HybridNativeAppleMapViewSpec {
     view.register(MarkerAnnotationView.self, forAnnotationViewWithReuseIdentifier: MarkerAnnotationView.reuseIdentifier)
     view.register(ClusterAnnotationView.self, forAnnotationViewWithReuseIdentifier: ClusterAnnotationView.reuseIdentifier)
     view.onLayout = { [weak self] in self?.didLayout() }
+    markerSync.currentZoom = { [weak self] in
+      guard let self, self.view.bounds.width > 0 else { return 0 }
+      return self.view.currentCamera(insets: self.edgeInsets).zoom
+    }
     tapHandler.attach(to: view)
   }
 
@@ -97,6 +101,15 @@ final class HybridNativeAppleMapView: HybridNativeAppleMapViewSpec {
 
   private func didLayout() {
     if !placedCamera { applyCamera() }
+    markerSync.cameraDidMove(on: view)
+  }
+
+  /// A tap on a bubble: centre it at the zoom where it splits (MapLibre's rule).
+  func zoomIn(to cluster: ClusterAnnotation) {
+    let current = view.currentCamera(insets: edgeInsets)
+    let target = markerSync.expansionZoom(of: cluster) ?? current.zoom + 2
+    let camera = MapCamera(latitude: cluster.coordinate.latitude, longitude: cluster.coordinate.longitude, zoom: max(target, current.zoom), heading: current.heading)
+    view.move(to: camera, insets: edgeInsets, animated: true)
   }
 
   func cameraDidSettle(userInitiated: Bool) {

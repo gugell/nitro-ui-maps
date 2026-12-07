@@ -48,6 +48,7 @@
     "access": "public"
   },
   "scripts": {
+    "check:native": "mkdir -p .build && swiftc -O -o .build/cluster-index-check ios/ClusterIndex.swift native-checks/cluster-index/main.swift && .build/cluster-index-check",
     "test": "vitest run",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "specs": "nitrogen"

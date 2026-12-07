@@ -9,11 +9,11 @@
 
 #include <fbjni/fbjni.h>
 #include <NitroModules/JSIConverter.hpp>
+#include <NitroModules/JNIConverter+Primitives.hpp>
+#include <NitroModules/JSIConverter+JNIPrimitives.hpp>
 #include <NitroAppleMaps/private/JAppleMapClusterStep.hpp>
 #include <NitroModules/JNIConverter+Array.hpp>
 #include <NitroModules/JSIConverter+JArrayClass.hpp>
-#include <NitroModules/JNIConverter+Primitives.hpp>
-#include <NitroModules/JSIConverter+JNIPrimitives.hpp>
 
 namespace margelo::nitro::applemaps {
 
@@ -23,10 +23,20 @@ namespace margelo::nitro::applemaps {
   struct JAppleMapClusterStyle final : public jni::JavaClass<JAppleMapClusterStyle> {
     static constexpr auto kJavaDescriptor = "Lcom/margelo/nitro/applemaps/AppleMapClusterStyle;";
 
-    static jni::local_ref<JAppleMapClusterStyle> create(jni::alias_ref<jni::JArrayClass<JAppleMapClusterStep>> steps, jdouble borderColor, jdouble borderWidth, jdouble textColor, jdouble textSize) {
+    static jni::local_ref<JAppleMapClusterStyle> create(jdouble radius, jdouble maxZoom, jni::alias_ref<jni::JArrayClass<JAppleMapClusterStep>> steps, jdouble borderColor, jdouble borderWidth, jdouble textColor, jdouble textSize) {
       static const auto clazz = javaClassStatic();
-      static const auto create = clazz->getStaticMethod<JAppleMapClusterStyle(jni::alias_ref<jni::JArrayClass<JAppleMapClusterStep>>, jdouble, jdouble, jdouble, jdouble)>("fromCpp");
-      return create(clazz, steps, borderColor, borderWidth, textColor, textSize);
+      static const auto create = clazz->getStaticMethod<JAppleMapClusterStyle(jdouble, jdouble, jni::alias_ref<jni::JArrayClass<JAppleMapClusterStep>>, jdouble, jdouble, jdouble, jdouble)>("fromCpp");
+      return create(clazz, radius, maxZoom, steps, borderColor, borderWidth, textColor, textSize);
+    }
+
+    jdouble getRadius() const {
+      static const auto field = javaClassStatic()->getField<jdouble>("radius");
+      return getFieldValue(field);
+    }
+
+    jdouble getMaxZoom() const {
+      static const auto field = javaClassStatic()->getField<jdouble>("maxZoom");
+      return getFieldValue(field);
     }
 
     jni::local_ref<jni::JArrayClass<JAppleMapClusterStep>> getSteps() const {

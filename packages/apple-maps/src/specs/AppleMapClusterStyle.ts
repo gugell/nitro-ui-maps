@@ -5,8 +5,12 @@ export interface AppleMapClusterStep {
   readonly color: number
 }
 
-/** How a cluster bubble is drawn: by step, smallest first, with a border and its count. */
+/** How markers merge and how a bubble is drawn: by step, smallest first, with a border and its count. */
 export interface AppleMapClusterStyle {
+  /** How near, in points, markers merge. */
+  readonly radius: number
+  /** The last whole zoom that clusters; above it every marker shows. */
+  readonly maxZoom: number
   readonly steps: AppleMapClusterStep[]
   readonly borderColor: number
   readonly borderWidth: number

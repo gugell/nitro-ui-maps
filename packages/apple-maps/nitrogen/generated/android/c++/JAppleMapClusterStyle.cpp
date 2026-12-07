@@ -6,11 +6,11 @@
 ///
 
 #include <NitroAppleMaps/private/JAppleMapClusterStyle.hpp>
+#include <NitroModules/JNIConverter+Primitives.hpp>
+#include <NitroModules/JSIConverter+JNIPrimitives.hpp>
 #include <NitroAppleMaps/private/JAppleMapClusterStep.hpp>
 #include <NitroModules/JNIConverter+Array.hpp>
 #include <NitroModules/JSIConverter+JArrayClass.hpp>
-#include <NitroModules/JNIConverter+Primitives.hpp>
-#include <NitroModules/JSIConverter+JNIPrimitives.hpp>
 #include <NitroModules/PropNameIDCache.hpp>
 #include <NitroModules/JSIHelpers.hpp>
 
@@ -18,11 +18,13 @@ namespace margelo::nitro {
 
   jni::local_ref<margelo::nitro::applemaps::JAppleMapClusterStyle> JSIConverter<jni::local_ref<margelo::nitro::applemaps::JAppleMapClusterStyle>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     auto object = value.asObject(runtime);
-    return margelo::nitro::applemaps::JAppleMapClusterStyle::create(JSIConverter<jni::local_ref<jni::JArrayClass<margelo::nitro::applemaps::JAppleMapClusterStep>>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "steps"))), JSIConverter<jdouble>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "borderColor"))), JSIConverter<jdouble>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "borderWidth"))), JSIConverter<jdouble>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "textColor"))), JSIConverter<jdouble>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "textSize"))));
+    return margelo::nitro::applemaps::JAppleMapClusterStyle::create(JSIConverter<jdouble>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "radius"))), JSIConverter<jdouble>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "maxZoom"))), JSIConverter<jni::local_ref<jni::JArrayClass<margelo::nitro::applemaps::JAppleMapClusterStep>>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "steps"))), JSIConverter<jdouble>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "borderColor"))), JSIConverter<jdouble>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "borderWidth"))), JSIConverter<jdouble>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "textColor"))), JSIConverter<jdouble>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "textSize"))));
   }
 
   jsi::Value JSIConverter<jni::local_ref<margelo::nitro::applemaps::JAppleMapClusterStyle>>::toJSI(jsi::Runtime& runtime, jni::alias_ref<margelo::nitro::applemaps::JAppleMapClusterStyle> value) {
     jsi::Object object(runtime);
+    object.setProperty(runtime, PropNameIDCache::get(runtime, "radius"), JSIConverter<jdouble>::toJSI(runtime, value->getRadius()));
+    object.setProperty(runtime, PropNameIDCache::get(runtime, "maxZoom"), JSIConverter<jdouble>::toJSI(runtime, value->getMaxZoom()));
     object.setProperty(runtime, PropNameIDCache::get(runtime, "steps"), JSIConverter<jni::local_ref<jni::JArrayClass<margelo::nitro::applemaps::JAppleMapClusterStep>>>::toJSI(runtime, value->getSteps()));
     object.setProperty(runtime, PropNameIDCache::get(runtime, "borderColor"), JSIConverter<jdouble>::toJSI(runtime, value->getBorderColor()));
     object.setProperty(runtime, PropNameIDCache::get(runtime, "borderWidth"), JSIConverter<jdouble>::toJSI(runtime, value->getBorderWidth()));
@@ -35,7 +37,7 @@ namespace margelo::nitro {
     if (!value.isObject()) return false;
     auto object = value.getObject(runtime);
     if (!isPlainObject(runtime, object)) return false;
-    return JSIConverter<jni::local_ref<jni::JArrayClass<margelo::nitro::applemaps::JAppleMapClusterStep>>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "steps"))) && JSIConverter<jdouble>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "borderColor"))) && JSIConverter<jdouble>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "borderWidth"))) && JSIConverter<jdouble>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "textColor"))) && JSIConverter<jdouble>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "textSize")));
+    return JSIConverter<jdouble>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "radius"))) && JSIConverter<jdouble>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "maxZoom"))) && JSIConverter<jni::local_ref<jni::JArrayClass<margelo::nitro::applemaps::JAppleMapClusterStep>>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "steps"))) && JSIConverter<jdouble>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "borderColor"))) && JSIConverter<jdouble>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "borderWidth"))) && JSIConverter<jdouble>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "textColor"))) && JSIConverter<jdouble>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "textSize")));
   }
 
 } // namespace margelo::nitro
