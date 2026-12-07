@@ -1,6 +1,6 @@
 {
   "name": "@gugell/nitro-ui-maps-google-maps",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "The Google Maps engine for @gugell/nitro-ui-maps on Android: Google's map and gestures, markers with icons and clustering, polylines and polygons with every look and taps, map types and styles, the user's location. Bring your own API key. iOS has a placeholder view for now.",
   "keywords": [
     "android",

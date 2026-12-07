@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.0
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @gugell/nitro-ui-maps@0.6.0
+
 ## 0.5.0
 
 ### Patch Changes
