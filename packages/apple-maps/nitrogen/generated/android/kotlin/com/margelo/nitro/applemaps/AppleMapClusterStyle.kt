@@ -19,6 +19,12 @@ import com.facebook.proguard.annotations.DoNotStrip
 data class AppleMapClusterStyle(
   @DoNotStrip
   @Keep
+  val radius: Double,
+  @DoNotStrip
+  @Keep
+  val maxZoom: Double,
+  @DoNotStrip
+  @Keep
   val steps: Array<AppleMapClusterStep>,
   @DoNotStrip
   @Keep
@@ -36,7 +42,9 @@ data class AppleMapClusterStyle(
   override fun equals(other: Any?): Boolean {
     if (this === other) return true
     if (other !is AppleMapClusterStyle) return false
-    return this.steps.contentDeepEquals(other.steps)
+    return this.radius.toBits() == other.radius.toBits()
+      && this.maxZoom.toBits() == other.maxZoom.toBits()
+      && this.steps.contentDeepEquals(other.steps)
       && this.borderColor.toBits() == other.borderColor.toBits()
       && this.borderWidth.toBits() == other.borderWidth.toBits()
       && this.textColor.toBits() == other.textColor.toBits()
@@ -44,7 +52,9 @@ data class AppleMapClusterStyle(
   }
 
   override fun hashCode(): Int {
-    var result = this.steps.contentDeepHashCode()
+    var result = this.radius.hashCode()
+    result = 31 * result + this.maxZoom.hashCode()
+    result = 31 * result + this.steps.contentDeepHashCode()
     result = 31 * result + this.borderColor.hashCode()
     result = 31 * result + this.borderWidth.hashCode()
     result = 31 * result + this.textColor.hashCode()
@@ -60,8 +70,8 @@ data class AppleMapClusterStyle(
     @Keep
     @Suppress("unused")
     @JvmStatic
-    private fun fromCpp(steps: Array<AppleMapClusterStep>, borderColor: Double, borderWidth: Double, textColor: Double, textSize: Double): AppleMapClusterStyle {
-      return AppleMapClusterStyle(steps, borderColor, borderWidth, textColor, textSize)
+    private fun fromCpp(radius: Double, maxZoom: Double, steps: Array<AppleMapClusterStep>, borderColor: Double, borderWidth: Double, textColor: Double, textSize: Double): AppleMapClusterStyle {
+      return AppleMapClusterStyle(radius, maxZoom, steps, borderColor, borderWidth, textColor, textSize)
     }
   }
 }

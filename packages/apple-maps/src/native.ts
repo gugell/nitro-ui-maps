@@ -59,8 +59,10 @@ export const pointImage = (style: MapPointStyle): MapMarkerImage => ({
   glyphColor: 0,
 })
 
-/** The cluster style as the native struct. MapKit decides which markers merge (by overlap), so radius and maxZoom aren't sent. */
+/** The cluster style as the native struct: the engine clusters by radius up to maxZoom, as MapLibre does. */
 export const nativeClusterStyle = (style: MapClusterStyle): AppleMapClusterStyle => ({
+  radius: style.radius,
+  maxZoom: style.maxZoom,
   steps: style.steps.map((step) => ({
     minCount: step.minCount,
     diameter: step.diameter,

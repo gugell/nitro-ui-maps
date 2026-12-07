@@ -2,9 +2,6 @@ internal import MapKit
 internal import NitroUIRenderer
 internal import UIKit
 
-/// The clustering identifier every marker shares while clustering is on.
-private let clusterGroup = "nitro-maps"
-
 /// A marker drawn as its image, centred on its coordinate (as the MapLibre engine draws it).
 final class MarkerAnnotationView: MKAnnotationView {
   static let reuseIdentifier = "nitro-maps-marker"
@@ -14,16 +11,10 @@ final class MarkerAnnotationView: MKAnnotationView {
     image = sync.image(for: annotation)
     centerOffset = .zero
     canShowCallout = false
-    if annotation.isSelected {
-      clusteringIdentifier = nil
-      displayPriority = .required
-      zPriority = .max
-    } else {
-      clusteringIdentifier = sync.clustering == nil ? nil : clusterGroup
-      // Clustering trades markers for bubbles; without it every marker shows, overlapping.
-      displayPriority = sync.clustering == nil ? .required : .defaultHigh
-      zPriority = .defaultUnselected
-    }
+    // The engine clusters (MarkerSync): MapKit must neither merge nor hide a marker.
+    clusteringIdentifier = nil
+    displayPriority = .required
+    zPriority = annotation.isSelected ? .max : .defaultUnselected
   }
 }
 
@@ -31,12 +22,12 @@ final class MarkerAnnotationView: MKAnnotationView {
 final class ClusterAnnotationView: MKAnnotationView {
   static let reuseIdentifier = "nitro-maps-cluster"
 
-  func configure(_ cluster: MKClusterAnnotation, style: AppleMapClusterStyle?) {
+  func configure(_ cluster: ClusterAnnotation, style: AppleMapClusterStyle?) {
     annotation = cluster
     canShowCallout = false
     displayPriority = .required
     guard let style else { return }
-    image = Self.render(count: cluster.memberAnnotations.count, style: style)
+    image = Self.render(count: cluster.count, style: style)
   }
 
   private static func render(count: Int, style: AppleMapClusterStyle) -> UIImage {

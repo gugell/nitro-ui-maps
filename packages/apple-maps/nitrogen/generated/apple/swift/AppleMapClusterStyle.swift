@@ -10,13 +10,17 @@ internal import CxxStdlib
 
 @_expose(Cxx)
 public struct AppleMapClusterStyle: Equatable, Hashable, Sendable {
+  public let radius: Double
+  public let maxZoom: Double
   public let steps: [AppleMapClusterStep]
   public let borderColor: Double
   public let borderWidth: Double
   public let textColor: Double
   public let textSize: Double
 
-  public init(steps: [AppleMapClusterStep], borderColor: Double, borderWidth: Double, textColor: Double, textSize: Double) {
+  public init(radius: Double, maxZoom: Double, steps: [AppleMapClusterStep], borderColor: Double, borderWidth: Double, textColor: Double, textSize: Double) {
+    self.radius = radius
+    self.maxZoom = maxZoom
     self.steps = steps
     self.borderColor = borderColor
     self.borderWidth = borderWidth
@@ -25,8 +29,18 @@ public struct AppleMapClusterStyle: Equatable, Hashable, Sendable {
   }
 
   @_spi(NitroCxx)
-  public static func init_cxx(_ steps: [AppleMapClusterStep], _ borderColor: Double, _ borderWidth: Double, _ textColor: Double, _ textSize: Double) -> Self {
-    return Self(steps: steps, borderColor: borderColor, borderWidth: borderWidth, textColor: textColor, textSize: textSize)
+  public static func init_cxx(_ radius: Double, _ maxZoom: Double, _ steps: [AppleMapClusterStep], _ borderColor: Double, _ borderWidth: Double, _ textColor: Double, _ textSize: Double) -> Self {
+    return Self(radius: radius, maxZoom: maxZoom, steps: steps, borderColor: borderColor, borderWidth: borderWidth, textColor: textColor, textSize: textSize)
+  }
+
+  @_spi(NitroCxx)
+  public borrowing func getRadius_cxx() -> Double {
+    return self.radius
+  }
+
+  @_spi(NitroCxx)
+  public borrowing func getMaxZoom_cxx() -> Double {
+    return self.maxZoom
   }
 
   @_spi(NitroCxx)

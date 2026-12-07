@@ -3,13 +3,13 @@
 The **Apple Maps** engine for [`@gugell/nitro-ui-maps`](../core/README.md). It draws maps with MapKit, Apple's own map, on iOS. It needs no API
 key and adds no dependency: MapKit ships with iOS.
 
-|               |                                                                                                   |
-| ------------- | ------------------------------------------------------------------------------------------------- |
-| iOS           | MapKit (`MKMapView`), iOS 16 and later                                                            |
-| Android       | None: the view is empty there, so pick another engine for Android                                 |
-| NitroUI       | `nitro-ui-renderer` 0.3 or 0.4, `nitro-core` (the version your app pins)                          |
-| Native module | `NitroAppleMaps`, host view `NitroAppleMapView`                                                   |
-| Capabilities  | clustering, rotation, pitch, user location, `sfSymbol` glyphs, polylines with every look and taps |
+|               |                                                                                                                   |
+| ------------- | ----------------------------------------------------------------------------------------------------------------- |
+| iOS           | MapKit (`MKMapView`), iOS 16 and later                                                                            |
+| Android       | None: the view is empty there, so pick another engine for Android                                                 |
+| NitroUI       | `nitro-ui-renderer` 0.3 or 0.4, `nitro-core` (the version your app pins)                                          |
+| Native module | `NitroAppleMaps`, host view `NitroAppleMapView`                                                                   |
+| Capabilities  | clustering, rotation, pitch, user location, `sfSymbol` glyphs, polylines and polygons with every look and presses |
 
 ## Install
 
@@ -59,14 +59,19 @@ Set it once on the engine, and per view to override it:
   `onCameraChange` lands where it was. Insets keep the camera centred in the room they leave and
   move Apple's compass and legal label with them.
 - **Markers** are annotations, updated in place by id. The selected one wears its `selectedIcon`,
-  draws above the rest and never clusters. A tap reports `onMarkerPress`; selection stays the app's
+  draws above the rest and always shows (a cluster around it still counts it). A tap reports `onMarkerPress`; selection stays the app's
   (`selectedMarkerId`).
-- **Clustering**: MapKit merges markers whose icons overlap. The cluster style's look (steps,
-  colours, border, count) applies; its `radius` and `maxZoom` don't. A tap on a bubble zooms to its
-  markers.
+- **Clustering** works as MapLibre's does: at each whole zoom up to `maxZoom`, markers within
+  `radius` points of each other merge into one bubble at their centre, and above `maxZoom` every
+  marker shows. The whole cluster style applies. A tap on a bubble centres it at the zoom where it
+  splits.
 - **Polylines** are MapKit overlays above roads and below road labels, as Apple Maps draws its own
   routes. Every look is drawn, geodesic lines with `MKGeodesicPolyline`, and taps report
   `onPolylinePress` (the top line within a few points of the finger).
+- **Polygons** are MapKit polygon overlays under every line, holes as interior polygons. A tap
+  inside one (outside its holes) reports `onPolygonPress`.
+- **Gestures**: MapKit's own. A tap reports `onMapPress` only once the map's double-tap, pinch and
+  rotation have failed, so zooming or turning the map never also presses.
 - **Attribution**: Apple's legal label always shows; `attribution={false}` has no effect.
 
 ## Permissions

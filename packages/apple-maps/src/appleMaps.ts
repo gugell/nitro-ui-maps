@@ -4,9 +4,9 @@ import { createAppleMapsView } from './AppleMapsView'
 import type { AppleMapsEngineOptions, AppleMapsViewProps } from './types'
 
 /**
- * What Apple Maps draws: everything the shared options name, SF Symbol glyphs, and polylines with
- * every look, taps included. Clusters form where markers overlap (MapKit's rule: the cluster
- * style's look applies, its radius and maxZoom don't).
+ * What Apple Maps draws: everything the shared options name (clusters by the style's radius up to
+ * its maxZoom, as MapLibre does), SF Symbol glyphs, and polylines and polygons with every look,
+ * presses included.
  */
 export const APPLE_MAPS_CAPABILITIES: MapEngineCapabilities = {
   clustering: true,
