@@ -1,0 +1,7 @@
+// Applied by NitroUI's Android runtime project: the Maps SDK for Android and android-maps-utils
+// (for clustering), from Google's Maven and Maven Central. maps-utils 3.19 is the last line built
+// with Kotlin 2.2, which NitroUI apps compile with.
+dependencies {
+  implementation "com.google.android.gms:play-services-maps:19.2.0"
+  implementation "com.google.maps.android:android-maps-utils:3.19.1"
+}

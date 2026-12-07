@@ -2,7 +2,14 @@
   "$schema": "https://unpkg.com/@changesets/config@4.1.0/schema.json",
   "baseBranch": "main",
   "access": "public",
-  "fixed": [["@gugell/nitro-ui-maps", "@gugell/nitro-ui-maps-maplibre", "@gugell/nitro-ui-maps-apple-maps"]],
+  "fixed": [
+    [
+      "@gugell/nitro-ui-maps",
+      "@gugell/nitro-ui-maps-maplibre",
+      "@gugell/nitro-ui-maps-apple-maps",
+      "@gugell/nitro-ui-maps-google-maps"
+    ]
+  ],
   "updateInternalDependencies": "patch",
   "changelog": [
     "@changesets/changelog-github",

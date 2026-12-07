@@ -1,0 +1,73 @@
+{
+  "name": "@gugell/nitro-ui-maps-google-maps",
+  "version": "0.3.0",
+  "description": "The Google Maps engine for @gugell/nitro-ui-maps on Android: Google's map and gestures, markers with icons and clustering, polylines and polygons with every look and taps, map types and styles, the user's location. Bring your own API key. iOS has a placeholder view for now.",
+  "keywords": [
+    "android",
+    "google-maps",
+    "ios",
+    "map",
+    "maps",
+    "nitro",
+    "nitro-modules",
+    "nitro-ui",
+    "nitroui"
+  ],
+  "homepage": "https://github.com/gugell/nitro-ui-maps#readme",
+  "bugs": {
+    "url": "https://github.com/gugell/nitro-ui-maps/issues"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gugell/nitro-ui-maps.git",
+    "directory": "packages/google-maps"
+  },
+  "files": [
+    "src",
+    "!src/**/*.test.ts",
+    "Package.swift",
+    "ios",
+    "android/build.gradle",
+    "android/src",
+    "nitrogen/generated",
+    "nitro.json",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "type": "module",
+  "imports": {
+    "#nitro/*": "./nitrogen/generated/shared/javascript/*.cjs"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "specs": "nitrogen"
+  },
+  "devDependencies": {
+    "@gugell/nitro-ui-maps": "workspace:*",
+    "@types/react": "catalog:",
+    "nitro-core": "catalog:",
+    "nitro-ui-core": "0.3.0",
+    "nitro-ui-renderer": "catalog:",
+    "nitrogen": "catalog:",
+    "react": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  },
+  "peerDependencies": {
+    "@gugell/nitro-ui-maps": "workspace:^",
+    "nitro-core": "1.0.0-alpha.nightly.137.gd4793c40b8b8",
+    "nitro-ui-core": ">=0.3.0 <0.5.0",
+    "nitro-ui-renderer": ">=0.3.0 <0.5.0",
+    "react": ">=19.3.0"
+  }
+}
