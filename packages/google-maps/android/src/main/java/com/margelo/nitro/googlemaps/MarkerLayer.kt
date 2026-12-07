@@ -4,7 +4,6 @@ import android.content.Context
 import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.model.LatLng
-import com.google.android.gms.maps.model.LatLngBounds
 import com.google.android.gms.maps.model.Marker
 import com.google.android.gms.maps.model.MarkerOptions
 import com.google.maps.android.clustering.Cluster
@@ -39,6 +38,7 @@ internal class MarkerLayer(
   private val renderer = Renderer(context)
   private val selectedMarkers = manager.markerManager.newCollection()
   private var clustering: MarkerClustering<MarkerItem> = MarkerClustering.of(null)
+  private var clusterStyle: GoogleMapClusterStyle? = null
   private val items = LinkedHashMap<String, MarkerItem>()
   private var selectedId: String? = null
   private var selectedOverlay: Marker? = null
@@ -59,17 +59,19 @@ internal class MarkerLayer(
   fun setMarkers(markers: Array<GoogleMapMarker>) {
     val next = LinkedHashMap<String, GoogleMapMarker>()
     for (marker in markers) if (!next.containsKey(marker.id)) next[marker.id] = marker
-    val removed = items.filter { (id, item) -> next[id] != item.marker }
-    if (removed.isNotEmpty()) {
-      manager.removeItems(removed.values)
-      removed.keys.forEach(items::remove)
+    val changed = next.size != items.size || next.any { (id, marker) -> items[id]?.marker != marker } ||
+      next.keys.zip(items.keys).any { (a, b) -> a != b }
+    if (changed) {
+      // Unchanged markers keep their item, so the renderer keeps their drawn marker; the rest are
+      // new. All go back in the app's order: clusters depend on it, as MapLibre's do.
+      val reordered = LinkedHashMap<String, MarkerItem>()
+      for ((id, marker) in next) reordered[id] = items[id]?.takeIf { it.marker == marker } ?: MarkerItem(marker)
+      manager.clearItems()
+      manager.addItems(reordered.values)
+      items.clear()
+      items.putAll(reordered)
+      manager.cluster()
     }
-    val added = next.filter { (id, _) -> !items.containsKey(id) }.mapValues { (_, marker) -> MarkerItem(marker) }
-    if (added.isNotEmpty()) {
-      manager.addItems(added.values)
-      items.putAll(added)
-    }
-    if (removed.isNotEmpty() || added.isNotEmpty()) manager.cluster()
     drawSelected()
   }
 
@@ -85,13 +87,12 @@ internal class MarkerLayer(
   fun setClustering(style: GoogleMapClusterStyle?) {
     bubbles.setStyle(style)
     val next = MarkerClustering.of<MarkerItem>(style)
-    if (next.lastClusteringZoom == clustering.lastClusteringZoom &&
-      next.maxDistanceBetweenClusteredItems == clustering.maxDistanceBetweenClusteredItems
-    ) {
+    if (style?.radius == clusterStyle?.radius && style?.maxZoom == clusterStyle?.maxZoom) {
       redrawIcons()
       return
     }
     clustering = next
+    clusterStyle = style
     manager.algorithm = next
     manager.cluster()
   }
@@ -128,7 +129,7 @@ internal class MarkerLayer(
   /**
    * Zooms to where the tapped cluster splits: the first whole zoom at which its markers don't all
    * merge, at most the first zoom that clusters nothing (so a pile of markers at one spot stops
-   * there instead of diving to street level). Centred on the cluster's markers.
+   * there instead of diving to street level). Centred on the cluster, as MapLibre and Apple Maps do.
    */
   private fun zoomToSplit(cluster: Cluster<MarkerItem>) {
     val sample = cluster.items.firstOrNull() ?: return
@@ -139,9 +140,8 @@ internal class MarkerLayer(
       if (around == null || around.size < cluster.size) break
       zoom += 1f
     }
-    val bounds = LatLngBounds.builder().apply { cluster.items.forEach { include(it.position) } }.build()
     onClusterZoom()
-    map.animateCamera(CameraUpdateFactory.newLatLngZoom(bounds.center, zoom.coerceAtMost(stop)))
+    map.animateCamera(CameraUpdateFactory.newLatLngZoom(cluster.position, zoom.coerceAtMost(stop)))
   }
 
   private inner class Renderer(context: Context) : DefaultClusterRenderer<MarkerItem>(context, map, manager) {
