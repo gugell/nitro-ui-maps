@@ -66,10 +66,12 @@ export function lineLayers(groups: readonly LineGroup[]): MapLayer[] {
 }
 
 /** The line layer ids a press is tested against, top first: lines, then their borders. */
-export const pressableLineLayerIds = (groups: readonly LineGroup[]): string[] =>
-  lineLayers(groups)
-    .map((layer) => layer.id)
-    .reverse()
+export function pressableLineLayerIds(groups: readonly LineGroup[]): string[] {
+  const ids = lineLayers(groups).map((layer) => layer.id)
+  // A fresh array from map; not toReversed, which older Hermes builds lack.
+  // oxlint-disable-next-line unicorn/no-array-reverse
+  return ids.reverse()
+}
 
 /** The style with the lines source (empty: the native map fills it) and its layers on top of the style's own. */
 export function withLineLayers(style: MapStyle, groups: readonly LineGroup[]): MapStyle {
