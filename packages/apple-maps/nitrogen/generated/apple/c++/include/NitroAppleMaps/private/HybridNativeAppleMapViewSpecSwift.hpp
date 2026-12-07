@@ -68,6 +68,8 @@ namespace margelo::nitro::applemaps {
     void setClustering(const swift::Optional<::NitroAppleMaps::AppleMapClusterStyle>& clustering);
     swift::Array<::NitroAppleMaps::AppleMapPolyline> getPolylines();
     void setPolylines(const swift::Array<::NitroAppleMaps::AppleMapPolyline>& polylines);
+    swift::Array<::NitroAppleMaps::AppleMapPolygon> getPolygons();
+    void setPolygons(const swift::Array<::NitroAppleMaps::AppleMapPolygon>& polygons);
     swift::Optional<::NitroAppleMaps::MapCamera> getCamera();
     void setCamera(const swift::Optional<::NitroAppleMaps::MapCamera>& camera);
     ::NitroAppleMaps::MapInsets getInsets();
@@ -98,6 +100,8 @@ namespace margelo::nitro::applemaps {
     void setOnMarkerPress(const swift::Optional<Callback<void(const swift::String&)>>& onMarkerPress);
     swift::Optional<Callback<void(const swift::String&)>> getOnPolylinePress();
     void setOnPolylinePress(const swift::Optional<Callback<void(const swift::String&)>>& onPolylinePress);
+    swift::Optional<Callback<void(const swift::String&)>> getOnPolygonPress();
+    void setOnPolygonPress(const swift::Optional<Callback<void(const swift::String&)>>& onPolygonPress);
     swift::Optional<Callback<void(const ::NitroAppleMaps::MapCoordinate&)>> getOnMapPress();
     void setOnMapPress(const swift::Optional<Callback<void(const ::NitroAppleMaps::MapCoordinate&)>>& onMapPress);
     // Methods

@@ -66,6 +66,14 @@ namespace margelo::nitro::applemaps {
     return _swiftPart.setPolylines(polylines);
   }
 
+  swift::Array<::NitroAppleMaps::AppleMapPolygon> HybridNativeAppleMapViewSpecSwift::getPolygons() {
+    return _swiftPart.getPolygons();
+  }
+
+  void HybridNativeAppleMapViewSpecSwift::setPolygons(const swift::Array<::NitroAppleMaps::AppleMapPolygon>& polygons) {
+    return _swiftPart.setPolygons(polygons);
+  }
+
   swift::Optional<::NitroAppleMaps::MapCamera> HybridNativeAppleMapViewSpecSwift::getCamera() {
     return _swiftPart.getCamera();
   }
@@ -186,6 +194,14 @@ namespace margelo::nitro::applemaps {
     return _swiftPart.setOnPolylinePress(onPolylinePress);
   }
 
+  swift::Optional<Callback<void(const swift::String&)>> HybridNativeAppleMapViewSpecSwift::getOnPolygonPress() {
+    return _swiftPart.getOnPolygonPress();
+  }
+
+  void HybridNativeAppleMapViewSpecSwift::setOnPolygonPress(const swift::Optional<Callback<void(const swift::String&)>>& onPolygonPress) {
+    return _swiftPart.setOnPolygonPress(onPolygonPress);
+  }
+
   swift::Optional<Callback<void(const ::NitroAppleMaps::MapCoordinate&)>> HybridNativeAppleMapViewSpecSwift::getOnMapPress() {
     return _swiftPart.getOnMapPress();
   }
@@ -224,6 +240,7 @@ namespace margelo::nitro::applemaps {
       clazz.registerHybridProperty("pointImage", &HybridNativeAppleMapViewSpecSwift::getPointImage, &HybridNativeAppleMapViewSpecSwift::setPointImage);
       clazz.registerHybridProperty("clustering", &HybridNativeAppleMapViewSpecSwift::getClustering, &HybridNativeAppleMapViewSpecSwift::setClustering);
       clazz.registerHybridProperty("polylines", &HybridNativeAppleMapViewSpecSwift::getPolylines, &HybridNativeAppleMapViewSpecSwift::setPolylines);
+      clazz.registerHybridProperty("polygons", &HybridNativeAppleMapViewSpecSwift::getPolygons, &HybridNativeAppleMapViewSpecSwift::setPolygons);
       clazz.registerHybridProperty("camera", &HybridNativeAppleMapViewSpecSwift::getCamera, &HybridNativeAppleMapViewSpecSwift::setCamera);
       clazz.registerHybridProperty("insets", &HybridNativeAppleMapViewSpecSwift::getInsets, &HybridNativeAppleMapViewSpecSwift::setInsets);
       clazz.registerHybridProperty("mapType", &HybridNativeAppleMapViewSpecSwift::getMapType, &HybridNativeAppleMapViewSpecSwift::setMapType);
@@ -239,6 +256,7 @@ namespace margelo::nitro::applemaps {
       clazz.registerHybridProperty("onCameraChange", &HybridNativeAppleMapViewSpecSwift::getOnCameraChange, &HybridNativeAppleMapViewSpecSwift::setOnCameraChange);
       clazz.registerHybridProperty("onMarkerPress", &HybridNativeAppleMapViewSpecSwift::getOnMarkerPress, &HybridNativeAppleMapViewSpecSwift::setOnMarkerPress);
       clazz.registerHybridProperty("onPolylinePress", &HybridNativeAppleMapViewSpecSwift::getOnPolylinePress, &HybridNativeAppleMapViewSpecSwift::setOnPolylinePress);
+      clazz.registerHybridProperty("onPolygonPress", &HybridNativeAppleMapViewSpecSwift::getOnPolygonPress, &HybridNativeAppleMapViewSpecSwift::setOnPolygonPress);
       clazz.registerHybridProperty("onMapPress", &HybridNativeAppleMapViewSpecSwift::getOnMapPress, &HybridNativeAppleMapViewSpecSwift::setOnMapPress);
       clazz.registerHybridMethod("locateUser", &HybridNativeAppleMapViewSpecSwift::locateUser);
       clazz.registerHybridConstructor(&HybridNativeAppleMapViewSpecSwift::constructor);

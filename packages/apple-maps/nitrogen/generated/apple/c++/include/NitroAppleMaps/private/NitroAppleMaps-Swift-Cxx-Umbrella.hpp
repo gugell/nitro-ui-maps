@@ -62,6 +62,8 @@
 #include <NitroAppleMaps/private/AppleMapLineCap-Swift.hpp>
 #include <NitroAppleMaps/private/AppleMapLineJoin-Swift.hpp>
 #include <NitroAppleMaps/private/AppleMapPolyline-Swift.hpp>
+#include <NitroAppleMaps/private/AppleMapRing-Swift.hpp>
+#include <NitroAppleMaps/private/AppleMapPolygon-Swift.hpp>
 #include <NitroAppleMaps/private/MapCamera-Swift.hpp>
 #include <NitroAppleMaps/private/MapInsets-Swift.hpp>
 #include <NitroAppleMaps/private/AppleMapType-Swift.hpp>

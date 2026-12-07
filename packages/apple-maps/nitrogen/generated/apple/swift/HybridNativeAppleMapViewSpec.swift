@@ -20,6 +20,7 @@ public protocol HybridNativeAppleMapViewSpec_protocol: HybridNativeAppleMapViewS
   var pointImage: MapMarkerImage { get set }
   var clustering: AppleMapClusterStyle? { get set }
   var polylines: [AppleMapPolyline] { get set }
+  var polygons: [AppleMapPolygon] { get set }
   var camera: MapCamera? { get set }
   var insets: MapInsets { get set }
   var mapType: AppleMapType { get set }
@@ -35,6 +36,7 @@ public protocol HybridNativeAppleMapViewSpec_protocol: HybridNativeAppleMapViewS
   var onCameraChange: (any Callback<(/* camera */ MapCamera, /* userInitiated */ Bool), Void>)? { get set }
   var onMarkerPress: (any Callback<(/* markerId */ String), Void>)? { get set }
   var onPolylinePress: (any Callback<(/* polylineId */ String), Void>)? { get set }
+  var onPolygonPress: (any Callback<(/* polygonId */ String), Void>)? { get set }
   var onMapPress: (any Callback<(/* coordinate */ MapCoordinate), Void>)? { get set }
 
   // Methods

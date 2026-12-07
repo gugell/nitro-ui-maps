@@ -188,6 +188,15 @@ public final class HybridNativeAppleMapViewSpec_cxx: HybridViewSpec_cxx {
     __implementation.polylines = polylines
   }
 
+  public final func getPolygons() -> [AppleMapPolygon] {
+    let value = __implementation.polygons
+    return value
+  }
+
+  public final func setPolygons(polygons: [AppleMapPolygon]) -> Void {
+    __implementation.polygons = polygons
+  }
+
   public final func getCamera() -> MapCamera? {
     let value = __implementation.camera
     return value
@@ -321,6 +330,15 @@ public final class HybridNativeAppleMapViewSpec_cxx: HybridViewSpec_cxx {
 
   public final func setOnPolylinePress(onPolylinePress: (margelo.nitro.applemaps.swift_bridge.Callback_void_swift__String)?) -> Void {
     __implementation.onPolylinePress = onPolylinePress.map { $0 }
+  }
+
+  public final func getOnPolygonPress() -> (margelo.nitro.applemaps.swift_bridge.Callback_void_swift__String)? {
+    let value = __implementation.onPolygonPress
+    return value.map { $0.toCpp() }
+  }
+
+  public final func setOnPolygonPress(onPolygonPress: (margelo.nitro.applemaps.swift_bridge.Callback_void_swift__String)?) -> Void {
+    __implementation.onPolygonPress = onPolygonPress.map { $0 }
   }
 
   public final func getOnMapPress() -> (margelo.nitro.applemaps.swift_bridge.Callback_void___NitroAppleMaps__MapCoordinate)? {

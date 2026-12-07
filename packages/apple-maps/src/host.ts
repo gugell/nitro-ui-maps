@@ -3,6 +3,7 @@ import { registerView, viewPropsSetters, type SharedViewProps } from 'nitro-ui-r
 import { NativeAppleMapView } from './specs/NativeAppleMapView.nitro'
 import type { AppleMapClusterStyle } from './specs/AppleMapClusterStyle'
 import type { AppleMapMarker } from './specs/AppleMapMarker'
+import type { AppleMapPolygon } from './specs/AppleMapPolygon'
 import type { AppleMapPolyline } from './specs/AppleMapPolyline'
 import type { AppleMapColorScheme, AppleMapType } from './specs/AppleMapType'
 import type { MapCamera } from './specs/MapCamera'
@@ -18,6 +19,7 @@ export interface AppleMapHostProps extends Omit<SharedViewProps, 'children'> {
   pointImage: MapMarkerImage
   clustering: AppleMapClusterStyle | undefined
   polylines: AppleMapPolyline[]
+  polygons: AppleMapPolygon[]
   camera: MapCamera | undefined
   insets: MapInsets
   mapType: AppleMapType
@@ -33,6 +35,7 @@ export interface AppleMapHostProps extends Omit<SharedViewProps, 'children'> {
   onCameraChange?: (camera: MapCamera, userInitiated: boolean) => void
   onMarkerPress?: (markerId: string) => void
   onPolylinePress?: (polylineId: string) => void
+  onPolygonPress?: (polygonId: string) => void
   onMapPress?: (coordinate: MapCoordinate) => void
 }
 
@@ -67,6 +70,9 @@ export const AppleMapHost = registerView('NitroAppleMapView', () => new NativeAp
   },
   polylines: (view, polylines) => {
     view.polylines = polylines
+  },
+  polygons: (view, polygons) => {
+    view.polygons = polygons
   },
   camera: (view, camera) => {
     view.camera = camera
@@ -112,6 +118,9 @@ export const AppleMapHost = registerView('NitroAppleMapView', () => new NativeAp
   },
   onPolylinePress: (view, callback) => {
     view.onPolylinePress = callback
+  },
+  onPolygonPress: (view, callback) => {
+    view.onPolygonPress = callback
   },
   onMapPress: (view, callback) => {
     view.onMapPress = callback

@@ -2,7 +2,7 @@ import { useImperativeHandle, useMemo, useRef } from 'react'
 import { processColor } from 'nitro-ui-renderer'
 import type { MapEngineViewProps } from '@gugell/nitro-ui-maps'
 import { AppleMapHost } from './host'
-import { nativeClusterStyle, nativeImage, nativeMarker, nativePolyline, pointImage } from './native'
+import { nativeClusterStyle, nativeImage, nativeMarker, nativePolygon, nativePolyline, pointImage } from './native'
 import type { NativeAppleMapView } from './specs/NativeAppleMapView.nitro'
 import type { AppleMapsEngineOptions, AppleMapsViewProps } from './types'
 
@@ -18,6 +18,7 @@ export function createAppleMapsView(options: AppleMapsEngineOptions) {
       markers,
       selectedMarkerId,
       polylines,
+      polygons,
       markerIcons,
       pointStyle,
       clustering,
@@ -45,6 +46,7 @@ export function createAppleMapsView(options: AppleMapsEngineOptions) {
     const point = useMemo(() => pointImage(pointStyle), [pointStyle])
     const clusterStyle = useMemo(() => (clustering ? nativeClusterStyle(clustering) : undefined), [clustering])
     const lines = useMemo(() => polylines.map(nativePolyline), [polylines])
+    const shapes = useMemo(() => polygons.map(nativePolygon), [polygons])
     return (
       <AppleMapHost
         ref={host}
@@ -55,6 +57,7 @@ export function createAppleMapsView(options: AppleMapsEngineOptions) {
         pointImage={point}
         clustering={clusterStyle}
         polylines={lines}
+        polygons={shapes}
         camera={camera ?? undefined}
         insets={insets}
         mapType={mapType}

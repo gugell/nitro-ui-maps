@@ -65,3 +65,29 @@ describe('nativeMarker', () => {
     expect(nativeMarker(marker)).toBe(nativeMarker(marker))
   })
 })
+
+describe('nativePolygon', () => {
+  it('splits the rings into outer and holes and sends the outline dash in points', async () => {
+    const { resolvePolygons } = await import('@gugell/nitro-ui-maps')
+    const { nativePolygon } = await import('./native')
+    const a = { latitude: 48.2, longitude: 16.37 }
+    const b = { latitude: 48.21, longitude: 16.38 }
+    const c = { latitude: 48.22, longitude: 16.36 }
+    const [shape] = resolvePolygons([
+      {
+        id: 'zone',
+        coordinates: [a, b, c],
+        holes: [[a, b, c]],
+        strokeWidth: 3,
+        strokePattern: 'dashed',
+        fillOpacity: 0.4,
+      },
+    ])
+    if (!shape) throw new Error('the polygon did not resolve')
+    const native = nativePolygon(shape)
+    expect(native.outer.coordinates).toEqual([a, b, c, a])
+    expect(native.holes).toHaveLength(1)
+    expect(native.strokeDash).toEqual([6, 7.5])
+    expect(native.fillOpacity).toBe(0.4)
+  })
+})

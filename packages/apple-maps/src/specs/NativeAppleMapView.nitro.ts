@@ -2,6 +2,7 @@ import { Android, iOS } from 'nitro-core'
 import type { View } from 'nitro-ui-renderer/hybrids'
 import type { AppleMapClusterStyle } from './AppleMapClusterStyle'
 import type { AppleMapMarker } from './AppleMapMarker'
+import type { AppleMapPolygon } from './AppleMapPolygon'
 import type { AppleMapPolyline } from './AppleMapPolyline'
 import type { AppleMapColorScheme, AppleMapType } from './AppleMapType'
 import type { MapCamera } from './MapCamera'
@@ -35,6 +36,8 @@ export declare class NativeAppleMapView extends View {
   clustering: AppleMapClusterStyle | undefined
   /** Lines under the markers and labels, later ones on top. */
   polylines: AppleMapPolyline[]
+  /** Filled areas under the lines, later ones on top. */
+  polygons: AppleMapPolygon[]
 
   /** Moves the map when it differs from where the map is (the first camera jumps, later ones fly). */
   camera: MapCamera | undefined
@@ -60,7 +63,9 @@ export declare class NativeAppleMapView extends View {
   onMarkerPress: ((markerId: string) => void) | undefined
   /** A tap on a line (the top one under the finger), away from any marker. */
   onPolylinePress: ((polylineId: string) => void) | undefined
-  /** A tap on the map away from any marker and line. */
+  /** A tap inside a polygon (the top one), away from any marker and line. */
+  onPolygonPress: ((polygonId: string) => void) | undefined
+  /** A tap on the map away from any marker, line and polygon. */
   onMapPress: ((coordinate: MapCoordinate) => void) | undefined
 
   /**

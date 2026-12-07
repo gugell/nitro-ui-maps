@@ -70,6 +70,12 @@ abstract class HybridNativeAppleMapViewSpec: com.margelo.nitro.renderer.HybridVi
   @get:Keep
   @set:DoNotStrip
   @set:Keep
+  abstract var polygons: Array<AppleMapPolygon>
+
+  @get:DoNotStrip
+  @get:Keep
+  @set:DoNotStrip
+  @set:Keep
   abstract var camera: MapCamera?
 
   @get:DoNotStrip
@@ -155,6 +161,12 @@ abstract class HybridNativeAppleMapViewSpec: com.margelo.nitro.renderer.HybridVi
   @set:DoNotStrip
   @set:Keep
   abstract var onPolylinePress: Callback<(polylineId: String) -> Unit>?
+
+  @get:DoNotStrip
+  @get:Keep
+  @set:DoNotStrip
+  @set:Keep
+  abstract var onPolygonPress: Callback<(polygonId: String) -> Unit>?
 
   @get:DoNotStrip
   @get:Keep

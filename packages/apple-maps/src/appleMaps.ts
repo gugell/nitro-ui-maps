@@ -16,8 +16,8 @@ export const APPLE_MAPS_CAPABILITIES: MapEngineCapabilities = {
   glyphs: ['sfSymbol'],
   polylines: true,
   polylineFeatures: ['pattern', 'border', 'segmentColors', 'geodesic', 'press'],
-  polygons: false,
-  polygonFeatures: [],
+  polygons: true,
+  polygonFeatures: ['holes', 'strokePattern', 'press'],
 }
 
 /** The Apple Maps engine: its views take the map's look (`mapType`, `colorScheme`, …) next to the shared props. */

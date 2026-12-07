@@ -1,8 +1,8 @@
 internal import MapKit
 internal import UIKit
 
-/// A single tap on the map away from any marker: a line under the finger fires onPolylinePress,
-/// anywhere else fires onMapPress. Markers and clusters are MapKit's (its selection reports them),
+/// A single tap on the map away from any marker: a line under the finger fires onPolylinePress, a
+/// polygon around it onPolygonPress, anywhere else fires onMapPress. Markers and clusters are MapKit's (its selection reports them),
 /// and the map's double-tap must fail first, so a double-tap zooms without also pressing.
 final class MapTapHandler: NSObject, UIGestureRecognizerDelegate {
   private weak var owner: HybridNativeAppleMapView?
@@ -50,6 +50,10 @@ final class MapTapHandler: NSObject, UIGestureRecognizerDelegate {
         owner.didTap(polylineId: id)
         return
       }
+    }
+    if owner.reportsPolygonPresses, let id = owner.polygonSync.polygonId(at: MKMapPoint(coordinate)) {
+      owner.didTap(polygonId: id)
+      return
     }
     owner.didTap(coordinate: coordinate)
   }

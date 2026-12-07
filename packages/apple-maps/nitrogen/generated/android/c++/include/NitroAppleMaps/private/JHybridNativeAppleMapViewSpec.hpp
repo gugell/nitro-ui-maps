@@ -22,6 +22,7 @@
 #include <NitroAppleMaps/private/JMapMarkerImage.hpp>
 #include <NitroAppleMaps/private/JAppleMapClusterStyle.hpp>
 #include <NitroAppleMaps/private/JAppleMapPolyline.hpp>
+#include <NitroAppleMaps/private/JAppleMapPolygon.hpp>
 #include <NitroAppleMaps/private/JMapCamera.hpp>
 #include <NitroAppleMaps/private/JMapInsets.hpp>
 #include <NitroAppleMaps/private/JAppleMapType.hpp>
@@ -99,6 +100,8 @@ namespace margelo::nitro::applemaps {
     void setClustering(const jni::local_ref<JOptional<JAppleMapClusterStyle>>& clustering);
     jni::local_ref<jni::JArrayClass<JAppleMapPolyline>> getPolylines();
     void setPolylines(const jni::local_ref<jni::JArrayClass<JAppleMapPolyline>>& polylines);
+    jni::local_ref<jni::JArrayClass<JAppleMapPolygon>> getPolygons();
+    void setPolygons(const jni::local_ref<jni::JArrayClass<JAppleMapPolygon>>& polygons);
     jni::local_ref<JOptional<JMapCamera>> getCamera();
     void setCamera(const jni::local_ref<JOptional<JMapCamera>>& camera);
     jni::local_ref<JMapInsets> getInsets();
@@ -129,6 +132,8 @@ namespace margelo::nitro::applemaps {
     void setOnMarkerPress(const jni::local_ref<JOptional<JCallback<margelo::nitro::applemaps::JCallback_void_std__string::JavaPart>>>& onMarkerPress);
     jni::local_ref<JOptional<JCallback<margelo::nitro::applemaps::JCallback_void_std__string::JavaPart>>> getOnPolylinePress();
     void setOnPolylinePress(const jni::local_ref<JOptional<JCallback<margelo::nitro::applemaps::JCallback_void_std__string::JavaPart>>>& onPolylinePress);
+    jni::local_ref<JOptional<JCallback<margelo::nitro::applemaps::JCallback_void_std__string::JavaPart>>> getOnPolygonPress();
+    void setOnPolygonPress(const jni::local_ref<JOptional<JCallback<margelo::nitro::applemaps::JCallback_void_std__string::JavaPart>>>& onPolygonPress);
     jni::local_ref<JOptional<JCallback<margelo::nitro::applemaps::JCallback_void_MapCoordinate::JavaPart>>> getOnMapPress();
     void setOnMapPress(const jni::local_ref<JOptional<JCallback<margelo::nitro::applemaps::JCallback_void_MapCoordinate::JavaPart>>>& onMapPress);
 

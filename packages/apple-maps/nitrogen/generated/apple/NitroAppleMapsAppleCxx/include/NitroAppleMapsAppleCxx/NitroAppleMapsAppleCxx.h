@@ -59,6 +59,10 @@ namespace NitroAppleMaps { class AppleMapLineCap; }
 namespace NitroAppleMaps { class AppleMapLineJoin; }
 // Forward declaration of `AppleMapPolyline` to properly resolve imports.
 namespace NitroAppleMaps { class AppleMapPolyline; }
+// Forward declaration of `AppleMapRing` to properly resolve imports.
+namespace NitroAppleMaps { class AppleMapRing; }
+// Forward declaration of `AppleMapPolygon` to properly resolve imports.
+namespace NitroAppleMaps { class AppleMapPolygon; }
 // Forward declaration of `MapCamera` to properly resolve imports.
 namespace NitroAppleMaps { class MapCamera; }
 // Forward declaration of `MapInsets` to properly resolve imports.

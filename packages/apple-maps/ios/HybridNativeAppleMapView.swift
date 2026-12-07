@@ -6,7 +6,7 @@ internal import UIKit
 
 /// MapKit's MKMapView as a NitroUI view. The map owns its gestures; this class applies the props
 /// and reports camera settles and taps. Delegate calls arrive through MapDelegateProxy, taps
-/// through MapTapHandler; markers live in MarkerSync, lines in PolylineSync.
+/// through MapTapHandler; markers live in MarkerSync, lines in PolylineSync, shapes in PolygonSync.
 final class HybridNativeAppleMapView: HybridNativeAppleMapViewSpec {
   typealias AllowedChildrenType = Never
 
@@ -20,6 +20,7 @@ final class HybridNativeAppleMapView: HybridNativeAppleMapViewSpec {
   private let authorizer = LocationAuthorizer()
   let markerSync = MarkerSync()
   let polylineSync = PolylineSync()
+  let polygonSync = PolygonSync()
   private var placedCamera = false
   private var pendingLocate: PendingLocate?
 
@@ -59,6 +60,10 @@ final class HybridNativeAppleMapView: HybridNativeAppleMapViewSpec {
 
   var polylines: [AppleMapPolyline] = [] {
     didSet { polylineSync.update(polylines, on: view) }
+  }
+
+  var polygons: [AppleMapPolygon] = [] {
+    didSet { polygonSync.update(polygons, on: view) }
   }
 
   // MARK: Camera
@@ -138,6 +143,7 @@ final class HybridNativeAppleMapView: HybridNativeAppleMapViewSpec {
   var onCameraChange: (any Callback<(MapCamera, Bool), Void>)?
   var onMarkerPress: (any Callback<(String), Void>)?
   var onPolylinePress: (any Callback<(String), Void>)?
+  var onPolygonPress: (any Callback<(String), Void>)?
   var onMapPress: (any Callback<(MapCoordinate), Void>)?
 
   // MARK: User location
@@ -202,10 +208,16 @@ final class HybridNativeAppleMapView: HybridNativeAppleMapViewSpec {
     onPolylinePress?.callAndForget(polylineId)
   }
 
+  func didTap(polygonId: String) {
+    onPolygonPress?.callAndForget(polygonId)
+  }
+
   func didTap(coordinate: CLLocationCoordinate2D) {
     onMapPress?.callAndForget(MapCoordinate(latitude: coordinate.latitude, longitude: coordinate.longitude))
   }
 
   /// Whether a tap there should report a line: only when the app listens for one.
   var reportsPolylinePresses: Bool { onPolylinePress != nil }
+  /// Whether a tap there should report a polygon: only when the app listens for one.
+  var reportsPolygonPresses: Bool { onPolygonPress != nil }
 }

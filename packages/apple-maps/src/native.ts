@@ -6,10 +6,12 @@ import type {
   MapMarker,
   MapPointStyle,
   ResolvedMapMarkerIcon,
+  ResolvedMapPolygon,
   ResolvedMapPolyline,
 } from '@gugell/nitro-ui-maps'
 import type { AppleMapClusterStyle } from './specs/AppleMapClusterStyle'
 import type { AppleMapMarker } from './specs/AppleMapMarker'
+import type { AppleMapPolygon } from './specs/AppleMapPolygon'
 import type { AppleMapPolyline } from './specs/AppleMapPolyline'
 import type { MapMarkerImage } from './specs/MapMarkerImage'
 
@@ -89,5 +91,26 @@ export function nativePolyline(line: ResolvedMapPolyline): AppleMapPolyline {
     join: line.join,
   }
   polylineCache.set(line, native)
+  return native
+}
+
+const polygonCache = new WeakMap<ResolvedMapPolygon, AppleMapPolygon>()
+
+/** A resolved polygon as the native struct: rings split into outer and holes, the dash in points. */
+export function nativePolygon(shape: ResolvedMapPolygon): AppleMapPolygon {
+  const cached = polygonCache.get(shape)
+  if (cached) return cached
+  const [outer = [], ...holes] = shape.rings
+  const native: AppleMapPolygon = {
+    id: shape.id,
+    outer: { coordinates: [...outer] },
+    holes: holes.map((ring) => ({ coordinates: [...ring] })),
+    fillColor: processColor(shape.fillColor),
+    fillOpacity: shape.fillOpacity,
+    strokeColor: processColor(shape.strokeColor),
+    strokeWidth: shape.strokeWidth,
+    strokeDash: shape.strokeDash ? shape.strokeDash.map((length) => length * shape.strokeWidth) : [],
+  }
+  polygonCache.set(shape, native)
   return native
 }

@@ -16,6 +16,7 @@
 #include <NitroAppleMaps/private/JMapMarkerImage.hpp>
 #include <NitroAppleMaps/private/JAppleMapClusterStyle.hpp>
 #include <NitroAppleMaps/private/JAppleMapPolyline.hpp>
+#include <NitroAppleMaps/private/JAppleMapPolygon.hpp>
 #include <NitroAppleMaps/private/JMapCamera.hpp>
 #include <NitroAppleMaps/private/JMapInsets.hpp>
 #include <NitroAppleMaps/private/JAppleMapType.hpp>
@@ -51,6 +52,7 @@ namespace margelo::nitro::applemaps {
       clazz.registerHybridProperty("pointImage", &JHybridNativeAppleMapViewSpec::getPointImage, &JHybridNativeAppleMapViewSpec::setPointImage);
       clazz.registerHybridProperty("clustering", &JHybridNativeAppleMapViewSpec::getClustering, &JHybridNativeAppleMapViewSpec::setClustering);
       clazz.registerHybridProperty("polylines", &JHybridNativeAppleMapViewSpec::getPolylines, &JHybridNativeAppleMapViewSpec::setPolylines);
+      clazz.registerHybridProperty("polygons", &JHybridNativeAppleMapViewSpec::getPolygons, &JHybridNativeAppleMapViewSpec::setPolygons);
       clazz.registerHybridProperty("camera", &JHybridNativeAppleMapViewSpec::getCamera, &JHybridNativeAppleMapViewSpec::setCamera);
       clazz.registerHybridProperty("insets", &JHybridNativeAppleMapViewSpec::getInsets, &JHybridNativeAppleMapViewSpec::setInsets);
       clazz.registerHybridProperty("mapType", &JHybridNativeAppleMapViewSpec::getMapType, &JHybridNativeAppleMapViewSpec::setMapType);
@@ -66,6 +68,7 @@ namespace margelo::nitro::applemaps {
       clazz.registerHybridProperty("onCameraChange", &JHybridNativeAppleMapViewSpec::getOnCameraChange, &JHybridNativeAppleMapViewSpec::setOnCameraChange);
       clazz.registerHybridProperty("onMarkerPress", &JHybridNativeAppleMapViewSpec::getOnMarkerPress, &JHybridNativeAppleMapViewSpec::setOnMarkerPress);
       clazz.registerHybridProperty("onPolylinePress", &JHybridNativeAppleMapViewSpec::getOnPolylinePress, &JHybridNativeAppleMapViewSpec::setOnPolylinePress);
+      clazz.registerHybridProperty("onPolygonPress", &JHybridNativeAppleMapViewSpec::getOnPolygonPress, &JHybridNativeAppleMapViewSpec::setOnPolygonPress);
       clazz.registerHybridProperty("onMapPress", &JHybridNativeAppleMapViewSpec::getOnMapPress, &JHybridNativeAppleMapViewSpec::setOnMapPress);
       clazz.registerHybridMethod("locateUser", &JHybridNativeAppleMapViewSpec::locateUser);
       clazz.registerHybridConstructor(&JHybridNativeAppleMapViewSpec::constructor);
@@ -160,6 +163,15 @@ namespace margelo::nitro::applemaps {
   void JHybridNativeAppleMapViewSpec::setPolylines(const jni::local_ref<jni::JArrayClass<JAppleMapPolyline>>& polylines) {
     static const auto __method = CxxPart::getClass()->getNonvirtualMethod<void(jni::alias_ref<jni::JArrayClass<JAppleMapPolyline>> /* polylines */)>("setPolylines");
     __method(_javaPart, CxxPart::getClass(), polylines);
+  }
+  jni::local_ref<jni::JArrayClass<JAppleMapPolygon>> JHybridNativeAppleMapViewSpec::getPolygons() {
+    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<jni::local_ref<jni::JArrayClass<JAppleMapPolygon>>()>("getPolygons");
+    auto __result = __method(_javaPart, CxxPart::getClass());
+    return __result;
+  }
+  void JHybridNativeAppleMapViewSpec::setPolygons(const jni::local_ref<jni::JArrayClass<JAppleMapPolygon>>& polygons) {
+    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<void(jni::alias_ref<jni::JArrayClass<JAppleMapPolygon>> /* polygons */)>("setPolygons");
+    __method(_javaPart, CxxPart::getClass(), polygons);
   }
   jni::local_ref<JOptional<JMapCamera>> JHybridNativeAppleMapViewSpec::getCamera() {
     static const auto __method = CxxPart::getClass()->getNonvirtualMethod<jni::local_ref<JOptional<JMapCamera>>()>("getCamera");
@@ -295,6 +307,15 @@ namespace margelo::nitro::applemaps {
   void JHybridNativeAppleMapViewSpec::setOnPolylinePress(const jni::local_ref<JOptional<JCallback<margelo::nitro::applemaps::JCallback_void_std__string::JavaPart>>>& onPolylinePress) {
     static const auto __method = CxxPart::getClass()->getNonvirtualMethod<void(jni::alias_ref<JOptional<JCallback<margelo::nitro::applemaps::JCallback_void_std__string::JavaPart>>> /* onPolylinePress */)>("setOnPolylinePress");
     __method(_javaPart, CxxPart::getClass(), onPolylinePress);
+  }
+  jni::local_ref<JOptional<JCallback<margelo::nitro::applemaps::JCallback_void_std__string::JavaPart>>> JHybridNativeAppleMapViewSpec::getOnPolygonPress() {
+    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<jni::local_ref<JOptional<JCallback<margelo::nitro::applemaps::JCallback_void_std__string::JavaPart>>>()>("getOnPolygonPress");
+    auto __result = __method(_javaPart, CxxPart::getClass());
+    return __result;
+  }
+  void JHybridNativeAppleMapViewSpec::setOnPolygonPress(const jni::local_ref<JOptional<JCallback<margelo::nitro::applemaps::JCallback_void_std__string::JavaPart>>>& onPolygonPress) {
+    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<void(jni::alias_ref<JOptional<JCallback<margelo::nitro::applemaps::JCallback_void_std__string::JavaPart>>> /* onPolygonPress */)>("setOnPolygonPress");
+    __method(_javaPart, CxxPart::getClass(), onPolygonPress);
   }
   jni::local_ref<JOptional<JCallback<margelo::nitro::applemaps::JCallback_void_MapCoordinate::JavaPart>>> JHybridNativeAppleMapViewSpec::getOnMapPress() {
     static const auto __method = CxxPart::getClass()->getNonvirtualMethod<jni::local_ref<JOptional<JCallback<margelo::nitro::applemaps::JCallback_void_MapCoordinate::JavaPart>>>()>("getOnMapPress");

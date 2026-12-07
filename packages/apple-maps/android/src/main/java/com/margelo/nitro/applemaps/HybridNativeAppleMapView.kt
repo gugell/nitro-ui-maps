@@ -26,6 +26,7 @@ class HybridNativeAppleMapView private constructor(
     MapMarkerImage(name = "", shape = MapMarkerShape.CIRCLE, size = 0.0, fillColor = 0.0, borderColor = 0.0, borderWidth = 0.0, sfSymbol = null, glyphColor = 0.0)
   override var clustering: AppleMapClusterStyle? = null
   override var polylines: Array<AppleMapPolyline> = emptyArray()
+  override var polygons: Array<AppleMapPolygon> = emptyArray()
   override var camera: MapCamera? = null
   override var insets: MapInsets = MapInsets(top = 0.0, right = 0.0, bottom = 0.0, left = 0.0)
   override var mapType: AppleMapType = AppleMapType.STANDARD
@@ -41,6 +42,7 @@ class HybridNativeAppleMapView private constructor(
   override var onCameraChange: Callback<(camera: MapCamera, userInitiated: Boolean) -> Unit>? = null
   override var onMarkerPress: Callback<(markerId: String) -> Unit>? = null
   override var onPolylinePress: Callback<(polylineId: String) -> Unit>? = null
+  override var onPolygonPress: Callback<(polygonId: String) -> Unit>? = null
   override var onMapPress: Callback<(coordinate: MapCoordinate) -> Unit>? = null
 
   override fun locateUser(zoom: Double?): Promise<MapLocateResult> =

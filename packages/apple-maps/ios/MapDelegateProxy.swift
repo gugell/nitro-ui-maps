@@ -29,7 +29,7 @@ final class MapDelegateProxy: NSObject, MKMapViewDelegate {
   }
 
   func mapView(_ mapView: MKMapView, rendererFor overlay: MKOverlay) -> MKOverlayRenderer {
-    owner?.polylineSync.renderer(for: overlay) ?? MKOverlayRenderer(overlay: overlay)
+    owner?.polylineSync.renderer(for: overlay) ?? owner?.polygonSync.renderer(for: overlay) ?? MKOverlayRenderer(overlay: overlay)
   }
 
   /// Selection belongs to the app (`selectedMarkerId`): a tap reports the marker and MapKit's own
