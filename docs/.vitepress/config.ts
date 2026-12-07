@@ -35,6 +35,7 @@ export default defineConfig({
           { text: 'Camera', link: '/guide/camera' },
           { text: 'Markers and icons', link: '/guide/markers' },
           { text: 'Selection', link: '/guide/selection' },
+          { text: 'Polylines', link: '/guide/polylines' },
           { text: 'Clustering', link: '/guide/clustering' },
           { text: 'Gestures', link: '/guide/gestures' },
           { text: "The user's location", link: '/guide/user-location' },

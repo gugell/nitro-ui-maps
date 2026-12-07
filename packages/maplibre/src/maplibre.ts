@@ -3,13 +3,19 @@ import type { MapEngine, MapEngineCapabilities } from '@gugell/nitro-ui-maps'
 import { createMapLibreView } from './MapLibreView'
 import type { MapLibreEngineOptions, MapLibreViewProps } from './types'
 
-/** What MapLibre Native draws: everything the shared options name, glyphs on both platforms. */
+/**
+ * What MapLibre Native draws: everything the shared options name, glyphs on both platforms, and
+ * polylines with every look (geodesic ones as points along the great circle). Taps on a line are
+ * not reported yet.
+ */
 export const MAPLIBRE_CAPABILITIES: MapEngineCapabilities = {
   clustering: true,
   rotation: true,
   pitch: true,
   userLocation: true,
   glyphs: ['sfSymbol', 'androidDrawable'],
+  polylines: true,
+  polylineFeatures: ['pattern', 'border', 'segmentColors', 'geodesic'],
 }
 
 /** The MapLibre Native engine: its views take `mapStyle` next to the shared props. */

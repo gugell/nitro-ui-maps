@@ -1,5 +1,6 @@
 import { useImperativeHandle, useMemo, useRef } from 'react'
 import { processColor } from 'nitro-ui-renderer'
+import { useStructuralValue } from '@gugell/nitro-ui-maps'
 import type { MapEngineViewProps } from '@gugell/nitro-ui-maps'
 import { MapLibreHost } from './host'
 import {
@@ -10,6 +11,7 @@ import {
   SELECTED_SOURCE,
   withMarkerLayers,
 } from './layers'
+import { LINES_SOURCE, lineGroups, linesGeoJSON, withLineLayers } from './lines'
 import { nativeImageOf } from './nativeImage'
 import { cssColor } from './cssColor'
 import { markerLayerPaints } from './paint'
@@ -32,6 +34,7 @@ export function createMapLibreView(options: MapLibreEngineOptions) {
       camera,
       markers,
       selectedMarkerId,
+      polylines,
       markerIcons,
       pointStyle,
       clustering,
@@ -39,6 +42,8 @@ export function createMapLibreView(options: MapLibreEngineOptions) {
       userLocation,
       insets,
       attribution,
+      // Taps on lines aren't reported by this engine yet (its capabilities say so).
+      onPolylinePress: _onPolylinePress,
       ref,
       ...rest
     } = props
@@ -58,7 +63,14 @@ export function createMapLibreView(options: MapLibreEngineOptions) {
       () => markerLayerPaints({ pointStyle, clustering }, options, cssColor),
       [pointStyle, clustering],
     )
-    const styleJSON = useMemo(() => (base ? JSON.stringify(withMarkerLayers(base, paints)) : ''), [base, paints])
+    // The line layers the style holds: the same array while the lines need no new cap or dash
+    // (a new one would rebuild and reload the style).
+    const groups = useStructuralValue(lineGroups(polylines))
+    const styleJSON = useMemo(
+      () => (base ? JSON.stringify(withMarkerLayers(withLineLayers(base, groups), paints)) : ''),
+      [base, groups, paints],
+    )
+    const linesJSON = useMemo(() => linesGeoJSON(polylines, cssColor), [polylines])
     // Picking a marker changes a filter and the one-marker source; the source of every marker is
     // rebuilt only when the markers change, from features cached per marker object.
     const markersJSON = useMemo(() => markersGeoJSON(markers, false), [markers])
@@ -70,6 +82,7 @@ export function createMapLibreView(options: MapLibreEngineOptions) {
     const sources = useSourceUpdates([
       { sourceId: MARKERS_SOURCE, geoJSON: markersJSON },
       { sourceId: SELECTED_SOURCE, geoJSON: selectedJSON },
+      { sourceId: LINES_SOURCE, geoJSON: linesJSON },
     ])
     const layerFilters = useMemo(
       () => markerLayerFilters(clustering !== null, selected?.id ?? null),

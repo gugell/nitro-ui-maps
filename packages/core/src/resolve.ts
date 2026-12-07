@@ -9,6 +9,7 @@ import {
   NO_INSETS,
   WHITE,
 } from './defaults'
+import { isCoordinateOnGlobe, resolvePolylines } from './polylines'
 import type { MapClusterStep, MapClusterStyle } from './types/clustering'
 import type { MapMarker, MapMarkerIcon, MapPointStyle, ResolvedMapMarkerIcon } from './types/markers'
 import type { MapGestures, MapUserLocation, MapViewOptions, ResolvedMapViewOptions } from './types/view'
@@ -65,12 +66,7 @@ export function resolveMarkerIcons(icons: readonly MapMarkerIcon[] | undefined):
 }
 
 /** A marker on the globe: finite, latitude within ±90 and longitude within ±180. */
-export const isOnGlobe = (marker: MapMarker): boolean => {
-  const { latitude, longitude } = marker.coordinate
-  return (
-    Number.isFinite(latitude) && Number.isFinite(longitude) && Math.abs(latitude) <= 90 && Math.abs(longitude) <= 180
-  )
-}
+export const isOnGlobe = (marker: MapMarker): boolean => isCoordinateOnGlobe(marker.coordinate)
 
 /** The markers an engine can draw: those on the globe. */
 export function validMarkers(markers: readonly MapMarker[] | undefined): readonly MapMarker[] {
@@ -83,6 +79,7 @@ export function resolveMapViewOptions(options: MapViewOptions): ResolvedMapViewO
     camera: options.camera ?? null,
     markers: validMarkers(options.markers),
     selectedMarkerId: options.selectedMarkerId ?? null,
+    polylines: resolvePolylines(options.polylines),
     markerIcons: resolveMarkerIcons(options.markerIcons),
     pointStyle: resolvePointStyle(options.pointStyle),
     clustering: resolveClustering(options.clustering),
@@ -93,5 +90,6 @@ export function resolveMapViewOptions(options: MapViewOptions): ResolvedMapViewO
     onCameraChange: options.onCameraChange,
     onMarkerPress: options.onMarkerPress,
     onMapPress: options.onMapPress,
+    onPolylinePress: options.onPolylinePress,
   }
 }

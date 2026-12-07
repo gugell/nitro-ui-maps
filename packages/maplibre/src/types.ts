@@ -1,4 +1,5 @@
 import type { ColorValue } from 'nitro-ui-renderer'
+import type { MapLineCap } from '@gugell/nitro-ui-maps'
 import type { MapPaint, MapStyle, MapStyleFetch, MapStyleInput } from './style.types'
 
 export type * from './style.types'
@@ -94,3 +95,10 @@ export interface MapSourceUpdate {
 
 /** Turns a colour into one MapLibre's style reads (a CSS colour string). */
 export type StyleColor = (color: ColorValue) => string
+
+/** Lines that share a line layer: MapLibre sets a cap and a dash per layer, not per feature. */
+export interface LineGroup {
+  readonly cap: MapLineCap
+  /** In multiples of the line width; null for solid. */
+  readonly dash: readonly number[] | null
+}

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { DEFAULT_CLUSTER_STYLE, DEFAULT_GESTURES } from './defaults'
+import { resolvePolylines } from './polylines'
 import { NO_CAPABILITIES, createMapEngine, getMapEngine, unsupportedOptions } from './engine'
 import { resolveMarkerIcons, resolveUserLocation } from './resolve'
 
@@ -44,6 +45,18 @@ describe('getMapEngine', () => {
   })
 })
 
+const route = resolvePolylines([
+  {
+    id: 'route',
+    coordinates: [
+      { latitude: 48.2, longitude: 16.37 },
+      { latitude: 48.21, longitude: 16.38 },
+    ],
+    pattern: 'dashed',
+    border: { color: 'white', width: 2 },
+  },
+])
+
 describe('unsupportedOptions', () => {
   it('names each option the engine would ignore', () => {
     const options = {
@@ -59,12 +72,31 @@ describe('unsupportedOptions', () => {
           glyph: { sfSymbol: 'star', androidDrawable: 'ic_star' },
         },
       ]),
+      polylines: route,
+      onPolylinePress: undefined,
     }
     expect(unsupportedOptions(options, { ...NO_CAPABILITIES, rotation: true, glyphs: ['sfSymbol'] })).toEqual([
       'clustering is not supported: markers show unclustered',
       'pitch is not supported',
       "the user's location is not supported",
       'androidDrawable glyphs are not drawn',
+      'polylines are not drawn',
+    ])
+  })
+
+  it('names the polyline features an engine with lines lacks', () => {
+    const options = {
+      clustering: null,
+      gestures: DEFAULT_GESTURES,
+      userLocation: resolveUserLocation(false),
+      markerIcons: [],
+      polylines: route,
+      onPolylinePress: () => {},
+    }
+    const lines = { ...NO_CAPABILITIES, rotation: true, polylines: true, polylineFeatures: ['border' as const] }
+    expect(unsupportedOptions(options, lines)).toEqual([
+      'polyline patterns are not drawn: lines show solid',
+      'polyline presses are not reported',
     ])
   })
 
@@ -74,6 +106,8 @@ describe('unsupportedOptions', () => {
       gestures: DEFAULT_GESTURES,
       userLocation: resolveUserLocation(false),
       markerIcons: [],
+      polylines: [],
+      onPolylinePress: undefined,
     }
     expect(unsupportedOptions(options, { ...NO_CAPABILITIES, rotation: true })).toEqual([])
   })

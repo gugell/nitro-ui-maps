@@ -19,6 +19,7 @@ describe('resolveMapViewOptions', () => {
       camera: null,
       markers: [],
       selectedMarkerId: null,
+      polylines: [],
       markerIcons: [],
       pointStyle: DEFAULT_POINT_STYLE,
       clustering: null,
@@ -29,6 +30,7 @@ describe('resolveMapViewOptions', () => {
       onCameraChange: undefined,
       onMarkerPress: undefined,
       onMapPress: undefined,
+      onPolylinePress: undefined,
     })
   })
 

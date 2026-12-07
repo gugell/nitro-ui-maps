@@ -23,11 +23,22 @@ export {
   DEFAULT_GESTURES,
   DEFAULT_POINT_STYLE,
   DEFAULT_USER_LOCATION,
+  DEFAULT_POLYLINE,
   NO_INSETS,
+  POLYLINE_DASHES,
 } from './defaults'
+export {
+  greatCirclePath,
+  isCoordinateOnGlobe,
+  patternDash,
+  polylineRuns,
+  resolvePolyline,
+  resolvePolylines,
+} from './polylines'
 export { WORLD_SIZE, regionForZoom, zoomForRegion } from './region'
 export type * from './types/geo'
 export type * from './types/markers'
+export type * from './types/polylines'
 export type * from './types/clustering'
 export type * from './types/view'
 export type * from './types/engine'

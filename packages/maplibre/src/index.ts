@@ -15,5 +15,14 @@ export {
   markersGeoJSON,
   withMarkerLayers,
 } from './layers'
+export {
+  BASE_LINE_GROUPS,
+  LINES_SOURCE,
+  lineGroupKey,
+  lineGroups,
+  lineLayers,
+  linesGeoJSON,
+  withLineLayers,
+} from './lines'
 export type * from './types'
 export { changedSources, useSourceUpdates } from './useSourceUpdates'

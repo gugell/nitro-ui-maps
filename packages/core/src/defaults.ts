@@ -3,6 +3,7 @@
 import type { MapClusterStyle } from './types/clustering'
 import type { MapInsets } from './types/geo'
 import type { MapPointStyle } from './types/markers'
+import type { MapPolylineDashes, MapPolylineDefaults } from './types/polylines'
 import type { MapGestures, MapUserLocation } from './types/view'
 
 export const WHITE = '#FFFFFF'
@@ -35,3 +36,20 @@ export const DEFAULT_USER_LOCATION: MapUserLocation = { visible: false, color: n
 export const NO_INSETS: MapInsets = { top: 0, right: 0, bottom: 0, left: 0 }
 
 export const DEFAULT_ICON_BORDER_WIDTH = 2
+
+/** A polyline's look when it says nothing: the point colour, 4 points wide, round ends and joins. */
+export const DEFAULT_POLYLINE: MapPolylineDefaults = {
+  color: DEFAULT_POINT_STYLE.color,
+  width: 4,
+  cap: 'round',
+  join: 'round',
+}
+
+/**
+ * The named patterns, in multiples of the line width. Round caps add half a width to each end of a
+ * dash, so `dotted` (no length, two widths apart) draws round dots one width apart.
+ */
+export const POLYLINE_DASHES: MapPolylineDashes = {
+  dashed: [2, 2.5],
+  dotted: [0, 2],
+}

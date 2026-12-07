@@ -14,7 +14,7 @@ export const engine = createMapLibreEngine({
 ```ts
 engine.id // 'maplibre'
 engine.name // 'MapLibre Native'
-engine.capabilities // { clustering: true, rotation: true, pitch: true, userLocation: true, glyphs: [...] }
+engine.capabilities // { clustering: true, rotation: true, pitch: true, userLocation: true, glyphs: [...], polylines: true, polylineFeatures: [...] }
 ```
 
 ::: warning Create engines at module scope
@@ -70,13 +70,15 @@ suits an app that draws every map with one engine and wants a named component.
 
 ## Capabilities
 
-| Capability     | Meaning                                                                                   |
-| -------------- | ----------------------------------------------------------------------------------------- |
-| `clustering`   | Draws `clustering` bubbles. Without it, markers show unclustered.                         |
-| `rotation`     | Honours `gestures.rotate` and `camera.heading`. Without it, the map stays north up.       |
-| `pitch`        | Honours `gestures.pitch`.                                                                 |
-| `userLocation` | Draws the location dot and implements `locateUser()`.                                     |
-| `glyphs`       | The glyph kinds its marker icons draw: `'sfSymbol'` (iOS), `'androidDrawable'` (Android). |
+| Capability         | Meaning                                                                                                                          |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------------- |
+| `clustering`       | Draws `clustering` bubbles. Without it, markers show unclustered.                                                                |
+| `rotation`         | Honours `gestures.rotate` and `camera.heading`. Without it, the map stays north up.                                              |
+| `pitch`            | Honours `gestures.pitch`.                                                                                                        |
+| `userLocation`     | Draws the location dot and implements `locateUser()`.                                                                            |
+| `glyphs`           | The glyph kinds its marker icons draw: `'sfSymbol'` (iOS), `'androidDrawable'` (Android).                                        |
+| `polylines`        | Draws `polylines`, as plain solid lines at least.                                                                                |
+| `polylineFeatures` | What its lines draw beyond that: `'pattern'`, `'border'`, `'segmentColors'`, `'geodesic'`, `'press'` ([Polylines](./polylines)). |
 
 An option the engine can't draw is ignored. The view logs one `console.warn` per engine and
 message, such as `[nitro-ui-maps] maplibre: pitch is not supported`. To adapt instead, read the

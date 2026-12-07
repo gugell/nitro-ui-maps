@@ -12,14 +12,14 @@
 
 ### Engines
 
-| Export                                      | What it is                                                                            |
-| ------------------------------------------- | ------------------------------------------------------------------------------------- |
-| `createMapEngine(definition)`               | Makes an engine (for engine packages): checks the id, fills capabilities, freezes it. |
-| `getMapEngine(engines, filter?)`            | The engine that best fits `{ needs, glyphs }`; ties go to the earlier one.            |
-| `useMapEngine(engines, filter?)`            | `getMapEngine` for a component, stable across renders.                                |
-| `useProvidedMapEngine()`                    | The nearest `MapProvider`'s engine, or `null`.                                        |
-| `unsupportedOptions(options, capabilities)` | The options an engine would ignore, as messages.                                      |
-| `NO_CAPABILITIES`                           | All capabilities off: what undeclared ones default to.                                |
+| Export                                      | What it is                                                                                   |
+| ------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `createMapEngine(definition)`               | Makes an engine (for engine packages): checks the id, fills capabilities, freezes it.        |
+| `getMapEngine(engines, filter?)`            | The engine that best fits `{ needs, glyphs, polylineFeatures }`; ties go to the earlier one. |
+| `useMapEngine(engines, filter?)`            | `getMapEngine` for a component, stable across renders.                                       |
+| `useProvidedMapEngine()`                    | The nearest `MapProvider`'s engine, or `null`.                                               |
+| `unsupportedOptions(options, capabilities)` | The options an engine would ignore, as messages.                                             |
+| `NO_CAPABILITIES`                           | All capabilities off: what undeclared ones default to.                                       |
 
 ### `MapView` options
 
@@ -29,6 +29,8 @@
 | `onCameraChange(camera, userInitiated)`       | callback                              |                       |
 | `markers`                                     | `readonly MapMarker[]`                | `[]`                  |
 | `selectedMarkerId`                            | `string \| null`                      | `null`                |
+| `polylines`                                   | `readonly MapPolyline[]`              | `[]`                  |
+| `onPolylinePress(id)`                         | callback                              |                       |
 | `markerIcons`                                 | `readonly MapMarkerIcon[]`            | `[]`                  |
 | `pointStyle`                                  | `Partial<MapPointStyle>`              | `DEFAULT_POINT_STYLE` |
 | `clustering`                                  | `boolean \| Partial<MapClusterStyle>` | off                   |
@@ -43,34 +45,38 @@ Plus NitroUI's shared layout and style props (`layout`, …).
 
 ### Types
 
-| Type                     | Shape                                                                               |
-| ------------------------ | ----------------------------------------------------------------------------------- |
-| `MapEngine<EngineProps>` | `{ id, name, capabilities, View(props) }`                                           |
-| `MapEngineCapabilities`  | `{ clustering, rotation, pitch, userLocation, glyphs }`                             |
-| `MapEngineFilter`        | `{ needs?: MapEngineFeature[], glyphs?: MapGlyphKind[] }`                           |
-| `MapEngineViewProps<P>`  | What an engine's `View` receives: resolved options, layout, ref, and `P`.           |
-| `EnginePropsOf<E>`       | An engine's own props.                                                              |
-| `MapCamera`              | `{ latitude, longitude, zoom, heading? }`                                           |
-| `MapMarker`              | `{ id, coordinate, icon?, selectedIcon?, properties? }`                             |
-| `MapMarkerIcon`          | `{ name, shape, size, fillColor, borderColor?, borderWidth?, glyph?, glyphColor? }` |
-| `MapGlyph`               | `{ sfSymbol?, androidDrawable? }`                                                   |
-| `MapPointStyle`          | `{ color, radius, borderColor, borderWidth }`                                       |
-| `MapClusterStyle`        | `{ radius, maxZoom, steps, borderColor, borderWidth, textColor, textSize }`         |
-| `MapGestures`            | `{ pan, zoom, rotate, pitch }`                                                      |
-| `MapUserLocation`        | `{ visible, color }`                                                                |
-| `MapInsets`              | `{ top, right, bottom, left }`                                                      |
-| `MapViewHandle`          | `{ locateUser(zoom?): Promise<'located' \| 'denied' \| 'unavailable'> }`            |
+| Type                     | Shape                                                                                            |
+| ------------------------ | ------------------------------------------------------------------------------------------------ |
+| `MapEngine<EngineProps>` | `{ id, name, capabilities, View(props) }`                                                        |
+| `MapEngineCapabilities`  | `{ clustering, rotation, pitch, userLocation, glyphs, polylines, polylineFeatures }`             |
+| `MapEngineFilter`        | `{ needs?: MapEngineFeature[], glyphs?: MapGlyphKind[], polylineFeatures? }`                     |
+| `MapEngineViewProps<P>`  | What an engine's `View` receives: resolved options, layout, ref, and `P`.                        |
+| `EnginePropsOf<E>`       | An engine's own props.                                                                           |
+| `MapCamera`              | `{ latitude, longitude, zoom, heading? }`                                                        |
+| `MapMarker`              | `{ id, coordinate, icon?, selectedIcon?, properties? }`                                          |
+| `MapMarkerIcon`          | `{ name, shape, size, fillColor, borderColor?, borderWidth?, glyph?, glyphColor? }`              |
+| `MapGlyph`               | `{ sfSymbol?, androidDrawable? }`                                                                |
+| `MapPolyline`            | `{ id, coordinates, color?, width?, pattern?, border?, segmentColors?, geodesic?, cap?, join? }` |
+| `ResolvedMapPolyline`    | What an engine draws: defaults applied, `dash` in widths, `runs` per colour, `features`.         |
+| `MapPointStyle`          | `{ color, radius, borderColor, borderWidth }`                                                    |
+| `MapClusterStyle`        | `{ radius, maxZoom, steps, borderColor, borderWidth, textColor, textSize }`                      |
+| `MapGestures`            | `{ pan, zoom, rotate, pitch }`                                                                   |
+| `MapUserLocation`        | `{ visible, color }`                                                                             |
+| `MapInsets`              | `{ top, right, bottom, left }`                                                                   |
+| `MapViewHandle`          | `{ locateUser(zoom?): Promise<'located' \| 'denied' \| 'unavailable'> }`                         |
 
 ### Helpers
 
 - **Resolving:** `resolveMapViewOptions`, `useMapViewOptions`, `resolveClustering`,
   `resolveGestures`, `resolvePointStyle`, `resolveUserLocation`, `resolveMarkerIcon(s)`,
-  `validMarkers`, `isOnGlobe`.
-- **Geometry:** `regionForZoom(camera, size)`, `zoomForRegion(region, size)`, `WORLD_SIZE`.
+  `validMarkers`, `isOnGlobe`, `resolvePolyline(s)`, `patternDash`, `polylineRuns`,
+  `isCoordinateOnGlobe`.
+- **Geometry:** `regionForZoom(camera, size)`, `zoomForRegion(region, size)`, `WORLD_SIZE`,
+  `greatCirclePath(coordinates, maxStepDegrees?)`.
 - **Stable identities:** `useStructuralValue`, `useStableItems`, `useLatestCallback`,
   `structuralKey`, `sameItems`.
 - **Defaults:** `DEFAULT_POINT_STYLE`, `DEFAULT_CLUSTER_STYLE`, `DEFAULT_GESTURES`,
-  `DEFAULT_USER_LOCATION`, `NO_INSETS`.
+  `DEFAULT_USER_LOCATION`, `NO_INSETS`, `DEFAULT_POLYLINE`, `POLYLINE_DASHES`.
 
 ## `@gugell/nitro-ui-maps-maplibre`
 
