@@ -26,6 +26,7 @@ export default defineConfig({
         items: [
           { text: 'Engines', link: '/guide/engines' },
           { text: 'MapLibre Native', link: '/engines/maplibre' },
+          { text: 'Apple Maps', link: '/engines/apple-maps' },
           { text: 'Writing an engine', link: '/engines/writing-an-engine' },
         ],
       },

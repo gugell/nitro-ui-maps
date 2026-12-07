@@ -88,3 +88,13 @@ Plus NitroUI's shared layout and style props (`layout`, …).
 | `MapLibreViewProps`             | `{ mapStyle? }`                                                                     |
 | `OSM_RASTER_STYLE`              | A raster style on OpenStreetMap's tiles.                                            |
 | `MAPLIBRE_CAPABILITIES`         | What the engine draws.                                                              |
+
+## `@gugell/nitro-ui-maps-apple-maps`
+
+| Export                           | What it is                                                                  |
+| -------------------------------- | --------------------------------------------------------------------------- |
+| `createAppleMapsEngine(options)` | The Apple Maps (MapKit) engine, iOS; see [Apple Maps](/engines/apple-maps). |
+| `AppleMapsEngine`                | `MapEngine<AppleMapsViewProps>`                                             |
+| `AppleMapsEngineOptions`         | `{ mapType?, colorScheme?, showsPointsOfInterest?, showsTraffic? }`         |
+| `AppleMapsViewProps`             | The same four, per view, over the engine's.                                 |
+| `APPLE_MAPS_CAPABILITIES`        | What the engine draws.                                                      |

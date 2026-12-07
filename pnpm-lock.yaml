@@ -230,6 +230,33 @@ importers:
         specifier: 1.6.4
         version: 1.6.4(@algolia/client-search@5.65.1)(lightningcss@1.33.0)(postcss@8.5.34)(search-insights@2.17.3)(typescript@7.0.2)
 
+  packages/apple-maps:
+    devDependencies:
+      '@gugell/nitro-ui-maps':
+        specifier: workspace:*
+        version: link:../core
+      '@types/react':
+        specifier: 'catalog:'
+        version: 19.3.0
+      nitro-core:
+        specifier: 'catalog:'
+        version: 1.0.0-alpha.nightly.137.gd4793c40b8b8
+      nitro-ui-renderer:
+        specifier: 'catalog:'
+        version: 0.3.0(@types/react@19.3.0)
+      nitrogen:
+        specifier: 'catalog:'
+        version: 1.0.0-alpha.nightly.137.gd4793c40b8b8
+      react:
+        specifier: 'catalog:'
+        version: 19.3.0
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
+      vitest:
+        specifier: 'catalog:'
+        version: 4.1.12(vite@8.4.1(yaml@2.9.1))
+
   packages/core:
     devDependencies:
       '@types/react':

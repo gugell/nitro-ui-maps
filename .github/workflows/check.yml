@@ -26,7 +26,7 @@ jobs:
       - run: pnpm test
       - run: pnpm docs:build
       # The committed bindings must match the specs.
-      - run: pnpm specs && git diff --exit-code -- packages/maplibre/nitrogen
+      - run: pnpm specs && git diff --exit-code -- packages/*/nitrogen
   changeset:
     # A PR that changes a package says how (pnpm changeset), or carries an empty one for docs/CI only.
     if: github.event_name == 'pull_request' && github.head_ref != 'changeset-release/main'

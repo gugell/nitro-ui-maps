@@ -5,7 +5,7 @@
   "scripts": {
     "typecheck": "pnpm -r typecheck",
     "test": "pnpm -r test",
-    "specs": "pnpm --filter @gugell/nitro-ui-maps-maplibre specs",
+    "specs": "pnpm -r specs",
     "changeset": "changeset",
     "version": "changeset version && pnpm install --lockfile-only",
     "release": "changeset publish",

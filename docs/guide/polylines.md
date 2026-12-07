@@ -53,12 +53,12 @@ dash of no length is a round dot (`POLYLINE_DASHES`). A list with an odd count r
 Engines list what their lines can do in `capabilities.polylineFeatures`; the view warns once about
 a feature a line uses that its engine lacks, and draws the line without it.
 
-| Feature                     | MapLibre                            |
-| --------------------------- | ----------------------------------- |
-| `pattern`                   | yes                                 |
-| `border`                    | yes                                 |
-| `segmentColors`             | yes                                 |
-| `geodesic`                  | yes (points along the great circle) |
-| `press` (`onPolylinePress`) | not yet                             |
+| Feature                     | MapLibre                            | Apple Maps                 |
+| --------------------------- | ----------------------------------- | -------------------------- |
+| `pattern`                   | yes                                 | yes                        |
+| `border`                    | yes                                 | yes                        |
+| `segmentColors`             | yes                                 | yes                        |
+| `geodesic`                  | yes (points along the great circle) | yes (`MKGeodesicPolyline`) |
+| `press` (`onPolylinePress`) | not yet                             | yes                        |
 
 To prefer an engine that reports taps on lines: `useMapEngine(engines, { polylineFeatures: ['press'] })`.

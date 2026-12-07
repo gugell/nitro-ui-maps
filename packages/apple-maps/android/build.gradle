@@ -1,0 +1,4 @@
+// Applied by NitroUI's Android runtime project. Apple Maps exists on iOS only: on Android the view
+// is empty and needs nothing beyond NitroUI.
+dependencies {
+}

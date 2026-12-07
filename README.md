@@ -6,12 +6,13 @@ package draws it natively.
 
 **Documentation: [gugell.github.io/nitro-ui-maps](https://gugell.github.io/nitro-ui-maps/)**
 
-| Package                                               | What it is                                                                                     |
-| ----------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| [`@gugell/nitro-ui-maps`](packages/core)              | The core: `MapView`, `MapProvider`, the engine contract and the option types. Pure TypeScript. |
-| [`@gugell/nitro-ui-maps-maplibre`](packages/maplibre) | The MapLibre Native engine (iOS and Android), any MapLibre style.                              |
+| Package                                                   | What it is                                                                                     |
+| --------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| [`@gugell/nitro-ui-maps`](packages/core)                  | The core: `MapView`, `MapProvider`, the engine contract and the option types. Pure TypeScript. |
+| [`@gugell/nitro-ui-maps-maplibre`](packages/maplibre)     | The MapLibre Native engine (iOS and Android), any MapLibre style.                              |
+| [`@gugell/nitro-ui-maps-apple-maps`](packages/apple-maps) | The Apple Maps engine (MapKit, iOS), no API key.                                               |
 
-More engines (Apple Maps, Google Maps) are packages implementing the same contract.
+More engines (Google Maps) are packages implementing the same contract.
 
 ## Quick start
 
