@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.4.0
+
+### Minor Changes
+
+- [#9](https://github.com/gugell/nitro-ui-maps/pull/9) [`b3d1068`](https://github.com/gugell/nitro-ui-maps/commit/b3d1068687c8067a29cdbdbb12e248b8a77a1e69) Thanks [@gugell](https://github.com/gugell)! - MapLibre reports presses on lines and shapes: `onPolylinePress` and `onPolygonPress` fire for the top line or polygon under the finger (markers first), on iOS and Android. A line or shape takes a tap only while its callback is set, so otherwise the tap reaches `onMapPress` as before.
+
+- [#9](https://github.com/gugell/nitro-ui-maps/pull/9) [`b3d1068`](https://github.com/gugell/nitro-ui-maps/commit/b3d1068687c8067a29cdbdbb12e248b8a77a1e69) Thanks [@gugell](https://github.com/gugell)! - Polygons: a `polygons` option on `MapView` for filled areas (delivery zones, parks, a search radius), with holes, fill opacity, an outline with its own width and pattern, and an `onPolygonPress` event. Shape factories build the common ones: `polygonShape`, `circleShape` (a radius in metres) and `regionShape`. Engines declare `capabilities.polygons` and `capabilities.polygonFeatures` (`holes`, `strokePattern`, `press`).
+
+- [#9](https://github.com/gugell/nitro-ui-maps/pull/9) [`b3d1068`](https://github.com/gugell/nitro-ui-maps/commit/b3d1068687c8067a29cdbdbb12e248b8a77a1e69) Thanks [@gugell](https://github.com/gugell)! - Polylines: a `polylines` option on `MapView` (routes, walking paths, flights, traffic), with patterns (`solid`, `dashed`, `dotted`, your own dash in line widths), a border, a colour per segment, geodesic lines, caps and joins, and an `onPolylinePress` event. Engines declare what their lines draw in `capabilities.polylines` and `capabilities.polylineFeatures`, and the view warns once about a feature its engine lacks. MapLibre draws every look; it doesn't report taps on lines yet.
+  
+  Named factories build the common lines from presets: `routeLine`, `walkingLine`, `dashedLine`, `dottedLine`, `flightLine`, `trafficLine` (a traffic level per stretch, `TRAFFIC_COLORS`), and the outlines `circleLine` (a radius in metres), `polygonLine` and `regionLine`.
+  
+  An engine that spells out a full `MapEngineCapabilities` object now lists `polylines` and `polylineFeatures` too.
+
+### Patch Changes
+
+- Updated dependencies [[`b3d1068`](https://github.com/gugell/nitro-ui-maps/commit/b3d1068687c8067a29cdbdbb12e248b8a77a1e69), [`b3d1068`](https://github.com/gugell/nitro-ui-maps/commit/b3d1068687c8067a29cdbdbb12e248b8a77a1e69)]:
+  - @gugell/nitro-ui-maps@0.4.0
+
 ## 0.3.0
 
 ### Minor Changes
