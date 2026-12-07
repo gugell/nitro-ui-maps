@@ -146,6 +146,22 @@ namespace margelo::nitro::maplibre {
     return _swiftPart.setOnMarkerPress(onMarkerPress);
   }
 
+  swift::Optional<Callback<void(const swift::String&)>> HybridNativeMapViewSpecSwift::getOnPolylinePress() {
+    return _swiftPart.getOnPolylinePress();
+  }
+
+  void HybridNativeMapViewSpecSwift::setOnPolylinePress(const swift::Optional<Callback<void(const swift::String&)>>& onPolylinePress) {
+    return _swiftPart.setOnPolylinePress(onPolylinePress);
+  }
+
+  swift::Optional<Callback<void(const swift::String&)>> HybridNativeMapViewSpecSwift::getOnPolygonPress() {
+    return _swiftPart.getOnPolygonPress();
+  }
+
+  void HybridNativeMapViewSpecSwift::setOnPolygonPress(const swift::Optional<Callback<void(const swift::String&)>>& onPolygonPress) {
+    return _swiftPart.setOnPolygonPress(onPolygonPress);
+  }
+
   swift::Optional<Callback<void(const ::NitroMapLibre::MapCoordinate&)>> HybridNativeMapViewSpecSwift::getOnMapPress() {
     return _swiftPart.getOnMapPress();
   }
@@ -194,6 +210,8 @@ namespace margelo::nitro::maplibre {
       clazz.registerHybridProperty("attributionVisible", &HybridNativeMapViewSpecSwift::getAttributionVisible, &HybridNativeMapViewSpecSwift::setAttributionVisible);
       clazz.registerHybridProperty("onCameraChange", &HybridNativeMapViewSpecSwift::getOnCameraChange, &HybridNativeMapViewSpecSwift::setOnCameraChange);
       clazz.registerHybridProperty("onMarkerPress", &HybridNativeMapViewSpecSwift::getOnMarkerPress, &HybridNativeMapViewSpecSwift::setOnMarkerPress);
+      clazz.registerHybridProperty("onPolylinePress", &HybridNativeMapViewSpecSwift::getOnPolylinePress, &HybridNativeMapViewSpecSwift::setOnPolylinePress);
+      clazz.registerHybridProperty("onPolygonPress", &HybridNativeMapViewSpecSwift::getOnPolygonPress, &HybridNativeMapViewSpecSwift::setOnPolygonPress);
       clazz.registerHybridProperty("onMapPress", &HybridNativeMapViewSpecSwift::getOnMapPress, &HybridNativeMapViewSpecSwift::setOnMapPress);
       clazz.registerHybridMethod("locateUser", &HybridNativeMapViewSpecSwift::locateUser);
       clazz.registerHybridConstructor(&HybridNativeMapViewSpecSwift::constructor);

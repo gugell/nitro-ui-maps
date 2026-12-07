@@ -1,8 +1,8 @@
 internal import MapLibre
 internal import UIKit
 
-/// A single tap on the map: a marker fires onMarkerPress, a cluster zooms in to where it splits,
-/// anywhere else fires onMapPress. Waits for the map's own double-tap to fail, so a double-tap
+/// A single tap on the map: a marker fires onMarkerPress, a cluster zooms in to where it splits, a
+/// line or shape fires its press, anywhere else fires onMapPress. Waits for the map's own double-tap to fail, so a double-tap
 /// zooms without also picking.
 final class MapTapHandler: NSObject {
   private weak var owner: HybridNativeMapView?
@@ -36,6 +36,14 @@ final class MapTapHandler: NSObject {
       }
       if let cluster = hits.lazy.compactMap({ $0 as? MLNPointFeatureCluster }).first {
         zoom(into: cluster, on: mapView)
+        return
+      }
+      if let polylineId = hits.lazy.compactMap({ $0.attribute(forKey: "polylineId") as? String }).first {
+        owner.didTap(polylineId: polylineId)
+        return
+      }
+      if let polygonId = hits.lazy.compactMap({ $0.attribute(forKey: "polygonId") as? String }).first {
+        owner.didTap(polygonId: polygonId)
         return
       }
     }

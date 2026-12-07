@@ -116,6 +116,10 @@ namespace margelo::nitro::maplibre {
     void setOnCameraChange(const jni::local_ref<JOptional<JCallback<margelo::nitro::maplibre::JCallback_void_MapCamera_bool::JavaPart>>>& onCameraChange);
     jni::local_ref<JOptional<JCallback<margelo::nitro::maplibre::JCallback_void_std__string::JavaPart>>> getOnMarkerPress();
     void setOnMarkerPress(const jni::local_ref<JOptional<JCallback<margelo::nitro::maplibre::JCallback_void_std__string::JavaPart>>>& onMarkerPress);
+    jni::local_ref<JOptional<JCallback<margelo::nitro::maplibre::JCallback_void_std__string::JavaPart>>> getOnPolylinePress();
+    void setOnPolylinePress(const jni::local_ref<JOptional<JCallback<margelo::nitro::maplibre::JCallback_void_std__string::JavaPart>>>& onPolylinePress);
+    jni::local_ref<JOptional<JCallback<margelo::nitro::maplibre::JCallback_void_std__string::JavaPart>>> getOnPolygonPress();
+    void setOnPolygonPress(const jni::local_ref<JOptional<JCallback<margelo::nitro::maplibre::JCallback_void_std__string::JavaPart>>>& onPolygonPress);
     jni::local_ref<JOptional<JCallback<margelo::nitro::maplibre::JCallback_void_MapCoordinate::JavaPart>>> getOnMapPress();
     void setOnMapPress(const jni::local_ref<JOptional<JCallback<margelo::nitro::maplibre::JCallback_void_MapCoordinate::JavaPart>>>& onMapPress);
 

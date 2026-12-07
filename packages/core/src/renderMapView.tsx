@@ -16,6 +16,8 @@ export function useMapViewElement<EngineProps extends object>(
     camera,
     markers,
     selectedMarkerId,
+    polylines,
+    polygons,
     markerIcons,
     pointStyle,
     clustering,
@@ -26,12 +28,16 @@ export function useMapViewElement<EngineProps extends object>(
     onCameraChange,
     onMarkerPress,
     onMapPress,
+    onPolylinePress,
+    onPolygonPress,
     ...rest
   } = props
   const resolved = useMapViewOptions({
     camera,
     markers,
     selectedMarkerId,
+    polylines,
+    polygons,
     markerIcons,
     pointStyle,
     clustering,
@@ -42,6 +48,8 @@ export function useMapViewElement<EngineProps extends object>(
     onCameraChange,
     onMarkerPress,
     onMapPress,
+    onPolylinePress,
+    onPolygonPress,
   })
   useEngineWarnings(engine.id, engine.capabilities, resolved)
   // The one cast: `rest` is the layout props, the ref and the engine's own props, but TypeScript

@@ -58,6 +58,8 @@ namespace margelo::nitro::maplibre {
       clazz.registerHybridProperty("attributionVisible", &JHybridNativeMapViewSpec::getAttributionVisible, &JHybridNativeMapViewSpec::setAttributionVisible);
       clazz.registerHybridProperty("onCameraChange", &JHybridNativeMapViewSpec::getOnCameraChange, &JHybridNativeMapViewSpec::setOnCameraChange);
       clazz.registerHybridProperty("onMarkerPress", &JHybridNativeMapViewSpec::getOnMarkerPress, &JHybridNativeMapViewSpec::setOnMarkerPress);
+      clazz.registerHybridProperty("onPolylinePress", &JHybridNativeMapViewSpec::getOnPolylinePress, &JHybridNativeMapViewSpec::setOnPolylinePress);
+      clazz.registerHybridProperty("onPolygonPress", &JHybridNativeMapViewSpec::getOnPolygonPress, &JHybridNativeMapViewSpec::setOnPolygonPress);
       clazz.registerHybridProperty("onMapPress", &JHybridNativeMapViewSpec::getOnMapPress, &JHybridNativeMapViewSpec::setOnMapPress);
       clazz.registerHybridMethod("locateUser", &JHybridNativeMapViewSpec::locateUser);
       clazz.registerHybridConstructor(&JHybridNativeMapViewSpec::constructor);
@@ -242,6 +244,24 @@ namespace margelo::nitro::maplibre {
   void JHybridNativeMapViewSpec::setOnMarkerPress(const jni::local_ref<JOptional<JCallback<margelo::nitro::maplibre::JCallback_void_std__string::JavaPart>>>& onMarkerPress) {
     static const auto __method = CxxPart::getClass()->getNonvirtualMethod<void(jni::alias_ref<JOptional<JCallback<margelo::nitro::maplibre::JCallback_void_std__string::JavaPart>>> /* onMarkerPress */)>("setOnMarkerPress");
     __method(_javaPart, CxxPart::getClass(), onMarkerPress);
+  }
+  jni::local_ref<JOptional<JCallback<margelo::nitro::maplibre::JCallback_void_std__string::JavaPart>>> JHybridNativeMapViewSpec::getOnPolylinePress() {
+    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<jni::local_ref<JOptional<JCallback<margelo::nitro::maplibre::JCallback_void_std__string::JavaPart>>>()>("getOnPolylinePress");
+    auto __result = __method(_javaPart, CxxPart::getClass());
+    return __result;
+  }
+  void JHybridNativeMapViewSpec::setOnPolylinePress(const jni::local_ref<JOptional<JCallback<margelo::nitro::maplibre::JCallback_void_std__string::JavaPart>>>& onPolylinePress) {
+    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<void(jni::alias_ref<JOptional<JCallback<margelo::nitro::maplibre::JCallback_void_std__string::JavaPart>>> /* onPolylinePress */)>("setOnPolylinePress");
+    __method(_javaPart, CxxPart::getClass(), onPolylinePress);
+  }
+  jni::local_ref<JOptional<JCallback<margelo::nitro::maplibre::JCallback_void_std__string::JavaPart>>> JHybridNativeMapViewSpec::getOnPolygonPress() {
+    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<jni::local_ref<JOptional<JCallback<margelo::nitro::maplibre::JCallback_void_std__string::JavaPart>>>()>("getOnPolygonPress");
+    auto __result = __method(_javaPart, CxxPart::getClass());
+    return __result;
+  }
+  void JHybridNativeMapViewSpec::setOnPolygonPress(const jni::local_ref<JOptional<JCallback<margelo::nitro::maplibre::JCallback_void_std__string::JavaPart>>>& onPolygonPress) {
+    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<void(jni::alias_ref<JOptional<JCallback<margelo::nitro::maplibre::JCallback_void_std__string::JavaPart>>> /* onPolygonPress */)>("setOnPolygonPress");
+    __method(_javaPart, CxxPart::getClass(), onPolygonPress);
   }
   jni::local_ref<JOptional<JCallback<margelo::nitro::maplibre::JCallback_void_MapCoordinate::JavaPart>>> JHybridNativeMapViewSpec::getOnMapPress() {
     static const auto __method = CxxPart::getClass()->getNonvirtualMethod<jni::local_ref<JOptional<JCallback<margelo::nitro::maplibre::JCallback_void_MapCoordinate::JavaPart>>>()>("getOnMapPress");

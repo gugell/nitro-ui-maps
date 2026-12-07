@@ -130,6 +130,18 @@ abstract class HybridNativeMapViewSpec: com.margelo.nitro.renderer.HybridViewSpe
   @get:Keep
   @set:DoNotStrip
   @set:Keep
+  abstract var onPolylinePress: Callback<(polylineId: String) -> Unit>?
+
+  @get:DoNotStrip
+  @get:Keep
+  @set:DoNotStrip
+  @set:Keep
+  abstract var onPolygonPress: Callback<(polygonId: String) -> Unit>?
+
+  @get:DoNotStrip
+  @get:Keep
+  @set:DoNotStrip
+  @set:Keep
   abstract var onMapPress: Callback<(coordinate: MapCoordinate) -> Unit>?
 
   // Methods

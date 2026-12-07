@@ -45,9 +45,14 @@ class HybridNativeMapView private constructor(
     this.map = map
     map.addOnCameraMoveStartedListener { reason -> gestureMove = reason == MapLibreMap.OnCameraMoveStartedListener.REASON_API_GESTURE }
     map.addOnCameraIdleListener { cameraDidSettle() }
-    MapTapHandler(density, { pressableLayerIds }, { id -> onMarkerPress?.invoke(id) }, { latLng ->
-      onMapPress?.invoke(MapCoordinate(latitude = latLng.latitude, longitude = latLng.longitude))
-    }).attach(map)
+    MapTapHandler(
+      density,
+      pressableLayerIds = { pressableLayerIds },
+      onMarker = { id -> onMarkerPress?.invoke(id) },
+      onPolyline = { id -> onPolylinePress?.invoke(id) },
+      onPolygon = { id -> onPolygonPress?.invoke(id) },
+      onMap = { latLng -> onMapPress?.invoke(MapCoordinate(latitude = latLng.latitude, longitude = latLng.longitude)) },
+    ).attach(map)
     applyGestures()
     applyAttribution()
     applyInsets()
@@ -182,6 +187,8 @@ class HybridNativeMapView private constructor(
 
   override var onCameraChange: Callback<(camera: MapCamera, userInitiated: Boolean) -> Unit>? = null
   override var onMarkerPress: Callback<(markerId: String) -> Unit>? = null
+  override var onPolylinePress: Callback<(polylineId: String) -> Unit>? = null
+  override var onPolygonPress: Callback<(polygonId: String) -> Unit>? = null
   override var onMapPress: Callback<(coordinate: MapCoordinate) -> Unit>? = null
 
   // User location
