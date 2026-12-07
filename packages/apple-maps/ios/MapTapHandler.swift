@@ -3,7 +3,8 @@ internal import UIKit
 
 /// A single tap on the map away from any marker: a line under the finger fires onPolylinePress, a
 /// polygon around it onPolygonPress, anywhere else fires onMapPress. Markers and clusters are MapKit's (its selection reports them),
-/// and the map's double-tap must fail first, so a double-tap zooms without also pressing.
+/// and the map's double-tap, pinch and rotation must fail first, so zooming or turning the map
+/// never also presses.
 final class MapTapHandler: NSObject, UIGestureRecognizerDelegate {
   private weak var owner: HybridNativeAppleMapView?
   /// Points around the finger that still count as a hit on a line.
@@ -17,8 +18,14 @@ final class MapTapHandler: NSObject, UIGestureRecognizerDelegate {
     let tap = UITapGestureRecognizer(target: self, action: #selector(handleTap(_:)))
     tap.delegate = self
     for recognizer in mapView.mapGestureRecognizers {
-      if let double = recognizer as? UITapGestureRecognizer, double.numberOfTapsRequired == 2 {
+      switch recognizer {
+      case let double as UITapGestureRecognizer where double.numberOfTapsRequired == 2:
         tap.require(toFail: double)
+      // Two fingers that pinch or turn the map aren't a tap, even when one lands first.
+      case is UIPinchGestureRecognizer, is UIRotationGestureRecognizer:
+        tap.require(toFail: recognizer)
+      default:
+        break
       }
     }
     mapView.addGestureRecognizer(tap)
