@@ -12,7 +12,12 @@ const packages = resolve(example, '../packages')
 const vendor = join(example, 'vendor')
 
 /** Package folder → the tarball name package.json points at. */
-const PACKAGES = { core: 'nitro-ui-maps', maplibre: 'nitro-ui-maps-maplibre', 'apple-maps': 'nitro-ui-maps-apple-maps' }
+const PACKAGES = {
+  core: 'nitro-ui-maps',
+  maplibre: 'nitro-ui-maps-maplibre',
+  'apple-maps': 'nitro-ui-maps-apple-maps',
+  'google-maps': 'nitro-ui-maps-google-maps',
+}
 
 rmSync(vendor, { recursive: true, force: true })
 mkdirSync(vendor)

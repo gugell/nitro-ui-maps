@@ -17,6 +17,7 @@
   "dependencies": {
     "@gugell/nitro-ui-maps": "file:./vendor/nitro-ui-maps.tgz",
     "@gugell/nitro-ui-maps-apple-maps": "file:./vendor/nitro-ui-maps-apple-maps.tgz",
+    "@gugell/nitro-ui-maps-google-maps": "file:./vendor/nitro-ui-maps-google-maps.tgz",
     "@gugell/nitro-ui-maps-maplibre": "file:./vendor/nitro-ui-maps-maplibre.tgz",
     "nitro-ui-cli": "0.3.0",
     "nitro-ui-core": "0.3.0",

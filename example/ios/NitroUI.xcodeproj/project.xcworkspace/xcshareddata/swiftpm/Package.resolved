@@ -1,6 +1,15 @@
 {
-  "originHash" : "bb5169d1bd21659d41b597df45bfd71477a7fb3ebf862b958627b76bd37d8829",
+  "originHash" : "e98a2d2945534ab5e963edf1398d80bc0d7d7bf7fbeaed08a3d2b4a1d35e1331",
   "pins" : [
+    {
+      "identity" : "ios-maps-sdk",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/googlemaps/ios-maps-sdk",
+      "state" : {
+        "revision" : "e096f5c46d84c01c0a0a55df7263d5c6631535d6",
+        "version" : "11.2.0"
+      }
+    },
     {
       "identity" : "maplibre-gl-native-distribution",
       "kind" : "remoteSourceControl",
