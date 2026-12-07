@@ -3,13 +3,13 @@
 `@gugell/nitro-ui-maps-maplibre` draws maps with MapLibre Native on iOS and Android, from any
 MapLibre style. It needs no API key: by default it shows OpenStreetMap's raster tiles.
 
-|               |                                                                                     |
-| ------------- | ----------------------------------------------------------------------------------- |
-| iOS           | MapLibre Native 6.26.0 (Swift Package `maplibre-gl-native-distribution`)            |
-| Android       | `org.maplibre.gl:android-sdk-opengl:13.2.0` (Maven Central)                         |
-| NitroUI       | `nitro-ui-renderer` 0.3 or 0.4, `nitro-core` (the version your app pins)            |
-| Native module | `NitroMapLibre`, host view `NitroMapLibreView`                                      |
-| Capabilities  | clustering, rotation, pitch, user location, `sfSymbol` and `androidDrawable` glyphs |
+|               |                                                                                                                                         |
+| ------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| iOS           | MapLibre Native 6.26.0 (Swift Package `maplibre-gl-native-distribution`)                                                                |
+| Android       | `org.maplibre.gl:android-sdk-opengl:13.2.0` (Maven Central)                                                                             |
+| NitroUI       | `nitro-ui-renderer` 0.3 or 0.4, `nitro-core` (the version your app pins)                                                                |
+| Native module | `NitroMapLibre`, host view `NitroMapLibreView`                                                                                          |
+| Capabilities  | clustering, rotation, pitch, user location, `sfSymbol` and `androidDrawable` glyphs, polylines and polygons with every look and presses |
 
 ## Create the engine
 

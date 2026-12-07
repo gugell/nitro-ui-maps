@@ -3,13 +3,13 @@
 `@gugell/nitro-ui-maps-apple-maps` draws maps with MapKit, Apple's own map, on iOS. It needs no API
 key and adds no dependency: MapKit ships with iOS.
 
-|               |                                                                                                   |
-| ------------- | ------------------------------------------------------------------------------------------------- |
-| iOS           | MapKit (`MKMapView`), iOS 16 and later                                                            |
-| Android       | None: the view is empty there, so pick another engine for Android                                 |
-| NitroUI       | `nitro-ui-renderer` 0.3 or 0.4, `nitro-core` (the version your app pins)                          |
-| Native module | `NitroAppleMaps`, host view `NitroAppleMapView`                                                   |
-| Capabilities  | clustering, rotation, pitch, user location, `sfSymbol` glyphs, polylines with every look and taps |
+|               |                                                                                                                   |
+| ------------- | ----------------------------------------------------------------------------------------------------------------- |
+| iOS           | MapKit (`MKMapView`), iOS 16 and later                                                                            |
+| Android       | None: the view is empty there, so pick another engine for Android                                                 |
+| NitroUI       | `nitro-ui-renderer` 0.3 or 0.4, `nitro-core` (the version your app pins)                                          |
+| Native module | `NitroAppleMaps`, host view `NitroAppleMapView`                                                                   |
+| Capabilities  | clustering, rotation, pitch, user location, `sfSymbol` glyphs, polylines and polygons with every look and presses |
 
 ## Create the engine
 
@@ -58,6 +58,8 @@ Set it once on the engine, and per view to override it:
 - **Polylines** are MapKit overlays above roads and below road labels, as Apple Maps draws its own
   routes. Every look is drawn, geodesic lines with `MKGeodesicPolyline`, and taps report
   `onPolylinePress` (the top line within a few points of the finger).
+- **Polygons** are MapKit polygon overlays under every line, holes as interior polygons. A tap
+  inside one (outside its holes) reports `onPolygonPress`.
 - **Attribution**: Apple's legal label always shows; `attribution={false}` has no effect.
 
 ## Permissions

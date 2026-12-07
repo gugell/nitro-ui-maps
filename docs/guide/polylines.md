@@ -105,6 +105,6 @@ a feature a line uses that its engine lacks, and draws the line without it.
 | `border`                    | yes                                 | yes                        |
 | `segmentColors`             | yes                                 | yes                        |
 | `geodesic`                  | yes (points along the great circle) | yes (`MKGeodesicPolyline`) |
-| `press` (`onPolylinePress`) | not yet                             | yes                        |
+| `press` (`onPolylinePress`) | yes                                 | yes                        |
 
 To prefer an engine that reports taps on lines: `useMapEngine(engines, { polylineFeatures: ['press'] })`.

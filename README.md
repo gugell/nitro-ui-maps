@@ -46,6 +46,12 @@ export function CityMap() {
 - Selection, clustering and re-renders stay cheap. [Performance](https://gugell.github.io/nitro-ui-maps/guide/performance)
 - Upgrading from 0.2: [Migrating to 0.3](https://gugell.github.io/nitro-ui-maps/guide/migrating)
 
+## Example app
+
+`example/` is a NitroUI app with every use case (markers and clusters, directions, traffic, flights,
+filled zones, outlines, presses) on every engine the platform has. Screenshots and how to run it:
+[Example app](https://gugell.github.io/nitro-ui-maps/guide/examples).
+
 ## Develop
 
 ```bash

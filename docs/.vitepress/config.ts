@@ -25,6 +25,7 @@ export default defineConfig({
         text: 'Engines',
         items: [
           { text: 'Engines', link: '/guide/engines' },
+          { text: 'Example app', link: '/guide/examples' },
           { text: 'MapLibre Native', link: '/engines/maplibre' },
           { text: 'Apple Maps', link: '/engines/apple-maps' },
           { text: 'Writing an engine', link: '/engines/writing-an-engine' },
@@ -37,6 +38,7 @@ export default defineConfig({
           { text: 'Markers and icons', link: '/guide/markers' },
           { text: 'Selection', link: '/guide/selection' },
           { text: 'Polylines', link: '/guide/polylines' },
+          { text: 'Polygons', link: '/guide/polygons' },
           { text: 'Clustering', link: '/guide/clustering' },
           { text: 'Gestures', link: '/guide/gestures' },
           { text: "The user's location", link: '/guide/user-location' },
