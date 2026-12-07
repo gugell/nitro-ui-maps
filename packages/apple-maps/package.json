@@ -1,6 +1,6 @@
 {
   "name": "@gugell/nitro-ui-maps-apple-maps",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "The Apple Maps (MapKit) engine for @gugell/nitro-ui-maps on iOS: Apple's own map and gestures, markers with icons and clustering, polylines with every look and taps, traffic, the user's location. No API key.",
   "keywords": [
     "apple-maps",

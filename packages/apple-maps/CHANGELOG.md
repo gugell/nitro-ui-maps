@@ -1,5 +1,17 @@
 # @gugell/nitro-ui-maps-apple-maps
 
+## 0.5.0
+
+### Minor Changes
+
+- [#11](https://github.com/gugell/nitro-ui-maps/pull/11) [`b82fbbe`](https://github.com/gugell/nitro-ui-maps/commit/b82fbbe841df2741bdf01ae4bd58b08a847d83df) Thanks [@gugell](https://github.com/gugell)! - Apple Maps clusters the way MapLibre does: the cluster style's `radius` and `maxZoom` now apply. At each whole zoom up to `maxZoom`, markers within `radius` points merge into one bubble at their centre, and above `maxZoom` every marker shows. A tap on a bubble centres it at the zoom where it splits, and the selected marker shows above its cluster while the cluster still counts it. MapKit no longer merges or hides markers by overlap.
+
+### Patch Changes
+
+- [#11](https://github.com/gugell/nitro-ui-maps/pull/11) [`b82fbbe`](https://github.com/gugell/nitro-ui-maps/commit/b82fbbe841df2741bdf01ae4bd58b08a847d83df) Thanks [@gugell](https://github.com/gugell)! - A pinch or a two-finger rotation no longer fires `onMapPress`.
+- Updated dependencies []:
+  - @gugell/nitro-ui-maps@0.5.0
+
 ## 0.4.0
 
 ### Minor Changes
