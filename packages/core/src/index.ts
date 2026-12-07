@@ -26,7 +26,22 @@ export {
   DEFAULT_POLYLINE,
   NO_INSETS,
   POLYLINE_DASHES,
+  POLYLINE_PRESETS,
+  TRAFFIC_COLORS,
 } from './defaults'
+export {
+  CIRCLE_SEGMENTS,
+  circleLine,
+  circlePath,
+  dashedLine,
+  dottedLine,
+  flightLine,
+  polygonLine,
+  regionLine,
+  routeLine,
+  trafficLine,
+  walkingLine,
+} from './lineFactories'
 export {
   greatCirclePath,
   isCoordinateOnGlobe,

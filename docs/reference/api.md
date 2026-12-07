@@ -72,11 +72,14 @@ Plus NitroUI's shared layout and style props (`layout`, …).
   `validMarkers`, `isOnGlobe`, `resolvePolyline(s)`, `patternDash`, `polylineRuns`,
   `isCoordinateOnGlobe`.
 - **Geometry:** `regionForZoom(camera, size)`, `zoomForRegion(region, size)`, `WORLD_SIZE`,
-  `greatCirclePath(coordinates, maxStepDegrees?)`.
+  `greatCirclePath(coordinates, maxStepDegrees?)`, `circlePath(center, radiusMeters, segments?)`.
+- **Lines:** `routeLine`, `walkingLine`, `dashedLine`, `dottedLine`, `flightLine`, `trafficLine`,
+  `circleLine`, `polygonLine`, `regionLine` ([guide](../guide/polylines#named-lines-and-outlines)).
 - **Stable identities:** `useStructuralValue`, `useStableItems`, `useLatestCallback`,
   `structuralKey`, `sameItems`.
 - **Defaults:** `DEFAULT_POINT_STYLE`, `DEFAULT_CLUSTER_STYLE`, `DEFAULT_GESTURES`,
-  `DEFAULT_USER_LOCATION`, `NO_INSETS`, `DEFAULT_POLYLINE`, `POLYLINE_DASHES`.
+  `DEFAULT_USER_LOCATION`, `NO_INSETS`, `DEFAULT_POLYLINE`, `POLYLINE_DASHES`,
+  `POLYLINE_PRESETS`, `TRAFFIC_COLORS`, `CIRCLE_SEGMENTS`.
 
 ## `@gugell/nitro-ui-maps-maplibre`
 

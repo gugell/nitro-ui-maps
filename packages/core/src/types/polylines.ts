@@ -95,3 +95,24 @@ export interface MapPolylineDashes {
   readonly dashed: readonly number[]
   readonly dotted: readonly number[]
 }
+
+/** A polyline's look without its id and points: what the line factories take and their presets are. */
+export type MapPolylineStyle = Omit<MapPolyline, 'id' | 'coordinates'>
+
+/** The named looks the line factories start from. */
+export interface MapPolylinePresets {
+  /** A directions route: wide, with a white outline so it reads over roads. */
+  readonly route: MapPolylineStyle
+  /** A walking path: round dots. */
+  readonly walk: MapPolylineStyle
+  /** A flight: thin, dashed, along the great circle. */
+  readonly flight: MapPolylineStyle
+  /** A road coloured by traffic: a route's width and outline. */
+  readonly traffic: MapPolylineStyle
+}
+
+/** How busy a stretch of road is, for `trafficLine`. */
+export type MapTrafficLevel = 'free' | 'slow' | 'heavy' | 'stopped'
+
+/** The colour of each traffic level. */
+export type MapTrafficColors = Readonly<Record<MapTrafficLevel, ColorValue>>

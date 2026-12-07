@@ -3,7 +3,7 @@
 import type { MapClusterStyle } from './types/clustering'
 import type { MapInsets } from './types/geo'
 import type { MapPointStyle } from './types/markers'
-import type { MapPolylineDashes, MapPolylineDefaults } from './types/polylines'
+import type { MapPolylineDashes, MapPolylineDefaults, MapPolylinePresets, MapTrafficColors } from './types/polylines'
 import type { MapGestures, MapUserLocation } from './types/view'
 
 export const WHITE = '#FFFFFF'
@@ -52,4 +52,20 @@ export const DEFAULT_POLYLINE: MapPolylineDefaults = {
 export const POLYLINE_DASHES: MapPolylineDashes = {
   dashed: [2, 2.5],
   dotted: [0, 2],
+}
+
+/** The looks `routeLine`, `walkingLine`, `flightLine` and `trafficLine` start from; a style you pass wins. */
+export const POLYLINE_PRESETS: MapPolylinePresets = {
+  route: { width: 6, border: { color: '#FFFFFF', width: 2 } },
+  walk: { width: 4, pattern: 'dotted' },
+  flight: { width: 3, pattern: 'dashed', geodesic: true },
+  traffic: { width: 6, border: { color: '#FFFFFF', width: 2 } },
+}
+
+/** Traffic colours: green when free, amber when slow, red when heavy, dark red when stopped. */
+export const TRAFFIC_COLORS: MapTrafficColors = {
+  free: '#34C759',
+  slow: '#FF9500',
+  heavy: '#FF3B30',
+  stopped: '#8E1B1B',
 }
