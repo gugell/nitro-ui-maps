@@ -34,7 +34,10 @@ export declare class NativeMapView extends View {
   images: MapMarkerImage[]
   /** Replaces the filter of each listed layer (unchanged ones skipped; reapplied when the style reloads). */
   layerFilters: MapLayerFilter[]
-  /** Layers a tap is tested against: a feature with a `markerId` property fires onMarkerPress, a cluster zooms in. */
+  /**
+   * Layers a tap is tested against, top first: a feature with a `markerId` property fires
+   * onMarkerPress, a cluster zooms in, `polylineId` fires onPolylinePress and `polygonId` onPolygonPress.
+   */
   pressableLayerIds: string[]
 
   /** Moves the map when it differs from where the map is (the first camera jumps, later ones fly). */
@@ -57,6 +60,10 @@ export declare class NativeMapView extends View {
   onCameraChange: ((camera: MapCamera, userInitiated: boolean) => void) | undefined
   /** A tap on a feature of a pressable layer that has a `markerId` property. */
   onMarkerPress: ((markerId: string) => void) | undefined
+  /** A tap on a feature of a pressable layer that has a `polylineId` property. */
+  onPolylinePress: ((polylineId: string) => void) | undefined
+  /** A tap on a feature of a pressable layer that has a `polygonId` property. */
+  onPolygonPress: ((polygonId: string) => void) | undefined
   /** A tap on the map away from any pressable feature. */
   onMapPress: ((coordinate: MapCoordinate) => void) | undefined
 

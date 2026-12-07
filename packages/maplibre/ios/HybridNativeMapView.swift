@@ -119,6 +119,8 @@ final class HybridNativeMapView: HybridNativeMapViewSpec {
 
   var onCameraChange: (any Callback<(MapCamera, Bool), Void>)?
   var onMarkerPress: (any Callback<(String), Void>)?
+  var onPolylinePress: (any Callback<(String), Void>)?
+  var onPolygonPress: (any Callback<(String), Void>)?
   var onMapPress: (any Callback<(MapCoordinate), Void>)?
 
   // MARK: User location
@@ -169,6 +171,14 @@ final class HybridNativeMapView: HybridNativeMapViewSpec {
 
   func didTap(markerId: String) {
     onMarkerPress?.callAndForget(markerId)
+  }
+
+  func didTap(polylineId: String) {
+    onPolylinePress?.callAndForget(polylineId)
+  }
+
+  func didTap(polygonId: String) {
+    onPolygonPress?.callAndForget(polygonId)
   }
 
   func didTap(coordinate: CLLocationCoordinate2D) {

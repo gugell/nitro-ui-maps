@@ -30,6 +30,8 @@ public protocol HybridNativeMapViewSpec_protocol: HybridNativeMapViewSpec_base, 
   var attributionVisible: Bool { get set }
   var onCameraChange: (any Callback<(/* camera */ MapCamera, /* userInitiated */ Bool), Void>)? { get set }
   var onMarkerPress: (any Callback<(/* markerId */ String), Void>)? { get set }
+  var onPolylinePress: (any Callback<(/* polylineId */ String), Void>)? { get set }
+  var onPolygonPress: (any Callback<(/* polygonId */ String), Void>)? { get set }
   var onMapPress: (any Callback<(/* coordinate */ MapCoordinate), Void>)? { get set }
 
   // Methods

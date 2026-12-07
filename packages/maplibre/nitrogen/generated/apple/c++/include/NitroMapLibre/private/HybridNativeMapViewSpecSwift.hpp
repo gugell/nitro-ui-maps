@@ -88,6 +88,10 @@ namespace margelo::nitro::maplibre {
     void setOnCameraChange(const swift::Optional<Callback<void(const ::NitroMapLibre::MapCamera&, bool)>>& onCameraChange);
     swift::Optional<Callback<void(const swift::String&)>> getOnMarkerPress();
     void setOnMarkerPress(const swift::Optional<Callback<void(const swift::String&)>>& onMarkerPress);
+    swift::Optional<Callback<void(const swift::String&)>> getOnPolylinePress();
+    void setOnPolylinePress(const swift::Optional<Callback<void(const swift::String&)>>& onPolylinePress);
+    swift::Optional<Callback<void(const swift::String&)>> getOnPolygonPress();
+    void setOnPolygonPress(const swift::Optional<Callback<void(const swift::String&)>>& onPolygonPress);
     swift::Optional<Callback<void(const ::NitroMapLibre::MapCoordinate&)>> getOnMapPress();
     void setOnMapPress(const swift::Optional<Callback<void(const ::NitroMapLibre::MapCoordinate&)>>& onMapPress);
     // Methods

@@ -65,6 +65,12 @@ export function lineLayers(groups: readonly LineGroup[]): MapLayer[] {
   return [...borders, ...lines]
 }
 
+/** The line layer ids a press is tested against, top first: lines, then their borders. */
+export const pressableLineLayerIds = (groups: readonly LineGroup[]): string[] =>
+  lineLayers(groups)
+    .map((layer) => layer.id)
+    .reverse()
+
 /** The style with the lines source (empty: the native map fills it) and its layers on top of the style's own. */
 export function withLineLayers(style: MapStyle, groups: readonly LineGroup[]): MapStyle {
   return {

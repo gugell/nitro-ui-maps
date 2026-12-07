@@ -26,6 +26,8 @@ export interface MapLibreHostProps extends Omit<SharedViewProps, 'children'> {
   attributionVisible: boolean
   onCameraChange?: (camera: MapCamera, userInitiated: boolean) => void
   onMarkerPress?: (markerId: string) => void
+  onPolylinePress?: (polylineId: string) => void
+  onPolygonPress?: (polygonId: string) => void
   onMapPress?: (coordinate: MapCoordinate) => void
 }
 
@@ -90,6 +92,12 @@ export const MapLibreHost = registerView('NitroMapLibreView', () => new NativeMa
   },
   onMarkerPress: (view, callback) => {
     view.onMarkerPress = callback
+  },
+  onPolylinePress: (view, callback) => {
+    view.onPolylinePress = callback
+  },
+  onPolygonPress: (view, callback) => {
+    view.onPolygonPress = callback
   },
   onMapPress: (view, callback) => {
     view.onMapPress = callback

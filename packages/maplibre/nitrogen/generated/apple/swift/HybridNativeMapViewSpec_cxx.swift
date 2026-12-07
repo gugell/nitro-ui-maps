@@ -278,6 +278,24 @@ public final class HybridNativeMapViewSpec_cxx: HybridViewSpec_cxx {
     __implementation.onMarkerPress = onMarkerPress.map { $0 }
   }
 
+  public final func getOnPolylinePress() -> (margelo.nitro.maplibre.swift_bridge.Callback_void_swift__String)? {
+    let value = __implementation.onPolylinePress
+    return value.map { $0.toCpp() }
+  }
+
+  public final func setOnPolylinePress(onPolylinePress: (margelo.nitro.maplibre.swift_bridge.Callback_void_swift__String)?) -> Void {
+    __implementation.onPolylinePress = onPolylinePress.map { $0 }
+  }
+
+  public final func getOnPolygonPress() -> (margelo.nitro.maplibre.swift_bridge.Callback_void_swift__String)? {
+    let value = __implementation.onPolygonPress
+    return value.map { $0.toCpp() }
+  }
+
+  public final func setOnPolygonPress(onPolygonPress: (margelo.nitro.maplibre.swift_bridge.Callback_void_swift__String)?) -> Void {
+    __implementation.onPolygonPress = onPolygonPress.map { $0 }
+  }
+
   public final func getOnMapPress() -> (margelo.nitro.maplibre.swift_bridge.Callback_void___NitroMapLibre__MapCoordinate)? {
     let value = __implementation.onMapPress
     return value.map { $0.toCpp() }
