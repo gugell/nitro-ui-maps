@@ -1,6 +1,6 @@
 {
   "name": "@gugell/nitro-ui-maps-maplibre",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "The MapLibre Native engine for @gugell/nitro-ui-maps: native pan, pinch, rotate and double-tap, GeoJSON markers with clustering, any MapLibre style, the user's location.",
   "keywords": [
     "android",
